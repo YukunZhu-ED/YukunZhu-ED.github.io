@@ -86,7 +86,7 @@
     <p>I am a PhD student in the School of Engineering at <a href="https://www.ed.ac.uk" target="_blank" rel="noopener noreferrer">The University of Edinburgh</a>, supervised by <a href="https://eng.ed.ac.uk/about/people/dr-chang-liu" target="_blank" rel="noopener noreferrer">Dr. Chang Liu</a> and <a href="https://eng.ed.ac.uk/about/people/professor-brian-peterson" target="_blank" rel="noopener noreferrer">Prof. Brian Peterson</a>.</p>
     <p>I work on laser absorption tomography, which images temperature and gas concentration inside combustion without touching it.</p>
     <p>I completed my MScR at Edinburgh with <strong>Distinction</strong> in 2026. Before that, I studied at <a href="https://www.jhun.edu.cn/" target="_blank" rel="noopener noreferrer">Jianghan University</a> with <a href="https://jjxy.jhun.edu.cn/25/b9/c5953a140729/page.psp" target="_blank" rel="noopener noreferrer">Dr. Cong Yu</a>, building data-driven models that help power-plant boilers burn cleaner.</p>
-    <h2>Research areas</h2><ul class="focus-list"><li><a href="#tagFilter" data-focus-topic="laser">Advanced combustion diagnostics</a><span>Laser tomography of temperature and gas fields</span></li><li><a href="#tagFilter" data-focus-topic="boiler">Combustion optimization</a><span>Predicting NOx and tuning power-plant boilers</span></li><li><a href="#tagFilter" data-focus-topic="radiation">Radiative heat transfer</a><span>Heat transfer from microscale to furnace scale</span></li><li><a href="#tagFilter" data-focus-topic="quantum">Quantum computing</a><span>Bounds and control for quantum systems</span></li></ul><h2>Highlights</h2><ul class="highlight-list"><li><a href="#tagFilter">3 first-author papers</a> in JCR Q1 journals: EAAI and Energy</li><li><a href="#patents">2 granted patents</a> and 5 patent applications</li><li><a href="#awards">MIIT appraisal 2024</a>: project rated internationally advanced</li></ul>
+    <h2>Research areas</h2><ul class="focus-list"><li><a href="#tagFilter" data-focus="topic:laser">Advanced combustion diagnostics</a><span>Laser tomography of temperature and gas fields</span></li><li><a href="#tagFilter" data-focus="topic:boiler">Combustion optimization</a><span>Predicting NOx and tuning power-plant boilers</span></li><li><a href="#tagFilter" data-focus="topic:radiation">Radiative heat transfer</a><span>Heat transfer from microscale to furnace scale</span></li><li><a href="#tagFilter" data-focus="topic:quantum">Quantum computing</a><span>Bounds and control for quantum systems</span></li></ul><h2>Highlights</h2><ul class="highlight-list"><li><a href="#tagFilter" data-focus="">22 publications</a>: 19 journal papers, 2 conference papers, 1 preprint</li><li><a href="#tagFilter" data-focus="role:lead">8 first-author papers</a>, 3 of them in JCR Q1 journals</li><li><a href="#patents">2 granted patents</a> and 5 patent applications</li><li><a href="#awards">MIIT appraisal 2024</a>: project rated internationally advanced</li><li><a href="#awards">President’s Scholarship 2024</a>: 10 recipients university-wide</li></ul>
   </div>
 </section>
   <dialog id="intro-story" lang="zh-CN" aria-label="认识朱宇坤">
@@ -416,10 +416,11 @@
                 updatePublications();
               });
 
-              // Research areas beside the portrait open the list on that topic.
-              document.querySelectorAll('[data-focus-topic]').forEach(link => link.addEventListener('click', function() {
+              // Research areas and highlights beside the portrait open the list with that filter.
+              document.querySelectorAll('[data-focus]').forEach(link => link.addEventListener('click', function() {
                 Object.keys(chosen).forEach(key => { chosen[key] = ''; });
-                chosen.topic = link.dataset.focusTopic;
+                const [group, tag] = link.dataset.focus.split(':');
+                if (tag) chosen[group] = tag;
                 expanded = false;
                 updatePublications();
               }));
@@ -469,7 +470,7 @@
 
             // 复制简介功能
             document.getElementById('astronaut-btn').addEventListener('click', function(e) {
-              const text = "朱宇坤，爱丁堡大学工程学院在读博士生，导师为 Chang Liu 博士和 Brian Peterson 教授。研究方向为激光吸收层析成像，兴趣包括先进燃烧诊断、燃烧优化、微尺度辐射换热与量子计算。在爱丁堡大学获研究型硕士学位（MScR，Distinction），本科毕业于江汉大学，师从喻聪博士。已发表论文二十余篇，拥有授权发明专利 2 项、软件著作权 1 项。";
+              const text = "朱宇坤，爱丁堡大学工程学院在读博士生，导师为 Chang Liu 博士和 Brian Peterson 教授。研究方向为激光吸收层析成像，兴趣包括先进燃烧诊断、燃烧优化、微尺度辐射换热与量子计算。在爱丁堡大学获研究型硕士学位（MScR，Distinction），本科毕业于江汉大学，师从喻聪博士。已发表论文 22 篇（含预印本），拥有授权发明专利 2 项、软件著作权 1 项。";
               copyText(text, e);
             });
 
@@ -757,7 +758,7 @@
               <img class="experience-logo" src="images/experience/edinburgh.svg" alt="" width="88" height="72">
               <div class="experience-details">
                 <div class="experience-header"><h3><a href="https://www.ed.ac.uk" target="_blank" rel="noopener noreferrer">The University of Edinburgh</a></h3>
-                  <span class="experience-date">2025 - 2026</span></div>
+                  <span class="experience-date">2024 - 2026</span></div>
                 <p class="experience-role"><span>MScR, Digital Communications <span class="degree-honour">Distinction</span></span><span class="experience-mentor">Supervisors: <a href="https://eng.ed.ac.uk/about/people/dr-chang-liu" target="_blank" rel="noopener noreferrer">Dr. Chang Liu</a> and <a href="https://eng.ed.ac.uk/about/people/professor-nicholas-polydorides" target="_blank" rel="noopener noreferrer">Prof. Nicholas Polydorides</a></span></p><blockquote class="examiner-quote"><p>“a very strong MRes thesis that presents a new algorithm for tomographic reconstruction … excellent work in all aspects”</p>
                   <footer>Internal examiner</footer></blockquote>
               </div>
@@ -899,10 +900,7 @@
         <p class="mountain-footnote">
           <span>Yukun Zhu | 朱宇坤</span>
           <span class="mountain-updated">Last updated: <!-- LAST_UPDATED_START -->December 27, 2026<!-- LAST_UPDATED_END -->.</span>
-          <span class="mountain-template">
-            Template by <a href="https://github.com/w-r-s/w-r-s.github.io">Rongsheng Wang</a>.
-          </span>
-        </p>
+          </p>
       </div>
     </div>
   </section>
