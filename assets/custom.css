@@ -102,14 +102,19 @@ body .profile-meta .scholar-stats a {padding:2px 10px;border:1px solid var(--lin
 #publications .paper-marks .venue-badge::before {content:none}
 #publications .venue-badge.role {color:var(--ink)}
 
-/* Filter in two rows: type and authorship, then topic. */
-#tagFilter.tag-filter {display:block}
-.tag-row {display:flex;flex-wrap:wrap;gap:3px}
-.tag-row + .tag-row {margin-top:3px}
-#tagFilter .tag-btn:disabled {opacity:.4;cursor:default;transform:none;background:none}
+/* Filter in three labelled rows: type, role, topic. */
+#tagFilter.tag-filter {display:grid;grid-template-columns:none;gap:4px;padding:10px 14px;border-radius:18px}
+.tag-row {display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline}
+.tag-row > div {display:flex;flex-wrap:wrap;gap:4px}
+.tag-label {font-size:12px;color:var(--muted)}
+#tagFilter .tag-btn {min-height:0;padding:5px 11px}
+#tagFilter .tag-count {width:auto;height:auto;margin-left:5px;font:400 12px/1 var(--site-font);vertical-align:0;opacity:.6}
+#tagFilter .tag-btn:disabled {opacity:.35;cursor:default;transform:none;background:none}
+#tagFilter .tag-reset {color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#tagFilter .tag-reset[hidden] {display:none}
 @media(max-width:560px) {
-  .tag-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
-  #tagFilter .tag-btn[data-group="role"] {grid-column:span 2}
+  #tagFilter.tag-filter {padding:9px 10px}
+  #tagFilter .tag-btn {padding:7px 9px}
 }
 
 /* Examiner comment under the MScR */
