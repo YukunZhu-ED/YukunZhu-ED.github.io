@@ -146,10 +146,10 @@ body .profile-meta .scholar-stats h2 a {font:inherit;color:inherit;text-decorati
 .scholar-stats dl {display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 0;padding:10px 0;border-block:1px solid var(--line)}
 .scholar-stats dd {margin:0;font:500 22px/1.2 var(--site-font);letter-spacing:-.02em;color:var(--ink)}
 .scholar-stats dt {font:400 12px/1.4 var(--site-font);color:var(--muted)}
-.cite-chart {display:flex;align-items:flex-end;justify-content:space-around;gap:8px;height:96px;margin:12px 0 16px;padding:0;list-style:none}
+.cite-chart {display:flex;align-items:flex-end;justify-content:space-around;gap:8px;height:122px;margin:14px 0 18px;padding:0;list-style:none}
 .cite-chart li {display:grid;grid-template-rows:auto auto auto;justify-items:center;flex:1}
 .cite-chart b {font:500 12px/1.5 var(--site-font);color:var(--ink)}
-.cite-chart i {width:22px;height:calc(var(--h) * 54px);min-height:1px;border-radius:4px 4px 0 0;background:var(--accent);transition:opacity .2s}
+.cite-chart i {width:22px;height:calc(var(--h) * 80px);min-height:1px;border-radius:4px 4px 0 0;background:var(--accent);transition:opacity .2s}
 .cite-chart li:hover i {opacity:.75}
 .cite-chart span {width:100%;padding-top:4px;border-top:1px solid var(--line);text-align:center;font:400 12px/1.4 var(--site-font);color:var(--muted)}
 .cite-chart {gap:0}
