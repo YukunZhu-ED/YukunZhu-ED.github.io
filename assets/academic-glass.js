@@ -81,8 +81,11 @@
   const reveal = node => {
     if (!motion.matches) node.animate([{opacity:.25, transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'});
   };
+  const kinds = document.querySelector('#projectFilter');
+  let kind = '';
   function showProjects(all) {
-    const rows = [...list.children];
+    const rows = [...list.children].filter(row => !kind || row.dataset.kind === kind);
+    [...list.children].forEach(row => { if (!rows.includes(row)) row.hidden = true; });
     rows.forEach((row,i) => {
       const wasHidden = row.hidden;
       row.hidden = !all && i >= 7;
@@ -93,6 +96,14 @@
     more.setAttribute('aria-expanded', String(all));
   }
   showProjects(false);
+  kinds.onclick = event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    kind = button.dataset.kind;
+    kinds.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    showProjects(false);
+    [...list.children].forEach(row => { if (!row.hidden) reveal(row); });
+  };
   more.onclick = () => {
     const all = more.getAttribute('aria-expanded') !== 'true';
     showProjects(all);
