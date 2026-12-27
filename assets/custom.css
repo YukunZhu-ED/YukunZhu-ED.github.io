@@ -39,20 +39,25 @@
 #intro-story .intro-scenes {scrollbar-width:none}
 
 /* Featured papers as covers. */
-#academic-content .covers {list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 0;padding:0}
+#academic-content .covers {list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 0;padding:0}
 #academic-content a.cover {
   display:flex;flex-direction:column;height:100%;box-sizing:border-box;overflow:hidden;border:1px solid var(--line);border-radius:12px;
   background:var(--surface);color:var(--ink);text-decoration:none!important;box-shadow:0 1px 2px #0001,0 6px 18px #1020300f;transition:transform .3s var(--ease),box-shadow .3s;
 }
 #academic-content a.cover:is(:hover,:focus-visible) {color:var(--ink);transform:perspective(700px) translateY(-4px) rotateX(var(--lean,0deg)) rotateY(var(--turn,0deg));box-shadow:0 2px 4px #0002,0 14px 30px #10203024}
-.cover img {display:block;width:100%;height:auto;aspect-ratio:740/520;object-fit:contain;background:#fff}
-.cover-text {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:5px 8px;padding:11px 13px 14px}
-.cover-venue {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 13px/1.3 var(--site-font)}
-.cover time {font:12px/1.3 ui-monospace,monospace;color:var(--muted)}
-.cover b {grid-column:1/-1;font:400 14px/1.4 var(--site-font);color:var(--secondary)}
+.cover img {display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;background:#fff}
+.cover-text {display:grid;gap:7px;padding:14px 16px 17px}
+.cover-head {display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.cover-venue {font:600 15px/1.3 var(--site-font);color:var(--link)}
+#publications .cover-head .venue-badge,.cover-head .venue-badge {margin:0;padding:2px 8px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);font:500 12px/1.4 var(--site-font);vertical-align:0}
+.cover time {margin-left:auto;font:12px/1.3 ui-monospace,monospace;color:var(--muted)}
+.cover b {font:500 16px/1.4 var(--site-font);color:var(--ink)}
+.cover-points {display:grid;gap:4px;font:400 14px/1.5 var(--site-font);color:var(--secondary)}
+.cover-points span {position:relative;padding-left:15px}
+.cover-points span::before {content:"";position:absolute;left:2px;top:.68em;width:5px;height:5px;border-radius:50%;background:var(--accent)}
 #academic-content .covers-note {margin:9px 0 0;font-size:12px;color:var(--muted)}
 @media(max-width:640px) {
-  #academic-content .covers {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  #academic-content .covers {grid-template-columns:minmax(0,1fr);gap:14px}
 }
 
 /* Google Scholar count beside each paper link. */
