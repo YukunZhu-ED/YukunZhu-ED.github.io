@@ -39,10 +39,13 @@
   view.append(bar);
 
   let list = [], at = 0;
-  const source = button => { const small = button.querySelector('img'); return small.dataset.full || small.src; };
+  const source = item => { const small = item.querySelector('img'); return small.dataset.full || small.src; };
+  // The row of a paper in the list; a cover finds it by its link.
+  const rowOf = item => item.closest('tr') || [...document.querySelectorAll('#publications tr[data-tags]')]
+    .find(row => [...row.querySelectorAll('a')].some(link => link.href === item.href));
   function show(index) {
     at = (index + list.length) % list.length;
-    const row = list[at].closest('tr'), name = row.querySelector('papertitle').textContent.trim();
+    const row = rowOf(list[at]), name = row.querySelector('papertitle').textContent.trim();
     picture.src = source(list[at]);
     picture.alt = 'Figure from: ' + name;
     title.textContent = name;
@@ -61,6 +64,15 @@
       show(list.indexOf(button));
     };
   });
+  // A click on a cover shows its figure; Ctrl, Shift or middle click still opens the paper.
+  const covers = [...document.querySelectorAll('a.cover')];
+  covers.forEach(card => card.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || !rowOf(card)) return;
+    event.preventDefault();
+    list = covers;
+    view.showModal();
+    show(covers.indexOf(card));
+  }));
   back.onclick = () => show(at - 1);
   next.onclick = () => show(at + 1);
   view.addEventListener('keydown', event => {

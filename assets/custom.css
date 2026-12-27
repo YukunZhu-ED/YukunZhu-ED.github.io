@@ -45,7 +45,7 @@
   background:var(--surface);color:var(--ink);text-decoration:none!important;box-shadow:0 1px 2px #0001,0 6px 18px #1020300f;transition:transform .3s var(--ease),box-shadow .3s;
 }
 #academic-content a.cover:is(:hover,:focus-visible) {color:var(--ink);transform:perspective(700px) translateY(-4px) rotateX(var(--lean,0deg)) rotateY(var(--turn,0deg));box-shadow:0 2px 4px #0002,0 14px 30px #10203024}
-.cover img {display:block;width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;background:#fff}
+.cover img {display:block;width:100%;height:auto;aspect-ratio:740/520;object-fit:contain;background:#fff}
 .cover-text {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:5px 8px;padding:11px 13px 14px}
 .cover-venue {overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 13px/1.3 var(--site-font)}
 .cover time {font:12px/1.3 ui-monospace,monospace;color:var(--muted)}
@@ -180,16 +180,16 @@ body .profile-meta .co-authors a:hover {color:var(--ink)}
 #academic-content a.paper-topic {display:inline-block;margin-left:10px;padding:0 9px;border-radius:99px;background:color-mix(in srgb,var(--link) 12%,transparent);font:400 12px/1.75 var(--site-font);color:var(--link);text-decoration:none!important;border-bottom:0!important;box-shadow:none!important;white-space:nowrap}
 #academic-content a.paper-topic:hover {background:color-mix(in srgb,var(--link) 22%,transparent)}
 
-/* Paper pictures are cut to the shape of the frame, so nothing is left blank. */
+/* Paper pictures show the whole figure; the files already have the shape of the frame. */
 #publications .zoom-figure {padding:0;aspect-ratio:1.55;max-height:none}
-#publications .zoom-figure img {object-fit:cover}
+#publications .zoom-figure img {object-fit:contain}
+#publications .zoom-figure:is(:hover,:focus-visible) img {transform:none}
 
 /* Covers: light follows the pointer, the picture comes a little closer. */
 #academic-content a.cover {position:relative}
 #academic-content a.cover::after {content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(circle at var(--x,50%) var(--y,0%),#ffffff3d,transparent 55%)}
 #academic-content a.cover:hover::after {opacity:1}
 .cover img {transition:transform .6s var(--ease),filter .3s}
-.cover:is(:hover,:focus-visible) img {transform:scale(1.05)}
 .cover-text {position:relative;background:var(--surface)}
 #academic-content a.cover:active {transform:scale(.98)}
 
@@ -214,5 +214,8 @@ body .profile-meta .co-authors a:hover {color:var(--ink)}
 .cite-chart.waiting i {height:1px}
 
 @media(prefers-reduced-motion:reduce) {
-  #academic-content a.cover:is(:hover,:focus-visible,:active),.cover:is(:hover,:focus-visible) img {transform:none}
+  #academic-content a.cover:is(:hover,:focus-visible,:active) {transform:none}
 }
+
+/* News dates stand out from the text beside them. */
+#academic-content .news-date-badge {font:600 13px/1.5 var(--site-font);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
