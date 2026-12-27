@@ -53,11 +53,13 @@
 #publications .cover-head .venue-badge,.cover-head .venue-badge {margin:0;padding:2px 8px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--secondary);font:500 12px/1.4 var(--site-font);vertical-align:0}
 #academic-content .cover-title {font:500 14px/1.45 var(--site-font);color:var(--secondary);text-decoration:none}
 #academic-content .cover-title:is(:hover,:focus-visible) {color:var(--link);text-decoration:underline}
-.cover-lead {margin:0;font:500 19px/1.35 var(--site-font);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.cover-lead {margin:0;font:500 20px/1.35 var(--site-font);letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.cover-lead em {font-style:normal;color:var(--link)}
 .cover-points {display:grid;gap:4px;font:400 14px/1.5 var(--site-font);color:var(--secondary)}
 .cover-points span {position:relative;padding-left:14px}
 .cover-points span::before {content:"";position:absolute;left:2px;top:.68em;width:4px;height:4px;border-radius:50%;background:var(--accent)}
 .shelf {position:relative;display:flex;gap:10px;margin-top:16px;padding:4px 0 6px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.shelf.more {-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 48px),#0000);mask-image:linear-gradient(to right,#000 calc(100% - 48px),#0000)}
 .shelf button {flex:0 0 104px;min-width:0;padding:0;border:0;background:none;color:var(--muted);font:500 12px/1.3 var(--site-font);text-align:left;cursor:grab;touch-action:pan-x pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .shelf img {box-sizing:border-box;border:1px solid var(--line);border-radius:7px;opacity:.75;pointer-events:none;transition:opacity .2s}
 .shelf span {display:block;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -72,8 +74,6 @@
 #academic-content .covers-note {margin:6px 0 0;font-size:12px;color:var(--muted)}
 .shelf-reset {padding:0;border:0;background:none;color:var(--link);font:inherit;text-decoration:underline;cursor:pointer}
 .shelf-reset[hidden] {display:none}
-/* Diagrams on white paper turn dark with the page; the viewer shows them as printed. */
-[data-theme=dark] .diagram {filter:invert(.88) hue-rotate(180deg)}
 @media(max-width:640px) {
   .covers>li {grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
   .shelf button {flex-basis:92px}
@@ -203,14 +203,15 @@ body .profile-meta .co-authors a:hover {color:var(--ink)}
 #academic-content a.paper-topic {display:inline-block;margin-left:10px;padding:0 9px;border-radius:99px;background:color-mix(in srgb,var(--link) 12%,transparent);font:400 12px/1.75 var(--site-font);color:var(--link);text-decoration:none!important;border-bottom:0!important;box-shadow:none!important;white-space:nowrap}
 #academic-content a.paper-topic:hover {background:color-mix(in srgb,var(--link) 22%,transparent)}
 
-/* Paper pictures show the whole figure; the files already have the shape of the frame. */
-#publications .zoom-figure {padding:0;aspect-ratio:1.55;max-height:none}
-#publications .zoom-figure img {object-fit:contain}
+/* Paper pictures show the whole figure; the frame takes the shape of each one, so nothing is left empty around it. */
+@media(min-width:641px) {#publications tr[data-tags] {grid-template-columns:27% minmax(0,1fr)}}
+#publications .zoom-figure {display:block;width:fit-content;max-width:100%;max-height:none;aspect-ratio:auto;padding:0;border-radius:8px}
+#publications .zoom-figure img {position:static;display:block;width:auto;height:auto;max-width:100%;max-height:220px;object-fit:contain}
 #publications .zoom-figure:is(:hover,:focus-visible) img {transform:none}
 
 /* White figures are toned down on the dark page until they are looked at. */
-[data-theme=dark] :is(.cover img:not(.diagram),.zoom-figure img) {filter:brightness(.88)}
-[data-theme=dark] :is(.cover,.zoom-figure):is(:hover,:focus-visible) img:not(.diagram) {filter:none}
+[data-theme=dark] :is(.cover,.zoom-figure,.shelf button) img {filter:brightness(.92)}
+[data-theme=dark] :is(.cover,.zoom-figure):is(:hover,:focus-visible) img {filter:none}
 
 /* Figure viewer with title, position and arrows. */
 #figure-view img {margin:0 auto;max-height:74vh}

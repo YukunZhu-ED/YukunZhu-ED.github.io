@@ -85,6 +85,23 @@
       } else choose(step ? list[(at + step + list.length) % list.length] : list.at(event.key === 'Home' ? 0 : -1), true);
     });
 
+    // The right edge fades while there is more to scroll to.
+    const fade = () => strip.classList.toggle('more', strip.scrollWidth - strip.scrollLeft - strip.clientWidth > 4);
+    strip.addEventListener('scroll', fade, {passive: true});
+    addEventListener('resize', fade);
+    fade();
+    // On a phone, a swipe across the paper shows the next one.
+    let start = null;
+    shelf.addEventListener('touchstart', event => { const [touch] = event.touches; start = event.touches.length === 1 ? [touch.clientX, touch.clientY] : null; }, {passive: true});
+    shelf.addEventListener('touchend', event => {
+      if (!start) return;
+      const [touch] = event.changedTouches, x = touch.clientX - start[0], y = touch.clientY - start[1];
+      start = null;
+      if (Math.abs(x) < 50 || Math.abs(x) < 2 * Math.abs(y)) return;
+      const list = order(), at = list.findIndex(tab => tab.tabIndex === 0);
+      choose(list[(at + (x < 0 ? 1 : -1) + list.length) % list.length]);
+    }, {passive: true});
+
     let drag = null, moved = false;
     const begin = () => { drag.on = moved = true; drag.tab.classList.add('dragging'); strip.classList.add('sorting'); follow(); };
     // Near the ends of the strip a drag also scrolls it, frame by frame.
