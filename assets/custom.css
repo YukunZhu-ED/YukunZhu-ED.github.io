@@ -74,12 +74,20 @@ body .profile-meta .scholar-stats a {padding:2px 10px;border:1px solid var(--lin
 .plain-list li b {flex:0 0 100px;font-weight:600;color:var(--ink)}
 #skills {margin-top:36px}
 
-/* photos inside an education entry */
-.lab-photos {margin:14px 0 0}
+/* LITECS photos below the projects */
+.lab-photos {margin:26px 0 0}
 .lab-photos > div {display:grid;grid-template-columns:1fr 1.36fr;gap:10px}
-.lab-photos .zoom-figure {padding:0;aspect-ratio:auto;height:190px}
+.lab-photos .zoom-figure {padding:0;aspect-ratio:auto;height:220px}
 .lab-photos .zoom-figure img {object-fit:cover}
-#experience .lab-photos figcaption {margin-top:8px;font-size:14px;line-height:1.5;color:var(--secondary)}
-#experience .lab-photos figcaption a {font-size:inherit}
+#academic-content .lab-photos figcaption {margin-top:8px;font-size:14px;line-height:1.5;color:var(--secondary)}
+#academic-content .lab-photos figcaption a {font-size:inherit}
 @media (max-width:600px) {.lab-photos > div {grid-template-columns:1fr}.lab-photos .zoom-figure {height:auto;aspect-ratio:1.6}}
 
+/* Month in the venue badge, JCR beside it. */
+#publications .venue-badge time {font:inherit;color:inherit;opacity:.75}
+#publications .venue-badge.jcr::before {content:none}
+
+/* University crests; the white disc keeps them readable in dark mode. */
+#experience .experience-logo {width:58px;height:58px;box-sizing:border-box;padding:3px;border-radius:50%;background:#fff}
+#experience .experience-outputs b {color:var(--ink);font-weight:600}
+@media (max-width:600px) {#experience .experience-logo {width:42px;height:42px;padding:2px}}
