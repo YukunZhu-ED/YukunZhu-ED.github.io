@@ -22,7 +22,7 @@
 #project-list .project-role {color:var(--ink)}
 #project-list .project-row .stars {white-space:nowrap;font-size:13px;text-align:right}
 .project-photos {display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-top:9px}
-.project-photos .zoom-figure {flex:none;width:112px;height:72px;padding:0;aspect-ratio:auto}
+.project-photos .zoom-figure {flex:none;background:none;width:112px;height:72px;padding:0;aspect-ratio:auto}
 .project-photos .zoom-figure:nth-child(2) {width:164px}
 .project-photos .zoom-figure img {width:100%;height:100%;object-fit:cover}
 .project-photos .zoom-figure > span {display:none}

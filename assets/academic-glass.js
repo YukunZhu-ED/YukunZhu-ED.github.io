@@ -85,10 +85,10 @@
     const rows = [...list.children];
     rows.forEach((row,i) => {
       const wasHidden = row.hidden;
-      row.hidden = !all && i >= 5;
+      row.hidden = !all && i >= 7;
       if (wasHidden && all) reveal(row);
     });
-    more.hidden = rows.length <= 5;
+    more.hidden = rows.length <= 7;
     more.textContent = all ? 'Show fewer projects' : 'Show all ' + rows.length + ' projects';
     more.setAttribute('aria-expanded', String(all));
   }
