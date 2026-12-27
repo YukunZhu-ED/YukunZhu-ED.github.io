@@ -179,3 +179,7 @@ body .profile-meta .co-authors a:hover {color:var(--ink)}
   .news-entry:hover .news-emoji {animation:emoji-nod .5s ease}
   @keyframes emoji-nod {30% {transform:rotate(-14deg) scale(1.15)} 65% {transform:rotate(9deg) scale(1.08)}}
 }
+
+/* The topics of a paper; a click filters the list. */
+#academic-content a.paper-topic {display:inline-block;margin-left:10px;padding:0 9px;border-radius:99px;background:color-mix(in srgb,var(--link) 12%,transparent);font:400 12px/1.75 var(--site-font);color:var(--link);text-decoration:none!important;border-bottom:0!important;box-shadow:none!important;white-space:nowrap}
+#academic-content a.paper-topic:hover {background:color-mix(in srgb,var(--link) 22%,transparent)}
