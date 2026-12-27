@@ -73,3 +73,13 @@ body .profile-meta .scholar-stats a {padding:2px 10px;border:1px solid var(--lin
 #awards time {flex:0 0 4ch}
 .plain-list li b {flex:0 0 100px;font-weight:600;color:var(--ink)}
 #skills {margin-top:36px}
+
+/* photos inside an education entry */
+.lab-photos {margin:14px 0 0}
+.lab-photos > div {display:grid;grid-template-columns:1fr 1.36fr;gap:10px}
+.lab-photos .zoom-figure {padding:0;aspect-ratio:auto;height:190px}
+.lab-photos .zoom-figure img {object-fit:cover}
+#experience .lab-photos figcaption {margin-top:8px;font-size:14px;line-height:1.5;color:var(--secondary)}
+#experience .lab-photos figcaption a {font-size:inherit}
+@media (max-width:600px) {.lab-photos > div {grid-template-columns:1fr}.lab-photos .zoom-figure {height:auto;aspect-ratio:1.6}}
+
