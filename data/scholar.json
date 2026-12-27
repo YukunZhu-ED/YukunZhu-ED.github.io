@@ -3,6 +3,11 @@
  "citations": 147,
  "h_index": 7,
  "i10_index": 6,
+ "by_year": {
+  "2024": 14,
+  "2025": 40,
+  "2026": 83
+ },
  "papers": {
   "qjMakFHDy7sC": {
    "title": "A novel NOx emission prediction model for multimodal operational utility boilers considering local features and prior knowledge",

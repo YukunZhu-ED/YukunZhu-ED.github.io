@@ -28,6 +28,10 @@ def fetch():
 
 def parse(page):
     totals = [int(n) for n in re.findall(r'<td class="gsc_rsb_std">(\d+)</td>', page)]
+    # Bars are numbered from the newest year (1) back; years without citations have no bar.
+    years = re.findall(r'<span class="gsc_g_t"[^>]*>(\d{4})</span>', page)
+    bars = {int(back): int(n) for back, n in re.findall(r'class="gsc_g_a" style="[^"]*z-index:(\d+)"><span class="gsc_g_al">(\d+)</span>', page)}
+    by_year = {year: bars.get(len(years) - i, 0) for i, year in enumerate(years)}
     papers = {}
     for row in re.findall(r'<tr class="gsc_a_tr">.*?</tr>', page, re.S):
         links = {}
@@ -43,7 +47,7 @@ def parse(page):
                          'url': url if url.startswith('https://scholar.google.com/') else ''}
     if len(totals) < 6 or not papers:
         raise ValueError('the profile table was not found (probably a verification page)')
-    return {'citations': totals[0], 'h_index': totals[2], 'i10_index': totals[4], 'papers': papers}
+    return {'citations': totals[0], 'h_index': totals[2], 'i10_index': totals[4], 'by_year': by_year, 'papers': papers}
 
 
 def main(path):
@@ -51,6 +55,8 @@ def main(path):
     age = (date.today() - date.fromisoformat(old['updated'])).days if old else None
     try:
         new = parse(fetch())
+        if old and not new['by_year']:
+            new['by_year'] = old.get('by_year', {})
         if old and len(new['papers']) < len(old['papers']) / 2:
             raise ValueError(f"only {len(new['papers'])} papers found, expected about {len(old['papers'])}")
     except (urllib.error.URLError, TimeoutError, ValueError, KeyError, AttributeError) as error:

@@ -13,21 +13,18 @@
   #publications tr[data-tags] > td.paper-media:has(.venue-tile) {display:none}
 }
 
-/* Projects are listed by funder, role and dates rather than GitHub stars. */
-#project-list .project-row {display:grid;grid-template-columns:minmax(0,1fr) 172px 92px 126px;align-items:center;gap:18px;padding:11px 0}
+/* Projects: title and dates, then one quiet line with type, funder and role. */
+#project-list .project-row {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:7px 24px;padding:17px 0}
 #project-list .project-name {color:var(--ink);font-size:16px;font-weight:550;line-height:1.4;letter-spacing:-.015em}
-#project-list .project-row span[lang] {display:block;margin-top:2px;font-size:13px;font-weight:400;letter-spacing:0;color:var(--muted)}
-#project-list .project-row small {display:block;font-size:13px;line-height:1.4}
-#project-list .project-row small span[lang] {font:400 12px/1.4 var(--site-font)}
-#project-list .project-role {color:var(--ink)}
+#project-list .project-name span {display:block;margin-top:3px;font-size:14px;font-weight:400;letter-spacing:0;color:var(--secondary)}
 #project-list .project-row .stars {white-space:nowrap;font-size:13px;text-align:right}
-@media(max-width:740px) {
-  #project-list .project-row {grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
-  #project-list .project-name {grid-column:1/-1}
-  #project-list .project-row .project-funder {grid-column:1;grid-row:2/4}
-  #project-list .project-row .project-role {grid-column:2;grid-row:2;text-align:right}
-  #project-list .project-row .project-role span[lang] {display:inline;margin-left:5px}
-  #project-list .project-row .stars {grid-column:2;grid-row:3}
+#project-list .project-meta {grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;margin:0;font:400 13px/1.5 var(--site-font);color:var(--muted)}
+#project-list .project-kind {padding:1px 9px;border:1px solid var(--line);border-radius:99px;font-size:12px;color:var(--secondary)}
+#project-list .project-honour {font-weight:600;color:var(--ink)}
+#project-list .project-honour span[lang] {margin-left:5px;font-weight:400}
+@media(max-width:560px) {
+  #project-list .project-row {grid-template-columns:minmax(0,1fr)}
+  #project-list .project-row .stars {grid-column:1;grid-row:3;justify-self:start}
 }
 
 /* Patents reuse the look of the awards list, but wrap. */
@@ -42,9 +39,6 @@
 #intro-story .intro-scenes {scrollbar-width:none}
 
 /* Featured papers as covers. */
-.scholar-stats {display:flex;justify-content:center;gap:8px;margin-top:9px}
-body .profile-meta .scholar-stats a {padding:2px 10px;border:1px solid var(--line);border-radius:99px;font-size:12px;text-decoration:none;color:var(--secondary)}
-.scholar-stats b {color:var(--ink);font-weight:600}
 #academic-content .covers {list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0 0;padding:0}
 #academic-content a.cover {
   position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:12px;color:#fff;text-decoration:none;
@@ -121,8 +115,7 @@ body .profile-meta .scholar-stats a {padding:2px 10px;border:1px solid var(--lin
 #publications .year-row th {display:block;padding:24px 0 8px;text-align:left}
 #publications .year-row h3 {margin:0;font:500 24px/1.2 var(--site-font);letter-spacing:-.02em;color:var(--ink)}
 
-/* Grant or commissioned project */
-#project-list .project-kind {display:block;margin-top:3px;font:400 12px/1.4 var(--site-font);color:var(--muted)}
+/* Project type filter */
 .project-filter {display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px -11px}
 .project-filter button {padding:5px 11px;border:0;border-radius:99px;background:none;font:500 13px/1.4 var(--site-font);color:var(--secondary)}
 .project-filter button small {margin-left:3px;font:400 12px/1 var(--site-font);opacity:.6}
@@ -137,8 +130,6 @@ body .profile-meta .scholar-stats a {padding:2px 10px;border:1px solid var(--lin
 /* The ministry appraisal stands out in the awards and in its project row. */
 .award-top {font-size:1.1em}
 .award-zh {display:block;font-size:13px;color:var(--muted)}
-#project-list .project-row .project-honour {display:inline-block;margin-top:6px;padding:2px 9px;border:1px solid var(--line);border-radius:12px;font-size:12px;font-weight:600;letter-spacing:0;color:var(--ink)}
-#project-list .project-row .project-honour span[lang] {display:inline-block;margin:0 0 0 6px;font-size:12px}
 
 /* Patents: status, Chinese title and inventors */
 .patent-title {color:var(--ink);font-weight:500}
@@ -146,3 +137,37 @@ body .profile-meta .scholar-stats a {padding:2px 10px;border:1px solid var(--lin
 .patent-status.granted {background:var(--ink);color:var(--page);border-color:transparent}
 .patent-zh {display:block;font-size:13px;color:var(--muted)}
 .patent-zh strong {color:var(--ink);font-weight:600}
+#publications .year-row h3 small {margin-left:8px;font:400 13px/1 var(--site-font);letter-spacing:0;color:var(--muted)}
+
+/* Scholar card in the left column */
+.scholar-stats {box-sizing:border-box;width:100%;max-width:300px;margin:18px auto 0;text-align:left}
+.scholar-stats h2 {margin:0;padding:0;font:600 13px/1.4 var(--site-font);letter-spacing:0;color:var(--ink)}
+body .profile-meta .scholar-stats h2 a {font:inherit;color:inherit;text-decoration:none}
+.scholar-stats dl {display:grid;grid-template-columns:repeat(3,1fr);margin:8px 0 0;padding:10px 0;border-block:1px solid var(--line)}
+.scholar-stats dd {margin:0;font:500 22px/1.2 var(--site-font);letter-spacing:-.02em;color:var(--ink)}
+.scholar-stats dt {font:400 12px/1.4 var(--site-font);color:var(--muted)}
+.cite-chart {display:flex;align-items:flex-end;justify-content:space-around;gap:8px;height:96px;margin:12px 0 16px;padding:0;list-style:none}
+.cite-chart li {display:grid;grid-template-rows:auto auto auto;justify-items:center;flex:1}
+.cite-chart b {font:500 12px/1.5 var(--site-font);color:var(--ink)}
+.cite-chart i {width:22px;height:calc(var(--h) * 54px);min-height:1px;border-radius:4px 4px 0 0;background:var(--accent);transition:opacity .2s}
+.cite-chart li:hover i {opacity:.75}
+.cite-chart span {width:100%;padding-top:4px;border-top:1px solid var(--line);text-align:center;font:400 12px/1.4 var(--site-font);color:var(--muted)}
+.cite-chart {gap:0}
+.co-authors {display:flex;flex-wrap:wrap;gap:4px 14px;margin:6px 0 0}
+body .profile-meta .co-authors a {font:400 13px/1.6 var(--site-font);color:var(--secondary)}
+body .profile-meta .co-authors a:hover {color:var(--ink)}
+.scholar-stats + .intro-launch {margin-top:14px}
+
+/* Research areas and highlights balance the Scholar card. */
+.biography h2 {margin:24px 0 0;padding:0 0 6px;border-bottom:1px solid var(--line);font:600 13px/1.4 var(--site-font);letter-spacing:0;color:var(--ink)}
+.focus-list,.highlight-list {list-style:none;margin:12px 0 0;padding:0;font:400 13px/1.5 var(--site-font);color:var(--secondary)}
+.focus-list {display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.focus-list a {font-size:15px;font-weight:500}
+.focus-list span {display:block;margin-top:3px}
+.highlight-list {display:grid;gap:7px;font-size:14px}
+#tagFilter {scroll-margin-top:90px}
+@media(max-width:700px) {
+  .biography h2 {width:100%;box-sizing:border-box}
+  .focus-list {width:100%}
+}
+@media(max-width:420px) {.focus-list {gap:14px 16px}}
