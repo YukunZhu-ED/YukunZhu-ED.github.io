@@ -50,7 +50,7 @@
 .cover-head {display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .cover-venue {font:600 15px/1.3 var(--site-font);color:var(--link)}
 #publications .cover-head .venue-badge,.cover-head .venue-badge {margin:0;padding:2px 8px;border:1px solid var(--line);border-radius:99px;background:none;color:var(--ink);font:500 12px/1.4 var(--site-font);vertical-align:0}
-.cover time {margin-left:auto;font:12px/1.3 ui-monospace,monospace;color:var(--muted)}
+.cover time {margin-left:auto;font:600 20px/1.2 var(--site-font);letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:var(--ink)}
 .cover b {font:500 16px/1.4 var(--site-font);color:var(--ink)}
 .cover-points {display:grid;gap:4px;font:400 14px/1.5 var(--site-font);color:var(--secondary)}
 .cover-points span {position:relative;padding-left:15px}
