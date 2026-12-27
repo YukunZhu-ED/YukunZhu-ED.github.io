@@ -111,3 +111,8 @@ body .profile-meta .scholar-stats a {padding:2px 10px;border:1px solid var(--lin
   .tag-row {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
   #tagFilter .tag-btn[data-group="role"] {grid-column:span 2}
 }
+
+/* Examiner comment under the MScR */
+#experience .examiner-quote {margin:8px 0 2px;background:none !important;border-radius:0;padding:0 0 0 12px;border-left:2px solid var(--line);color:var(--secondary)}
+#experience .examiner-quote p {margin:0;font-size:14px;line-height:1.5;font-style:italic}
+#experience .examiner-quote footer {margin-top:2px;font-size:12px;color:var(--muted)}
