@@ -113,7 +113,8 @@
   const image = dialog.querySelector('img');
   document.querySelectorAll('.zoom-figure').forEach(button => {
     button.onclick = () => {
-      image.src = button.querySelector('img').src;
+      const small = button.querySelector('img');
+      image.src = small.dataset.full || small.src;
       image.alt = button.closest('tr')?.querySelector('papertitle').textContent ?? button.querySelector('img').alt;
       dialog.showModal();
       reveal(dialog);
