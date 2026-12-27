@@ -18,7 +18,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="images/icon/mobius.svg">
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/academic-glass.css?v=9f3fea64">
-  <link rel="stylesheet" href="assets/custom.css?v=56cc3658">
+  <link rel="stylesheet" href="assets/custom.css?v=f2337c3d">
   <script defer src="assets/scholar.js?v=9dab6cbc"></script>
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('yz-theme') || 'dark'; } catch (_) {}
@@ -359,8 +359,6 @@
               const chosen = {};
               let expanded = false;
               const buttons = Array.from(filter.querySelectorAll('.tag-btn'));
-              const selectedHead = document.getElementById('selectedHead');
-              const timeline = Array.from(document.querySelectorAll('.year-row[data-year],tr[data-tags]'));
               const reset = filter.querySelector('.tag-reset');
               buttons.forEach(btn => { if (btn !== reset) btn.insertAdjacentHTML('beforeend', '<span class="tag-count"></span>'); });
 
@@ -370,19 +368,14 @@
               }
 
               function updatePublications() {
-                // Without a filter, selected papers lead the list; with one, everything is in time order.
-                const plain = !Object.values(chosen).some(Boolean);
-                timeline.forEach(row => toggleRow.before(row));
-                if (plain) selectedHead.after(...rows.filter(row => 'selected' in row.dataset));
-                selectedHead.hidden = !plain;
-                const matchingRows = Array.from(document.querySelectorAll('tr[data-tags]')).filter(row => matches(row, chosen));
+                const matchingRows = rows.filter(row => matches(row, chosen));
                 rows.forEach(function(row) { row.style.display = 'none'; });
                 matchingRows.forEach(function(row, index) {
                   if (expanded || index < maxVisible) row.style.display = '';
                 });
 
                 document.querySelectorAll('.year-row[data-year]').forEach(function(head) {
-                  head.hidden = !matchingRows.some(row => row.style.display === '' && !(plain && 'selected' in row.dataset) && row.dataset.tags.split(',').includes(head.dataset.year));
+                  head.hidden = !matchingRows.some(row => row.style.display === '' && row.dataset.tags.split(',').includes(head.dataset.year));
                 });
 
                 const more = matchingRows.length - maxVisible;
@@ -494,7 +487,6 @@
   <symbol id="resource-model" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
 </svg>
           <table id="publications" class="publications-table"><tbody>
-<tr class="year-row" id="selectedHead" hidden><th scope="rowgroup" colspan="2"><h3>Selected <small>First author · JCR Q1</small></h3></th></tr>
 <tr class="year-row" data-year="2026"><th scope="rowgroup" colspan="2"><h3>2026</h3></th></tr>
 <tr data-tags="laser,journal,coauthor,2026">
             <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge figure"><img src="images/paper/thumb-tim.webp" data-full="images/paper/fig-tim.webp" width="744" height="480" alt="Figure from: High-Speed Gas-Turbine Exhaust Thermometry Using Multi-Line Wavelength Modulation Spectroscopic Tomography" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
@@ -517,7 +509,7 @@
               <span class="profile-author">Guangting Liao</span>, <span class="profile-author">Cong Yu</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Wei Fan</span>, <span class="profile-author">Haiquan Yu</span>, <span class="profile-author">Qiang Wang</span><br>
               <a href="https://doi.org/10.1021/acsomega.6c09912" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/citations?user=h5K5LXEAAAAJ" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="Se3iqnhoufwC" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>0</b></a> <a href="#tagFilter" class="paper-topic" data-focus="topic:boiler" title="Show all papers on this topic">Combustion optimization</a><p>Couples iTransformer and TimesNet through a gated residual branch for stable multistep forecasts.</p></td>
           </tr>
-<tr data-tags="boiler,journal,lead,2026" class="publication-featured" data-selected>
+<tr data-tags="boiler,journal,lead,2026" class="publication-featured">
             <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge figure"><img src="images/paper/thumb-eaai.webp" data-full="images/paper/fig-eaai.webp" width="744" height="480" alt="Figure from: A spatial-temporal filtering and adaptation framework for nitrogen oxides emission prediction in utility boilers under out-of-domain deep peak-shaving scenarios" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
             <td><a class="paper-title" href="https://doi.org/10.1016/j.engappai.2026.116095" target="_blank" rel="noopener noreferrer"><papertitle>A spatial-temporal filtering and adaptation framework for nitrogen oxides emission prediction in utility boilers under out-of-domain deep peak-shaving scenarios</papertitle></a>
               <div class="paper-marks"><span class="venue-badge kind">Journal</span> <span class="venue-badge role">◆ First author</span> <span class="venue-badge accepted">EAAI · <time datetime="2026-09">Sep. 2026</time></span> <span class="venue-badge jcr">JCR Q1 · IF 9.0</span></div>
@@ -631,7 +623,7 @@
               <span class="profile-author">Shuo Chen</span>, <span class="profile-author">Cong Yu*</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Wei Fan</span>, <span class="profile-author">Haiquan Yu</span>, <span class="profile-author">Tihua Zhang</span><br>
               <a href="https://doi.org/10.1016/j.jtice.2023.105252" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=18222251558328321889" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="9yKSN-GCB0IC"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>24</b></a> <a href="#tagFilter" class="paper-topic" data-focus="topic:boiler" title="Show all papers on this topic">Combustion optimization</a><p>A data-driven NOx modelling framework for peak-shaving utility boilers that learns the data distribution of each operating mode.</p></td>
           </tr>
-<tr data-tags="boiler,journal,lead,2024" class="publication-featured" data-selected>
+<tr data-tags="boiler,journal,lead,2024" class="publication-featured">
             <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge figure"><img src="images/paper/thumb-energy24.webp" data-full="images/paper/fig-energy24.webp" width="744" height="480" alt="Figure from: Mechanism-enhanced data-driven method for the joint optimization of boiler combustion and selective catalytic reduction systems considering gas temperature deviations" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
             <td><a class="paper-title" href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer"><papertitle>Mechanism-enhanced data-driven method for the joint optimization of boiler combustion and selective catalytic reduction systems considering gas temperature deviations</papertitle></a>
               <div class="paper-marks"><span class="venue-badge kind">Journal</span> <span class="venue-badge role">◆ First author</span> <span class="venue-badge accepted">Energy · <time datetime="2024-01">Jan. 2024</time></span> <span class="venue-badge jcr">JCR Q1 · IF 10.1</span></div>
@@ -653,7 +645,7 @@
               <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">朱宇坤</strong>, <span class="profile-author">黎恒</span>, <span class="profile-author">梁怡恬</span>, <span class="profile-author">熊昕</span><br>
               <a href="https://kns.cnki.net/kcms2/article/abstract?v=laPQaQ7a6TL9t8tzu88drtWW781FCijuNN7TbBbry4XcN-FGXrfDoSjCEMp0pv0xFL8aIqyUy7EeCzClaF_cmG8kVTnbfwtF9fulQ2J4c8Jo6qnzHfQH0nBbk9VFhV5gflTnPJJGNtlcPUfVFRdHIH6WzuueLMML-jpDBk6xD4ojzkhJk5lnlQ==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a></td>
           </tr>
-<tr data-tags="boiler,journal,lead,2023" class="publication-featured" data-selected>
+<tr data-tags="boiler,journal,lead,2023" class="publication-featured">
             <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge figure"><img src="images/paper/thumb-P2.webp" data-full="images/paper/P2.webp" width="744" height="480" alt="Figure from: A novel NOx emission prediction model for multimodal operational utility boilers considering local features and prior knowledge" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
             <td><a class="paper-title" href="https://doi.org/10.1016/j.energy.2023.128128" target="_blank" rel="noopener noreferrer"><papertitle>A novel NOx emission prediction model for multimodal operational utility boilers considering local features and prior knowledge</papertitle></a>
               <div class="paper-marks"><span class="venue-badge kind">Journal</span> <span class="venue-badge role">◆ First author</span> <span class="venue-badge accepted">Energy · <time datetime="2023-06">Jun. 2023</time></span> <span class="venue-badge jcr">JCR Q1 · IF 10.1</span></div>

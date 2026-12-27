@@ -138,7 +138,6 @@
 .patent-status.granted {background:var(--ink);color:var(--page);border-color:transparent}
 .patent-zh {display:block;font-size:13px;color:var(--muted)}
 .patent-zh strong {color:var(--ink);font-weight:600}
-#publications .year-row h3 small {margin-left:8px;font:400 13px/1 var(--site-font);letter-spacing:0;color:var(--muted)}
 
 /* Scholar card in the left column */
 .scholar-stats {box-sizing:border-box;width:100%;max-width:300px;margin:18px auto 0;text-align:left}
