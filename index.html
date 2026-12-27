@@ -1,0 +1,963 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Yukun Zhu | 朱宇坤</title>
+  <meta name="author" content="Yukun Zhu">
+  <meta name="description" content="Yukun Zhu is a PhD student at the University of Edinburgh working on laser absorption tomography, TDLAS measurement and data-driven combustion optimization.">
+  <link rel="canonical" href="https://yukunzhu-ed.work/">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Yukun Zhu | 朱宇坤">
+  <meta property="og:description" content="Yukun Zhu is a PhD student at the University of Edinburgh working on laser absorption tomography, TDLAS measurement and data-driven combustion optimization.">
+  <meta property="og:url" content="https://yukunzhu-ed.work/">
+  <meta property="og:image" content="https://yukunzhu-ed.work/images/my/profile.jpg">
+  <meta property="og:image:alt" content="Portrait of Yukun Zhu">
+  <meta name="twitter:card" content="summary">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="images/icon/mobius.svg">
+  <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/academic-glass.css">
+  <link rel="stylesheet" href="assets/custom.css">
+  <script defer src="assets/scholar.js"></script>
+  <script>
+    try { document.documentElement.dataset.theme = localStorage.getItem('yz-theme') || 'light'; } catch (_) {}
+  </script>
+</head>
+<body>
+  <canvas id="whale-water" aria-hidden="true"></canvas>
+  <script defer src="assets/ascii-ocean.js"></script>
+  <div class="reading-progress" aria-hidden="true"></div>
+  <header class="glass-header">
+    <a class="glass-monogram" href="#about" aria-label="Yukun Zhu — home"><canvas width="96" height="96" aria-hidden="true">YZ.</canvas></a>
+    <nav class="glass-nav" aria-label="Main navigation">
+      <span class="glass-nav-indicator" aria-hidden="true"></span>
+      <a href="#about" aria-current="location">About</a>
+      <a href="#research-heading">Research</a>
+      <a href="#experience">Education</a>
+      <a href="#projects-heading">Projects</a>
+    </nav>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark theme" aria-pressed="false">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.5 13A8.5 8.5 0 0 1 11 3.5 8.5 8.5 0 1 0 20.5 13Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>
+    </button>
+  </header>
+  
+
+  <section id="about" class="profile" aria-labelledby="profile-name">
+  <aside>
+    <div class="portrait-frame">
+      <img src="images/my/profile.jpg" alt="Yukun Zhu">
+      <nav class="portrait-dock" aria-label="Contact and profiles"><a aria-label="Copy email" data-hint="Copy email" href="mailto:zyk7915@163.com" id="email-copy" class="email-link" title="Click to copy email">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+                    <path d="m3 7 9 6 9-6"></path>
+                  </svg></a>
+<a aria-label="Google Scholar" data-hint="Google Scholar" title="Google Scholar" target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=h5K5LXEAAAAJ"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg></a>
+<a aria-label="ORCID" data-hint="ORCID" title="ORCID" target="_blank" rel="noopener noreferrer" href="https://orcid.org/0009-0003-9891-730X"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 10.5V17M8 7.2v.1M12 7.5V17h2a4.75 4.75 0 0 0 0-9.5Z"/></svg></a>
+<a aria-label="ResearchGate" data-hint="ResearchGate" title="ResearchGate" target="_blank" rel="noopener noreferrer" href="https://www.researchgate.net/profile/Yukun-Zhu-6"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V8h4.2a3.2 3.2 0 0 1 0 6.4H4M8 14.4 11.5 19M20.5 6.2A2.7 2.7 0 0 0 15 7v2.500a2.750 2.750 0 0 0 5.500 0V8.600H18.200"/></svg></a>
+<a aria-label="GitHub" data-hint="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer" href="https://github.com/YukunZhu-ED"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"></path></svg></a>
+<a aria-label="Lab: 流程工业智能制造实验室" data-hint="Lab" title="Lab: 流程工业智能制造实验室" target="_blank" rel="noopener noreferrer" href="https://www.labxing.com/lab/2199/home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.500 18.500A1.700 1.700 0 0 0 6 21h12a1.700 1.700 0 0 0 1.500-2.500L14 9V3M7.500 15h9"/></svg></a>
+</nav>
+    </div>
+    <div class="profile-meta"><a href="mailto:zyk7915@163.com">zyk7915@163.com</a>
+    <div class="scholar-stats" title="Google Scholar, updated 2026-12-27"><a href="https://scholar.google.com/citations?user=h5K5LXEAAAAJ" target="_blank" rel="noopener noreferrer"><b data-scholar-total="citations">147</b> citations</a><a href="https://scholar.google.com/citations?user=h5K5LXEAAAAJ" target="_blank" rel="noopener noreferrer"><b data-scholar-total="h_index">7</b> h-index</a></div>
+    <div class="intro-launch">
+    <button id="intro-play" type="button" aria-haspopup="dialog" aria-controls="intro-story">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="12" fill="currentColor"/>
+        <path fill="var(--page)" d="M9.4 7.9a.65.65 0 0 1 1-.55l6.25 4.1a.65.65 0 0 1 0 1.1l-6.25 4.1a.65.65 0 0 1-1-.55Z"/>
+      </svg>
+      <span lang="en">Meet me</span>
+      <span class="intro-line" aria-hidden="true">
+        <svg viewBox="0 0 64 22" preserveAspectRatio="none" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path vector-effect="non-scaling-stroke" d="M-64 11 h12 q2 0 3-2 t3 0 q1 2 3 2 h3 l2 3 3-12 4 16 3-7 h4 c3 0 3-3.5 6-3.5 s3 3.5 6 3.5 h12 h12 q2 0 3-2 t3 0 q1 2 3 2 h3 l2 3 3-12 4 16 3-7 h4 c3 0 3-3.5 6-3.5 s3 3.5 6 3.5 h12"/>
+        </svg>
+      </span>
+      <time datetime="PT52S">0:52</time>
+    </button>
+    </div>
+    </div>
+  </aside>
+  <div class="biography">
+    <div class="profile-names">
+      <h1 id="profile-name">Yukun Zhu</h1>
+    <button type="button" id="astronaut-btn" title="点击复制简介" aria-label="朱宇坤，点击复制简介">朱宇坤 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></button>
+    </div>
+    <p>I am a PhD student in the School of Engineering at <a href="https://www.ed.ac.uk" target="_blank" rel="noopener noreferrer">The University of Edinburgh</a>, supervised by <a href="https://eng.ed.ac.uk/about/people/dr-chang-liu" target="_blank" rel="noopener noreferrer">Dr. Chang Liu</a> and <a href="https://eng.ed.ac.uk/about/people/professor-brian-peterson" target="_blank" rel="noopener noreferrer">Prof. Brian Peterson</a>.</p>
+    <p>I work on laser absorption tomography, which images temperature and gas concentration inside combustion without touching it. My wider interests are TDLAS measurement, combustion optimization, microscale radiative heat transfer and quantum computing.</p>
+    <p>I completed my MScR at Edinburgh with <strong>Distinction</strong> in 2026. Before that, I studied at <a href="https://www.jhun.edu.cn/" target="_blank" rel="noopener noreferrer">Jianghan University</a> with <a href="https://jjxy.jhun.edu.cn/25/b9/c5953a140729/page.psp" target="_blank" rel="noopener noreferrer">Dr. Cong Yu</a>, building data-driven models that help power-plant boilers burn cleaner. I have co-authored more than twenty papers and hold two granted invention patents.</p>
+  </div>
+</section>
+  <dialog id="intro-story" lang="zh-CN" aria-label="认识朱宇坤">
+    <div class="intro-sky" aria-hidden="true"><canvas id="intro-flock"></canvas></div>
+    <header>
+      <div class="intro-track" aria-hidden="true"></div>
+      <div class="intro-lang" role="group" aria-label="介绍语言 / Language">
+        <button type="button" data-lang="zh-CN" lang="zh-CN" aria-label="中文" aria-pressed="true">中</button>
+        <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" data-action="close" autofocus><b>跳过</b> <span aria-hidden="true">×</span></button>
+    </header>
+    <div class="intro-scenes" aria-live="polite" aria-atomic="true">
+<section class="work-scene" data-backdrop="dawn" data-seconds="12"><img src="images/my/profile.jpg" alt="" width="88" height="88"><h2 data-en="Yukun Zhu">朱宇坤</h2><ul class="intro-work"><li><h3 data-en="PhD student">博士研究生</h3><p data-en="Yukun is a PhD student in the School of Engineering at the University of Edinburgh, supervised by Dr. Chang Liu and Prof. Brian Peterson.">就读于爱丁堡大学工程学院，导师为 Chang Liu 博士和 Brian Peterson 教授。</p></li><li><h3 data-en="MScR with Distinction">研究型硕士</h3><p data-en="Yukun completed a Master by Research at Edinburgh in 2026, awarded with Distinction and supervised by Dr. Chang Liu and Prof. Nicholas Polydorides.">2026 年在爱丁堡大学获研究型硕士学位，成绩为 Distinction，导师为 Chang Liu 博士和 Nicholas Polydorides 教授。</p></li><li><h3 data-en="Undergraduate years">本科阶段</h3><p data-en="From 2020 to 2024 Yukun studied at Jianghan University with Dr. Cong Yu, starting out in research with combustion data from power-plant boilers.">2020 至 2024 年就读于江汉大学，师从喻聪博士，从电站锅炉的燃烧数据开始做研究。</p></li></ul></section>
+<section class="work-scene" data-backdrop="volcano" data-seconds="15" hidden><h2 data-en="Research interests">研究方向</h2><ul class="intro-work"><li><h3 data-en="TDLAS measurement">TDLAS 测量</h3><p data-en="Passing a tunable laser through hot gas and reading temperature and species concentration from its absorption spectrum, without touching the flame.">用可调谐激光穿过燃烧气体，从吸收光谱中非接触地读出温度和组分浓度。</p></li><li><h3 data-en="Combustion optimization">燃烧优化</h3><p data-en="Combining combustion mechanisms with operating data, so that boilers stay efficient and low-emission as their load changes.">把燃烧机理和运行数据结合起来，让锅炉在负荷多变时依然高效、低排放。</p></li><li><h3 data-en="Microscale radiative heat transfer">微尺度辐射换热</h3><p data-en="Analysing how heat moves between microstructures and interfaces.">分析微结构与界面之间的传热过程。</p></li><li><h3 data-en="Quantum computing">量子计算</h3><p data-en="Exploring optimized computational methods for quantum detuning.">关注量子失谐问题的优化计算方法。</p></li></ul></section>
+<section class="work-scene" data-backdrop="fjord" data-seconds="16" hidden><h2 data-en="Selected work">代表性工作</h2><ul class="intro-work"><li><h3 data-en="Faster laser absorption tomography">更快的激光吸收层析成像</h3><p data-en="Nesterov acceleration cuts the time to reconstruct temperature and concentration fields by more than two orders of magnitude at comparable accuracy. I2MTC 2026.">用 Nesterov 加速重建温度场与浓度场，在精度相当的前提下，计算时间缩短两个数量级以上。发表于 I2MTC 2026。</p></li><li><h3 data-en="Gas-turbine exhaust thermometry">燃气轮机尾焰测温</h3><p data-en="Co-authored in-situ 2D temperature measurements of a gas-turbine exhaust plume using spectroscopic tomography. IEEE TIM, 2026.">参与用多谱线波长调制光谱层析，原位测量燃气轮机尾焰的二维温度场。发表于 IEEE TIM，2026。</p></li><li><h3 data-en="NOx prediction under deep peak-shaving">深度调峰下的 NOx 预测</h3><p data-en="Proposed the Time Filter Net framework for boiler loads outside the training range. EAAI, 2026.">提出 TFN 框架，应对训练工况之外的锅炉负荷。发表于 EAAI，2026。</p></li><li><h3 data-en="Safety monitoring for civil explosives">民爆生产安全监控</h3><p data-en="A core member of a safety monitoring project appraised by China’s MIIT as internationally advanced.">作为核心成员参与智能安全监控系统，成果经工信部鉴定为国际先进水平。</p></li></ul></section>
+<section class="work-scene" data-backdrop="galaxies" data-seconds="10" hidden><h2 data-en="Beyond combustion">跨界探索</h2><ul class="intro-work"><li><h3 data-en="Financial volatility">金融波动率预测</h3><p data-en="Co-authored a study of whether multi-scale GARCH information improves volatility prediction. Finance Research Letters, 2025.">参与研究多尺度 GARCH 信息能否改善波动率预测，发表于 Finance Research Letters，2025。</p></li><li><h3 data-en="Computer vision">计算机视觉</h3><p data-en="Improved the RTMDet-Light model to detect tennis balls in scenes with heavy shadows. IET Image Processing, 2025.">改进 RTMDet-Light 模型，在多阴影场景中检测网球，发表于 IET Image Processing，2025。</p></li><li><h3 data-en="Mathematical modelling">数学建模</h3><p data-en="Two M Prizes in the MCM/ICM, and first of 2,439 teams in the first Dingding Cup Big Data Challenge.">两获美国大学生数学建模竞赛 M 奖；首届“钉钉杯”大数据挑战赛在 2439 支队伍中排名第一。</p></li></ul></section>
+<section class="work-scene" data-backdrop="horizon" data-seconds="6" hidden><h2 data-en="Keep Exploring.">保持探索</h2><ul class="intro-work"><li><h3 data-en="Let’s talk">欢迎交流</h3><p data-en="If you are also interested in combustion diagnostics, spectroscopy or data-driven modelling, an email is always welcome.">如果你也对燃烧诊断、光谱测量或数据驱动建模感兴趣，欢迎来信聊聊。</p></li></ul><a class="intro-contact" href="mailto:zyk7915@163.com"><span data-en="Send an email">邮件联系</span> <span aria-hidden="true">↗</span></a></section>
+    </div>
+    <div class="intro-bottom">
+      <div class="intro-algorithm"><span lang="en">Powered by</span> <a target="_blank" rel="noopener noreferrer"></a></div>
+    <div class="intro-controls">
+      <button type="button" data-action="prev" aria-label="Previous slide">←</button>
+      <button type="button" data-action="pause">Pause</button>
+      <button type="button" data-action="next" aria-label="Next slide">→</button>
+    </div>
+    </div>
+  </dialog>
+  <main id="academic-content">
+<section id="news" class="reading-section">
+  <div class="section-line">
+    <h2>News</h2>
+    <button type="button" id="all-news" aria-haspopup="dialog" aria-controls="news-archive">All news</button>
+  </div>
+  <ul class="updates">
+<li class="news-entry"><time class="news-date-badge" datetime="2026-12">Dec. 2026</time><div><button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-2612-14948">New preprint</button> posted on <span class="news-highlight">arXiv</span>.<ul class="news-papers" id="news-papers-2612-14948" hidden><li><a href="https://arxiv.org/abs/2612.14948" target="_blank" rel="noopener noreferrer">Robust bounds on variance products under restricted unitary control</a></li></ul></div></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2026-12">Dec. 2026</time><div><button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-TIM-2026-3764622">One paper</button> published in <span class="news-highlight">IEEE Transactions on Instrumentation and Measurement</span>.<ul class="news-papers" id="news-papers-TIM-2026-3764622" hidden><li><a href="https://doi.org/10.1109/TIM.2026.3764622" target="_blank" rel="noopener noreferrer">High-Speed Gas-Turbine Exhaust Thermometry Using Multi-Line Wavelength Modulation Spectroscopic Tomography</a></li></ul></div></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2026-10">Oct. 2026</time><div><button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-2750156">Two papers</button> published in <span class="news-highlight">Combustion Science and Technology</span> and <span class="news-highlight">ACS Omega</span>.<ul class="news-papers" id="news-papers-2750156" hidden><li><a href="https://doi.org/10.1080/00102202.2026.2750156" target="_blank" rel="noopener noreferrer">A Multi-Condition Pulverized-Coal Flame Stability Evaluation Method Based on an Image-Level Adversarial Autoencoder and Adaptive Updating</a></li><li><a href="https://doi.org/10.1021/acsomega.6c09912" target="_blank" rel="noopener noreferrer">Gated Residual Fusion Framework for Mitigating Error Accumulation in Multistep NOx Prediction for Utility CFB Boilers</a></li></ul></div></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2026-10">Oct. 2026</time><div>Awarded the <span class="news-highlight">MScR with Distinction</span> by The University of Edinburgh.</div></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2026-09">Sep. 2026</time><div><button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-116095">First-author paper</button> published in <span class="news-highlight">Engineering Applications of Artificial Intelligence</span>.<ul class="news-papers" id="news-papers-116095" hidden><li><a href="https://doi.org/10.1016/j.engappai.2026.116095" target="_blank" rel="noopener noreferrer">A spatial-temporal filtering and adaptation framework for nitrogen oxides emission prediction in utility boilers under out-of-domain deep peak-shaving scenarios</a></li></ul></div></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2026-06">Jun. 2026</time><div><button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-108517">One paper</button> published in <span class="news-highlight">Fuel Processing Technology</span>.<ul class="news-papers" id="news-papers-108517" hidden><li><a href="https://doi.org/10.1016/j.fuproc.2026.108517" target="_blank" rel="noopener noreferrer">Effects of flue gas recirculation on combustion stability and pollutant formation in a 300 MW utility CFB boiler under ultra-low-load operation: A numerical study accounting for non-gray gas radiation</a></li></ul></div></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2026-05">May 2026</time><div><button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-11694414">First-author paper</button> published at <span class="news-highlight">I2MTC 2026</span>.<ul class="news-papers" id="news-papers-11694414" hidden><li><a href="https://doi.org/10.1109/i2mtc66907.2026.11694414" target="_blank" rel="noopener noreferrer">Nesterov-Accelerated Laser Absorption Tomography for Robust Temperature and Gas Concentration Imaging</a></li></ul></div></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2026-03">Mar. 2026</time><div><button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-70365">One paper</button> published in <span class="news-highlight">The Canadian Journal of Chemical Engineering</span>.<ul class="news-papers" id="news-papers-70365" hidden><li><a href="https://doi.org/10.1002/cjce.70365" target="_blank" rel="noopener noreferrer">Mechanism–data–text multimodal fusion for remaining useful life prediction of selective catalytic reduction catalysts in utility boilers</a></li></ul></div></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2025-10">Oct. 2025</time><div><button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-70117">One paper</button> accepted by <span class="news-highlight">The Canadian Journal of Chemical Engineering</span>.<ul class="news-papers" id="news-papers-70117" hidden><li><a href="https://onlinelibrary.wiley.com/doi/10.1002/cjce.70117" target="_blank" rel="noopener noreferrer">A novel VMD‐LassoNet‐iTransformer framework with enhanced feature fusion for dynamic NOx forecasting in flexible utility boilers</a></li></ul></div></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2025-03">Mar. 2025</time><div><button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-107196">One paper</button> accepted by <span class="news-highlight">Finance Research Letters</span>.<ul class="news-papers" id="news-papers-107196" hidden><li><a href="https://doi.org/10.1016/j.frl.2025.107196" target="_blank" rel="noopener noreferrer">Does multi-scale GARCH information enhance volatility prediction?</a></li></ul></div></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2024-12">Dec. 2024</time><div>Our Industrial Internet safety monitoring system for civil explosives, built with Hubei Kailong Chemical Group, was appraised by China’s MIIT as <span class="news-highlight">internationally advanced</span>.</div></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2024-04">Apr. 2024</time><div>Received an offer from <span class="news-highlight">The University of Edinburgh</span> (MScR, Digital Communications).</div></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2024-01">Jan. 2024</time><div><button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-130432">One paper</button> accepted by <span class="news-highlight">Energy</span>.<ul class="news-papers" id="news-papers-130432" hidden><li><a href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer">Mechanism-enhanced data-driven method for the joint optimization of boiler combustion and selective catalytic reduction systems considering gas temperature deviations</a></li></ul></div></li>
+<li class="news-entry"><time class="news-date-badge" datetime="2023-06">Jun. 2023</time><div><button type="button" class="news-paper-count" aria-expanded="false" aria-controls="news-papers-128128">My first journal article</button> accepted by <span class="news-highlight">Energy</span>.<ul class="news-papers" id="news-papers-128128" hidden><li><a href="https://doi.org/10.1016/j.energy.2023.128128" target="_blank" rel="noopener noreferrer">A novel NOx emission prediction model for multimodal operational utility boilers considering local features and prior knowledge</a></li></ul></div></li>
+</ul>
+  <dialog id="news-archive" aria-labelledby="news-archive-title">
+    <div class="archive-panel">
+      <header>
+        <h2 id="news-archive-title">All news</h2>
+        <button type="button" aria-label="Close all news" autofocus>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </header>
+      <ul class="updates" tabindex="0" aria-label="News archive"></ul>
+    </div>
+  </dialog>
+  <script>
+    (() => {
+      const list = document.querySelector('#news > .updates');
+      const archive = document.getElementById('news-archive');
+      const fullList = archive.querySelector('.updates');
+      const month = item => item.querySelector('time')?.dateTime || '';
+      const entries = Array.from(list.children).sort((a, b) => month(b).localeCompare(month(a)));
+      list.replaceChildren(...entries);
+      list.querySelectorAll('.news-paper-count').forEach(button => {
+        const papers = document.getElementById(button.getAttribute('aria-controls'));
+        button.addEventListener('click', () => {
+          papers.hidden = !papers.hidden;
+          button.setAttribute('aria-expanded', String(!papers.hidden));
+        });
+      });
+      document.getElementById('all-news').addEventListener('click', () => {
+        fullList.replaceChildren(...entries.map(item => {
+          const copy = item.cloneNode(true);
+          // Keep the archive as plain news, even when a paper list is open.
+          const count = copy.querySelector('.news-paper-count');
+          if (count) count.replaceWith(count.textContent);
+          copy.querySelector('.news-papers')?.remove();
+          copy.classList.toggle('shown-on-home', getComputedStyle(item).display !== 'none');
+          return copy;
+        }));
+        archive.showModal();
+        fullList.scrollTop = 0;
+      });
+      archive.querySelector('button').addEventListener('click', () => archive.close());
+      archive.addEventListener('click', event => {
+        if (event.target === archive) archive.close();
+      });
+    })();
+  </script>
+</section>
+<section class="reading-section" id="research-heading">
+  <div class="section-line"><h2>Publications</h2><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=h5K5LXEAAAAJ"><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"></path>
+                    <path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"></path>
+                  </svg>Google Scholar ↗</a></div>
+  <ul class="covers" aria-label="Featured papers"><li><a class="cover" href="https://doi.org/10.1016/j.engappai.2026.116095" target="_blank" rel="noopener noreferrer"><img src="images/paper/eaai.webp" alt="" width="900" height="1200" decoding="async"><span class="cover-venue">EAAI</span><span class="cover-year">2026</span><b>NOx prediction beyond the training range</b></a></li><li><a class="cover" href="https://doi.org/10.1109/i2mtc66907.2026.11694414" target="_blank" rel="noopener noreferrer"><img src="images/paper/i2mtc.webp" alt="" width="900" height="1200" decoding="async"><span class="cover-venue">I2MTC</span><span class="cover-year">2026</span><b>Laser absorption tomography, over 100× faster</b></a></li><li><a class="cover" href="https://doi.org/10.1109/TIM.2026.3764622" target="_blank" rel="noopener noreferrer"><img src="images/paper/tim.webp" alt="" width="900" height="1200" decoding="async"><span class="cover-venue">IEEE TIM</span><span class="cover-year">2026</span><b>Imaging gas-turbine exhaust temperature</b></a></li><li><a class="cover" href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer"><img src="images/paper/energy.webp" alt="" width="900" height="1200" decoding="async"><span class="cover-venue">Energy</span><span class="cover-year">2024</span><b>Joint optimization of combustion and SCR</b></a></li></ul>
+  <p class="covers-note">Cover art is illustrative, drawn for this page.</p>
+  <ul class="paper-key" aria-label="Publication symbols">
+    <li><svg viewBox="0 0 24 24" role="img" aria-label="*"><path pathLength="1" d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg>Corresponding author</li>
+    <li><svg viewBox="0 0 24 24" role="img" aria-label="◆"><path d="M12 3 21 12 12 21 3 12Z" fill="currentColor" stroke="none"/></svg>Lead paper</li>
+  </ul>
+
+          <style>
+            .tag-filter {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 8px;
+              margin: 16px auto 0;
+              justify-content: center;
+            }
+            .tag-btn {
+              padding: 5px 14px;
+              border-radius: 20px;
+              border: 1px solid rgba(17, 17, 17, 0.18);
+              background: rgba(var(--accent-rgb), 0.06);
+              color: var(--accent-hover);
+              font-size: 13px;
+              cursor: pointer;
+              transition: all 0.2s;
+            }
+            .tag-btn:hover {
+              border-color: rgba(17, 17, 17, 0.36);
+              background: rgba(var(--accent-rgb), 0.1);
+              color: var(--accent-hover);
+            }
+            .tag-btn.active {
+              background: var(--accent);
+              color: #fff;
+              border-color: rgba(17, 17, 17, 0.62);
+              box-shadow: 0 2px 8px rgba(var(--accent-rgb), 0.22);
+            }
+            .tag-count {
+              display: inline-block;
+              background: rgba(0,0,0,0.15);
+              color: inherit;
+              font-size: 11px;
+              font-weight: bold;
+              width: 18px;
+              height: 18px;
+              line-height: 18px;
+              border-radius: 50%;
+              text-align: center;
+              margin-left: 5px;
+              vertical-align: middle;
+            }
+            .tag-btn.active .tag-count {
+              background: rgba(255, 255, 255, 0.22);
+              color: #fff;
+            }
+            .tag-btn:not(.active) .tag-count {
+              background: rgba(var(--accent-rgb), 0.14);
+              color: var(--accent-hover);
+            }
+            .publications-table tr[data-tags] > td {
+              border-top: 1px solid rgba(0, 0, 0, 0.14);
+              border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+              background: #fff;
+              padding-top: 14px !important;
+              padding-bottom: 14px !important;
+            }
+            .publications-table tr[data-tags] > td:last-child > p {
+              margin-top: 6px;
+              margin-bottom: 0;
+            }
+            .publications-table tr[data-tags] > td:last-child > p:empty {
+              display: none;
+            }
+            @media (max-width: 600px) {
+              #paper-blenderlore .publication-authors-shell:not(.expanded) .publication-authors {
+                -webkit-line-clamp: 2;
+                line-clamp: 2;
+              }
+            }
+            .publications-table tr[data-tags] > td:first-child {
+              border-left: 1px solid rgba(0, 0, 0, 0.14);
+              border-radius: 8px 0 0 8px;
+              position: relative;
+            }
+            .publications-table tr[data-tags] > td:first-child > .one,
+            .publications-table tr[data-tags] > td:first-child > .publication-wide-figure {
+              margin-top: 10px;
+            }
+            .venue-badge {
+              display: inline-block;
+              padding: 4px 9px;
+              border: 1px solid rgba(0, 0, 0, 0.14);
+              border-radius: 999px;
+              background: rgba(255, 255, 255, 0.94);
+              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+              color: #444;
+              font-size: 12px;
+              font-style: italic;
+              font-weight: 700;
+              line-height: 1.2;
+              white-space: nowrap;
+            }
+            .venue-badge.accepted {
+              color: #c62828;
+            }
+            .publication-badges {
+              position: absolute;
+              top: 10px;
+              left: 10px;
+              z-index: 4;
+              display: flex;
+              flex-direction: row;
+              align-items: center;
+              gap: 6px;
+            }
+            .publication-badges a {
+              display: block;
+              line-height: 0;
+            }
+            .publications-table img[alt="GitHub Repo stars"] {
+              display: block;
+              height: 20px;
+              margin: 0;
+              border: 1px solid rgba(0, 0, 0, 0.14);
+              border-radius: 6px;
+              background: #fff;
+              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+            }
+            .publications-table tr[data-tags] > td:last-child {
+              border-right: 1px solid rgba(0, 0, 0, 0.14);
+              border-radius: 0 8px 8px 0;
+              padding-left: 4px !important;
+            }
+            .publications-table tr[data-tags].publication-featured > td {
+              background: var(--highlight);
+            }
+
+            /* 自定义复制提示框样式 */
+            .toast-message {
+              position: fixed;
+              top: var(--toast-y, 20px);
+              left: var(--toast-x, 50%);
+              transform: translate(-50%, -120%);
+              background: rgba(255, 255, 255, 0.8);
+              color: #333;
+              padding: 8px 16px;
+              border-radius: 20px;
+              box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+              z-index: 2000;
+              opacity: 0;
+              transition: all 0.3s ease;
+              pointer-events: none;
+              border: 1px solid rgba(0,0,0,0.05);
+            }
+            .toast-message.show {
+              opacity: 1;
+              transform: translate(-50%, -135%);
+            }
+          </style>
+          
+          <div class="tag-filter" id="tagFilter">
+            <button class="tag-btn active" data-tag="all">All</button>
+            <button class="tag-btn" data-tag="combustion">Combustion</button>
+            <button class="tag-btn" data-tag="laser">Laser</button>
+            <button class="tag-btn" data-tag="optimization">Optimization</button>
+            <button class="tag-btn" data-tag="finance">Finance</button>
+            <button class="tag-btn" data-tag="ml">Applied ML</button>
+            <button class="tag-btn" data-tag="quantum">Quantum</button>
+          </div>
+
+          <script>
+            document.addEventListener('DOMContentLoaded', function() {
+              const rows = Array.from(document.querySelectorAll('tr[data-tags]'));
+              const filter = document.getElementById('tagFilter');
+              const toggleRow = document.getElementById('publicationToggleRow');
+              const toggle = document.getElementById('publicationToggle');
+              const maxVisible = 5;
+              let activeTag = 'all';
+              let expanded = false;
+
+              document.querySelectorAll('.tag-btn').forEach(function(btn) {
+                const tag = btn.dataset.tag;
+                const count = tag === 'all' ? rows.length : rows.filter(function(row) {
+                  return row.dataset.tags.split(',').includes(tag);
+                }).length;
+                btn.insertAdjacentHTML('beforeend', '<span class="tag-count">' + count + '</span>');
+              });
+
+              function updatePublications() {
+                const matchingRows = rows.filter(function(row) {
+                  return activeTag === 'all' || row.dataset.tags.split(',').includes(activeTag);
+                });
+
+                rows.forEach(function(row) {
+                  row.style.display = 'none';
+                });
+                matchingRows.forEach(function(row, index) {
+                  if (expanded || index < maxVisible) row.style.display = '';
+                });
+
+                const hasMore = matchingRows.length > maxVisible;
+                toggleRow.style.display = hasMore ? '' : 'none';
+                toggle.textContent = expanded
+                  ? 'Show fewer publications'
+                  : 'Show ' + (matchingRows.length - maxVisible) + ' more publication' + (matchingRows.length - maxVisible === 1 ? '' : 's');
+                toggle.setAttribute('aria-expanded', String(expanded));
+                filter.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.tag === activeTag)));
+                document.dispatchEvent(new Event('papers-changed'));
+              }
+
+              filter.addEventListener('click', function(e) {
+                const btn = e.target.closest('.tag-btn');
+                if (!btn) return;
+                document.querySelectorAll('.tag-btn').forEach(function(item) {
+                  item.classList.remove('active');
+                });
+                btn.classList.add('active');
+                activeTag = btn.dataset.tag;
+                expanded = false;
+                updatePublications();
+              });
+
+              toggle.addEventListener('click', function() {
+                expanded = !expanded;
+                updatePublications();
+              });
+
+              updatePublications();
+            });
+
+            function copyText(text, event) {
+              const showToast = () => {
+                const toast = document.getElementById('toast');
+                if (event) {
+                  const margin = 12;
+                  const x = Math.min(Math.max(event.clientX, margin), window.innerWidth - margin);
+                  const y = Math.min(Math.max(event.clientY, 48), window.innerHeight - margin);
+                  toast.style.setProperty('--toast-x', x + 'px');
+                  toast.style.setProperty('--toast-y', y + 'px');
+                }
+                toast.classList.add('show');
+                setTimeout(() => {
+                  toast.classList.remove('show');
+                }, 2000);
+              };
+
+              navigator.clipboard.writeText(text).then(function() {
+                showToast();
+              }).catch(function(err) {
+                console.error('无法复制: ', err);
+                // 降级方案
+                const textArea = document.createElement("textarea");
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                  document.execCommand('copy');
+                  showToast();
+                } catch (err) {
+                  console.error('降级复制失败: ', err);
+                }
+                document.body.removeChild(textArea);
+              });
+            }
+
+            // 复制简介功能
+            document.getElementById('astronaut-btn').addEventListener('click', function(e) {
+              const text = "朱宇坤，爱丁堡大学工程学院在读博士生，导师为 Chang Liu 博士和 Brian Peterson 教授。研究方向为激光吸收层析成像，兴趣包括 TDLAS 测量、燃烧优化、微尺度辐射换热与量子计算。在爱丁堡大学获研究型硕士学位（MScR，Distinction），本科毕业于江汉大学，师从喻聪博士。已发表论文二十余篇，拥有授权发明专利 2 项、软件著作权 1 项。";
+              copyText(text, e);
+            });
+
+            document.getElementById('email-copy').addEventListener('click', function(e) {
+              e.preventDefault();
+              copyText('zyk7915@163.com', e);
+            });
+            
+          </script>
+
+	          <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="resource-code" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 .5C5.7.5.6 5.6.6 11.9c0 5 3.3 9.3 7.9 10.8.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 .1.5 2.7 3.2 1.9.1-.8.4-1.3.8-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.1 0 0 1-.3 3.2 1.2.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.2-1.5 3.2-1.2 3.2-1.2.6 1.5.2 2.8.1 3.1.8.9 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.8C23.4 5.6 18.3.5 12 .5Z"></path>
+                  </symbol>
+  <symbol id="resource-paper" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6M9 17h4"/></symbol>
+  <symbol id="resource-poster" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3z M12 17v4M8 21h8 M7 8h10M7 12h4m3 0h3"/></symbol>
+  <symbol id="resource-dataset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6a8 3 0 1 0 16 0a8 3 0 1 0-16 0 M4 6v12a8 3 0 0 0 16 0V6 M4 12a8 3 0 0 0 16 0"/></symbol>
+  <symbol id="resource-benchmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16v-5m6 5V4m6 12V8"/></symbol>
+  <symbol id="resource-homepage" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 3l9 8M5 10v11h5v-7h4v7h5V10"/></symbol>
+  <symbol id="resource-human-evaluation" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 21v-2a6 6 0 0 1 6-6h2a6 6 0 0 1 3 1M14 18l2.5 2.5L22 15"/></symbol>
+  <symbol id="resource-model" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5M12 12v10"/></symbol>
+</svg>
+          <table id="publications" class="publications-table"><tbody>
+<tr data-tags="combustion,ml" class="publication-featured">
+            <td class="paper-media"><button type="button" class="zoom-figure cover-art" aria-label="Enlarge figure"><img src="images/paper/eaai.webp" alt="Cover illustration for: A spatial-temporal filtering and adaptation framework for nitrogen oxides emission prediction in utility boilers under out-of-domain deep peak-shaving scenarios" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
+            <td><a class="paper-title" href="https://doi.org/10.1016/j.engappai.2026.116095" target="_blank" rel="noopener noreferrer"><papertitle>A spatial-temporal filtering and adaptation framework for nitrogen oxides emission prediction in utility boilers under out-of-domain deep peak-shaving scenarios</papertitle></a> <span class="venue-badge accepted">EAAI 2026</span>
+              <br><strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Cong Yu</span>, <span class="profile-author">Xiaoli Hu</span>, <span class="profile-author">Xia Liu</span>, <span class="profile-author">Ling Shi</span>, <span class="profile-author">Wei Fan</span>, <span class="profile-author">Haiquan Yu</span>, <span class="profile-author">Shuxian Wang</span><br>
+              <a href="https://doi.org/10.1016/j.engappai.2026.116095" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/citations?user=h5K5LXEAAAAJ" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="LkGwnXOMwfcC" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>0</b></a><p>Time Filter Net combines signal decomposition with a spatiotemporal graph for robust NOx prediction when boilers run outside their usual load range.</p></td>
+          </tr>
+<tr data-tags="laser" class="publication-featured">
+            <td class="paper-media"><button type="button" class="zoom-figure cover-art" aria-label="Enlarge figure"><img src="images/paper/i2mtc.webp" alt="Cover illustration for: Nesterov-Accelerated Laser Absorption Tomography for Robust Temperature and Gas Concentration Imaging" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
+            <td><a class="paper-title" href="https://doi.org/10.1109/i2mtc66907.2026.11694414" target="_blank" rel="noopener noreferrer"><papertitle>Nesterov-Accelerated Laser Absorption Tomography for Robust Temperature and Gas Concentration Imaging</papertitle></a> <span class="venue-badge accepted">I2MTC 2026</span>
+              <br><strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Yikai Xia</span>, <span class="profile-author">Minqiu Zhou</span>, <span class="profile-author">Chang Liu</span><br>
+              <a href="https://doi.org/10.1109/i2mtc66907.2026.11694414" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/citations?user=h5K5LXEAAAAJ" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="roLk4NBRz8UC" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>0</b></a><p>A momentum-based reconstruction algorithm that matches the accuracy of the Landweber method while cutting runtime by more than two orders of magnitude.</p></td>
+          </tr>
+<tr data-tags="laser,combustion">
+            <td class="paper-media"><button type="button" class="zoom-figure cover-art" aria-label="Enlarge figure"><img src="images/paper/tim.webp" alt="Cover illustration for: High-Speed Gas-Turbine Exhaust Thermometry Using Multi-Line Wavelength Modulation Spectroscopic Tomography" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
+            <td><a class="paper-title" href="https://doi.org/10.1109/TIM.2026.3764622" target="_blank" rel="noopener noreferrer"><papertitle>High-Speed Gas-Turbine Exhaust Thermometry Using Multi-Line Wavelength Modulation Spectroscopic Tomography</papertitle></a> <span class="venue-badge accepted">IEEE TIM 2026</span>
+              <br><span class="profile-author">Minqiu Zhou</span>, <span class="profile-author">Yikai Xia</span>, <span class="profile-author">Yuan Chen</span>, <span class="profile-author">Xingyu Yao</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Ihab Ahmed</span>, <span class="profile-author">Mohamed Pourkashanian</span>, <span class="profile-author">Michael Lengden</span>, <span class="profile-author">Hugh McCann</span>, <span class="profile-author">Chang Liu</span><br>
+              <a href="https://doi.org/10.1109/TIM.2026.3764622" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/citations?user=h5K5LXEAAAAJ" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="hqOjcs7Dif8C" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>0</b></a><p>In-situ 2D temperature imaging of an auxiliary power unit’s exhaust plume, from ignition through to full load.</p></td>
+          </tr>
+<tr data-tags="combustion,optimization" class="publication-featured">
+            <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge figure"><img src="images/paper/P1.webp" alt="Figure from: Mechanism-enhanced data-driven method for the joint optimization of boiler combustion and selective catalytic reduction systems considering gas temperature deviations" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
+            <td><a class="paper-title" href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer"><papertitle>Mechanism-enhanced data-driven method for the joint optimization of boiler combustion and selective catalytic reduction systems considering gas temperature deviations</papertitle></a> <span class="venue-badge accepted">Energy 2024</span>
+              <br><strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Cong Yu*</span>, <span class="profile-author">Wei Jin*</span>, <span class="profile-author">Ling Shi</span>, <span class="profile-author">Bo Chen</span>, <span class="profile-author">Pei Xu</span><br>
+              <a href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=414574176408898220" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="2osOgNQ5qMEC"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>27</b></a><p>A joint optimization framework for boiler subsystems that builds mechanism relationships into data-driven models and balances gas temperature deviation against NOx reduction.</p></td>
+          </tr>
+<tr data-tags="combustion" class="publication-featured">
+            <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge figure"><img src="images/paper/P2.webp" alt="Figure from: A novel NOx emission prediction model for multimodal operational utility boilers considering local features and prior knowledge" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
+            <td><a class="paper-title" href="https://doi.org/10.1016/j.energy.2023.128128" target="_blank" rel="noopener noreferrer"><papertitle>A novel NOx emission prediction model for multimodal operational utility boilers considering local features and prior knowledge</papertitle></a> <span class="venue-badge accepted">Energy 2023</span>
+              <br><strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Cong Yu*</span>, <span class="profile-author">Wei Fan</span>, <span class="profile-author">Haiquan Yu</span>, <span class="profile-author">Wei Jin</span>, <span class="profile-author">Shuo Chen</span>, <span class="profile-author">Xia Liu</span><br>
+              <a href="https://doi.org/10.1016/j.energy.2023.128128" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=4387734074764084985" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="qjMakFHDy7sC"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>35</b></a><p>A monotonic LightGBM model with prior knowledge fits better and behaves more stably, supported by a robust multivariate steady-state detection algorithm.</p></td>
+          </tr>
+<tr data-tags="ml" class="publication-featured">
+            <td class="paper-media"><div class="venue-tile" aria-hidden="true"><b>IET Image Processing</b><small>2025</small></div></td>
+            <td><a class="paper-title" href="https://doi.org/10.1049/ipr2.70054" target="_blank" rel="noopener noreferrer"><papertitle>Multi-Shadow Scenarios Tennis Ball Detection by an Improved RTMdet-Light Model</papertitle></a> <span class="venue-badge accepted">IET Image Processing 2025</span>
+              <br><strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Yanxia Peng</span>, <span class="profile-author">Cong Yu</span><br>
+              <a href="https://doi.org/10.1049/ipr2.70054" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=9922037305099163371" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="UeHWp8X0CEIC"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>2</b></a></td>
+          </tr>
+<tr data-tags="combustion">
+            <td class="paper-media"><button type="button" class="zoom-figure cover-art" aria-label="Enlarge figure"><img src="images/paper/fpt.webp" alt="Cover illustration for: Effects of flue gas recirculation on combustion stability and pollutant formation in a 300 MW utility CFB boiler under ultra-low-load operation: A numerical study accounting for non-gray gas radiation" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
+            <td><a class="paper-title" href="https://doi.org/10.1016/j.fuproc.2026.108517" target="_blank" rel="noopener noreferrer"><papertitle>Effects of flue gas recirculation on combustion stability and pollutant formation in a 300 MW utility CFB boiler under ultra-low-load operation: A numerical study accounting for non-gray gas radiation</papertitle></a> <span class="venue-badge accepted">Fuel Processing Technology 2026</span>
+              <br><span class="profile-author">Qiang Wang</span>, <span class="profile-author">Cong Yu</span>, <span class="profile-author">Qianyu Li</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Huan Ma</span>, <span class="profile-author">Fengqi Si</span><br>
+              <a href="https://doi.org/10.1016/j.fuproc.2026.108517" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=7670929974489532358" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="_FxGoFyzp5QC"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>6</b></a><p>A three-dimensional full-loop particle-fluid model of a 300 MW boiler, validated against industrial measurements.</p></td>
+          </tr>
+<tr data-tags="combustion,ml">
+            <td class="paper-media"><button type="button" class="zoom-figure cover-art" aria-label="Enlarge figure"><img src="images/paper/cst.webp" alt="Cover illustration for: A Multi-Condition Pulverized-Coal Flame Stability Evaluation Method Based on an Image-Level Adversarial Autoencoder and Adaptive Updating" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
+            <td><a class="paper-title" href="https://doi.org/10.1080/00102202.2026.2750156" target="_blank" rel="noopener noreferrer"><papertitle>A Multi-Condition Pulverized-Coal Flame Stability Evaluation Method Based on an Image-Level Adversarial Autoencoder and Adaptive Updating</papertitle></a> <span class="venue-badge accepted">Combustion Science and Technology 2026</span>
+              <br><span class="profile-author">Guangting Liao</span>, <span class="profile-author">Cong Yu</span>, <span class="profile-author">Yuxuan Cai</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Wei Fan</span>, <span class="profile-author">Haiquan Yu</span>, <span class="profile-author">Qiang Wang</span><br>
+              <a href="https://doi.org/10.1080/00102202.2026.2750156" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/citations?user=h5K5LXEAAAAJ" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="UebtZRa9Y70C" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>0</b></a><p>Evaluates flame stability from images across operating conditions, developed on a self-built 10 kW combustion rig.</p></td>
+          </tr>
+<tr data-tags="combustion,ml">
+            <td class="paper-media"><div class="venue-tile" aria-hidden="true"><b>Can. J. Chem. Eng.</b><small>2026</small></div></td>
+            <td><a class="paper-title" href="https://doi.org/10.1002/cjce.70365" target="_blank" rel="noopener noreferrer"><papertitle>Mechanism–data–text multimodal fusion for remaining useful life prediction of selective catalytic reduction catalysts in utility boilers</papertitle></a> <span class="venue-badge accepted">Can. J. Chem. Eng. 2026</span>
+              <br><span class="profile-author">Pei Xu</span>, <span class="profile-author">Cong Yu</span>, <span class="profile-author">Ling Shi</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Wei Fan</span>, <span class="profile-author">Haiquan Yu</span>, <span class="profile-author">Xia Liu</span>, <span class="profile-author">Shuxian Wang</span><br>
+              <a href="https://doi.org/10.1002/cjce.70365" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=9213162103807466153" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="ufrVoPGSRksC"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>5</b></a><p>Fuses sensor data, degradation mechanisms and maintenance text to predict how long SCR catalysts will last.</p></td>
+          </tr>
+<tr data-tags="combustion">
+            <td class="paper-media"><div class="venue-tile" aria-hidden="true"><b>ACS Omega</b><small>2026</small></div></td>
+            <td><a class="paper-title" href="https://doi.org/10.1021/acsomega.6c09912" target="_blank" rel="noopener noreferrer"><papertitle>Gated Residual Fusion Framework for Mitigating Error Accumulation in Multistep NOx Prediction for Utility CFB Boilers</papertitle></a> <span class="venue-badge accepted">ACS Omega 2026</span>
+              <br><span class="profile-author">Guangting Liao</span>, <span class="profile-author">Cong Yu</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Wei Fan</span>, <span class="profile-author">Haiquan Yu</span>, <span class="profile-author">Qiang Wang</span><br>
+              <a href="https://doi.org/10.1021/acsomega.6c09912" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/citations?user=h5K5LXEAAAAJ" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="Se3iqnhoufwC" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>0</b></a><p>Couples iTransformer and TimesNet through a gated residual branch for stable multistep forecasts.</p></td>
+          </tr>
+<tr data-tags="quantum">
+            <td class="paper-media"><div class="venue-tile" aria-hidden="true"><b>arXiv preprint</b><small>2026</small></div></td>
+            <td><a class="paper-title" href="https://arxiv.org/abs/2612.14948" target="_blank" rel="noopener noreferrer"><papertitle>Robust bounds on variance products under restricted unitary control</papertitle></a> <span class="venue-badge">arXiv preprint 2026</span>
+              <br><span class="profile-author">Xiaoli Hu</span>, <span class="profile-author">Xia Zhang</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Ming Liu</span><br>
+              <a href="https://arxiv.org/abs/2612.14948" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a><p>Lower bounds on the product of variances of two operators, not necessarily Hermitian, when only a restricted set of unitary controls is available.</p></td>
+          </tr>
+<tr data-tags="finance">
+            <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge figure"><img src="images/paper/P5.webp" alt="Figure from: Does multi-scale GARCH information enhance volatility prediction?" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
+            <td><a class="paper-title" href="https://doi.org/10.1016/j.frl.2025.107196" target="_blank" rel="noopener noreferrer"><papertitle>Does multi-scale GARCH information enhance volatility prediction?</papertitle></a> <span class="venue-badge accepted">Finance Research Letters 2025</span>
+              <br><span class="profile-author">Rentian Yu</span>, <span class="profile-author">Haotian Xiao</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Gongqiu Zhang*</span><br>
+              <a href="https://doi.org/10.1016/j.frl.2025.107196" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=1801472534379486738" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="Y0pCki6q_DkC"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>7</b></a><p>Integrates GARCH information with a multi-scale network and shows that multi-scale information improves volatility prediction.</p></td>
+          </tr>
+<tr data-tags="combustion">
+            <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge figure"><img src="images/paper/P3.webp" alt="Figure from: NOx formation model for utility boilers using robust two-step steady-state detection and multimodal residual convolutional auto-encoder" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
+            <td><a class="paper-title" href="https://doi.org/10.1016/j.jtice.2023.105252" target="_blank" rel="noopener noreferrer"><papertitle>NOx formation model for utility boilers using robust two-step steady-state detection and multimodal residual convolutional auto-encoder</papertitle></a> <span class="venue-badge accepted">JTICE 2024</span>
+              <br><span class="profile-author">Shuo Chen</span>, <span class="profile-author">Cong Yu*</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Wei Fan</span>, <span class="profile-author">Haiquan Yu</span>, <span class="profile-author">Tihua Zhang</span><br>
+              <a href="https://doi.org/10.1016/j.jtice.2023.105252" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=18222251558328321889" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="9yKSN-GCB0IC"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>24</b></a><p>A data-driven NOx modelling framework for peak-shaving utility boilers that learns the data distribution of each operating mode.</p></td>
+          </tr>
+<tr data-tags="combustion">
+            <td class="paper-media"><div class="venue-tile" aria-hidden="true"><b>Can. J. Chem. Eng.</b><small>2026</small></div></td>
+            <td><a class="paper-title" href="https://onlinelibrary.wiley.com/doi/10.1002/cjce.70117" target="_blank" rel="noopener noreferrer"><papertitle>A novel VMD‐LassoNet‐iTransformer framework with enhanced feature fusion for dynamic NOx forecasting in flexible utility boilers</papertitle></a> <span class="venue-badge accepted">Can. J. Chem. Eng. 2026</span>
+              <br><span class="profile-author">Lai Wei</span>, <span class="profile-author">Cong Yu</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Wei Fan</span>, <span class="profile-author">Haiquan Yu</span>, <span class="profile-author">Ling Shi</span><br>
+              <a href="https://onlinelibrary.wiley.com/doi/10.1002/cjce.70117" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=14183697992730907086" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="WF5omc3nYNoC"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>2</b></a></td>
+          </tr>
+<tr data-tags="combustion,optimization">
+            <td class="paper-media"><div class="venue-tile" aria-hidden="true"><b>Processes</b><small>2025</small></div></td>
+            <td><a class="paper-title" href="https://doi.org/10.3390/pr13020469" target="_blank" rel="noopener noreferrer"><papertitle>Quick Combustion Optimization for Utility Boilers Using a Novel Adaptive Hybrid Case Library</papertitle></a> <span class="venue-badge accepted">Processes 2025</span>
+              <br><span class="profile-author">Cong Yu</span>, <span class="profile-author">Shuo Chen</span>, <span class="profile-author">Haiquan Yu</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Qiang Wang</span>, <span class="profile-author">Guangting Liao</span>, <span class="profile-author">Ling Shi</span><br>
+              <a href="https://doi.org/10.3390/pr13020469" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=17916251355500049281" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="zYLM7Y9cAGgC"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>10</b></a></td>
+          </tr>
+<tr data-tags="combustion">
+            <td class="paper-media"><div class="venue-tile" aria-hidden="true"><b>Energies</b><small>2025</small></div></td>
+            <td><a class="paper-title" href="https://doi.org/10.3390/en18040790" target="_blank" rel="noopener noreferrer"><papertitle>Dynamic NOx Emission Modeling in a Utility Circulating Fluidized Bed Boiler Considering Denoising and Multi-Frequency Domain Information</papertitle></a> <span class="venue-badge accepted">Energies 2025</span>
+              <br><span class="profile-author">Qianyu Li</span>, <span class="profile-author">Guanglong Wang</span>, <span class="profile-author">Xian Li</span>, <span class="profile-author">Qing Bao</span>, <span class="profile-author">Wei Li</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Cong Yu</span>, <span class="profile-author">Huan Ma</span><br>
+              <a href="https://doi.org/10.3390/en18040790" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=10367854134326783008" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="IjCSPb-OGe4C"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>12</b></a></td>
+          </tr>
+<tr data-tags="combustion">
+            <td class="paper-media"><button type="button" class="zoom-figure" aria-label="Enlarge figure"><img src="images/paper/P4.webp" alt="Figure from: Forecast of NOx Emissions for a 660MW Coal-Fired Boiler with Multilayered Gradient Boosting Decision Tree Considering Multiple Operating Modes" loading="lazy" decoding="async"><span aria-hidden="true">⤢</span></button></td>
+            <td><a class="paper-title" href="https://doi.org/10.1021/acsomega.4c05009" target="_blank" rel="noopener noreferrer"><papertitle>Forecast of NOx Emissions for a 660MW Coal-Fired Boiler with Multilayered Gradient Boosting Decision Tree Considering Multiple Operating Modes</papertitle></a> <span class="venue-badge accepted">ACS Omega 2024</span>
+              <br><span class="profile-author">Ziwei Wang</span>, <span class="profile-author">Yongzan Zhou</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Haiquan Yu</span>, <span class="profile-author">Wei Fan*</span><br>
+              <a href="https://doi.org/10.1021/acsomega.4c05009" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/scholar?oi=bibs&amp;hl=en&amp;cites=4307911852677411636" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="d1gkVwhDpl0C"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>17</b></a><p>Combines KICA feature fusion with RGMM segmentation to handle distinct boiler operating modes.</p></td>
+          </tr>
+<tr data-tags="finance,optimization">
+            <td class="paper-media"><div class="venue-tile" aria-hidden="true"><b>ICBDT</b><small>2024</small></div></td>
+            <td><a class="paper-title" href="https://doi.org/10.1145/3698300.3698317" target="_blank" rel="noopener noreferrer"><papertitle>A Novel End-to-end Framework for A-share Stock Market Portfolio Optimization Considering Risk Measure and Feature Exposure</papertitle></a> <span class="venue-badge accepted">ICBDT 2024</span>
+              <br><span class="profile-author">Nanxi Xu</span>, <span class="profile-author">Haotian Xiao</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">Yukun Zhu</strong>, <span class="profile-author">Xiaochi Chen</span>, <span class="profile-author">Yixuan Li</span>, <span class="profile-author">Xiaoli Hu</span><br>
+              <a href="https://doi.org/10.1145/3698300.3698317" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a> <a href="https://scholar.google.com/citations?user=h5K5LXEAAAAJ" target="_blank" rel="noopener noreferrer" class="resource-link cited-by" data-scholar="Tyk-4Ss8FVUC" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 1.5 9 12 15 22.5 9 12 3Z"/><path d="M5 12.1v4.2c0 1.2 3.1 3.2 7 3.2s7-2 7-3.2v-4.2l-7 4-7-4Z"/></svg>Cited by <b>0</b></a></td>
+          </tr>
+<tr data-tags="ml" class="publication-featured">
+            <td class="paper-media"><div class="venue-tile" aria-hidden="true"><b>江汉大学学报（自然科学版）</b><small>2024</small></div></td>
+            <td><a class="paper-title" href="https://kns.cnki.net/kcms2/article/abstract?v=laPQaQ7a6TLR7oJIP8Kmnjfkwn535lXocem97IdO397VrEP1BrAr2McElKl5JY_H5X35J4XlxPf1RY4CqrR1JUhomYm55p9a1vXLj11xHhU3CEPCBnW1VtMGByhKU6llbRKQCOOiqxmzAs6uL_JQTTL4q-PSY0wvWjSyVKWFe30zXyGaWGM47A==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noopener noreferrer"><papertitle>基于BO-WT-VMD组合模型的钢丝绳的损伤信号降噪方法</papertitle></a> <span class="venue-badge accepted">江汉大学学报（自然科学版） 2024</span>
+              <br><strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">朱宇坤</strong>, <span class="profile-author">黎恒</span>, <span class="profile-author">吴文俊</span>, <span class="profile-author">柯圆圆</span><br>
+              <a href="https://kns.cnki.net/kcms2/article/abstract?v=laPQaQ7a6TLR7oJIP8Kmnjfkwn535lXocem97IdO397VrEP1BrAr2McElKl5JY_H5X35J4XlxPf1RY4CqrR1JUhomYm55p9a1vXLj11xHhU3CEPCBnW1VtMGByhKU6llbRKQCOOiqxmzAs6uL_JQTTL4q-PSY0wvWjSyVKWFe30zXyGaWGM47A==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a></td>
+          </tr>
+<tr data-tags="ml">
+            <td class="paper-media"><div class="venue-tile" aria-hidden="true"><b>江汉大学学报（自然科学版）</b><small>2024</small></div></td>
+            <td><a class="paper-title" href="https://kns.cnki.net/kcms2/article/abstract?v=laPQaQ7a6TLMUbW0k_U8nda6dU4fmSyRTCg6rk2jsGwz6GGiJ1UxDQpVvmHbEQKzcV-jKegukWtolZPE8-skXxgM2ZxZuH49qSsCQkxEq6qD-eeDRBXHJbo69E-ITxx1PQHXTY6mWq7TEX5u4UMDPUB1rHCMuhXCBDZKeuJSyumCOi31TaRhQQ==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noopener noreferrer"><papertitle>基于可解释性的多模型融合的古代玻璃成分分析及亚分类方法</papertitle></a> <span class="venue-badge accepted">江汉大学学报（自然科学版） 2024</span>
+              <br><span class="profile-author">汤思远</span>, <span class="profile-author">黎恒</span>, <span class="profile-author">邱诗睿</span>, <strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">朱宇坤</strong>, <span class="profile-author">柯圆圆</span><br>
+              <a href="https://kns.cnki.net/kcms2/article/abstract?v=laPQaQ7a6TLMUbW0k_U8nda6dU4fmSyRTCg6rk2jsGwz6GGiJ1UxDQpVvmHbEQKzcV-jKegukWtolZPE8-skXxgM2ZxZuH49qSsCQkxEq6qD-eeDRBXHJbo69E-ITxx1PQHXTY6mWq7TEX5u4UMDPUB1rHCMuhXCBDZKeuJSyumCOi31TaRhQQ==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a></td>
+          </tr>
+<tr data-tags="optimization" class="publication-featured">
+            <td class="paper-media"><div class="venue-tile" aria-hidden="true"><b>江汉大学学报（自然科学版）</b><small>2023</small></div></td>
+            <td><a class="paper-title" href="https://kns.cnki.net/kcms2/article/abstract?v=laPQaQ7a6TL9t8tzu88drtWW781FCijuNN7TbBbry4XcN-FGXrfDoSjCEMp0pv0xFL8aIqyUy7EeCzClaF_cmG8kVTnbfwtF9fulQ2J4c8Jo6qnzHfQH0nBbk9VFhV5gflTnPJJGNtlcPUfVFRdHIH6WzuueLMML-jpDBk6xD4ojzkhJk5lnlQ==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noopener noreferrer"><papertitle>基于熵权-TOPSIS-DE模型对生产类原材料采购问题的研究</papertitle></a> <span class="venue-badge accepted">江汉大学学报（自然科学版） 2023</span>
+              <br><strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">朱宇坤</strong>, <span class="profile-author">黎恒</span>, <span class="profile-author">梁怡恬</span>, <span class="profile-author">熊昕</span><br>
+              <a href="https://kns.cnki.net/kcms2/article/abstract?v=laPQaQ7a6TL9t8tzu88drtWW781FCijuNN7TbBbry4XcN-FGXrfDoSjCEMp0pv0xFL8aIqyUy7EeCzClaF_cmG8kVTnbfwtF9fulQ2J4c8Jo6qnzHfQH0nBbk9VFhV5gflTnPJJGNtlcPUfVFRdHIH6WzuueLMML-jpDBk6xD4ojzkhJk5lnlQ==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a></td>
+          </tr>
+<tr data-tags="combustion" class="publication-featured">
+            <td class="paper-media"><div class="venue-tile" aria-hidden="true"><b>热力发电</b><small>2022</small></div></td>
+            <td><a class="paper-title" href="http://kns.cnki.net/kcms2/article/abstract?v=laPQaQ7a6TKeapZz_FqlIie1OfkwCODwsHp_8Z_qVju3L2H0BrVvTznO7XZeWTeqwQyiEGnfqSxqO1nzgV5GxmWF1NVs7_GJVshWzphA-XXiyEg5FuiKpMRkxBD6xb7FSsJXv53FE5ZhfFUVvviYnLczvAimFvesEyS8vjxIWXdcDtHnhDYQ6g==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noopener noreferrer"><papertitle>基于大容量样本挖掘及贝叶斯堆栈泛化集成算法的电站锅炉NOx稳态建模</papertitle></a> <span class="venue-badge accepted">热力发电 2022</span>
+              <br><strong class="profile-author"><img src="images/my/profile-small.jpg" width="15" height="15" alt="">朱宇坤</strong>, <span class="profile-author">喻聪</span>, <span class="profile-author">张梯华</span>, <span class="profile-author">刘红娇</span>, <span class="profile-author">司风琪</span><br>
+              <a href="http://kns.cnki.net/kcms2/article/abstract?v=laPQaQ7a6TKeapZz_FqlIie1OfkwCODwsHp_8Z_qVju3L2H0BrVvTznO7XZeWTeqwQyiEGnfqSxqO1nzgV5GxmWF1NVs7_GJVshWzphA-XXiyEg5FuiKpMRkxBD6xb7FSsJXv53FE5ZhfFUVvviYnLczvAimFvesEyS8vjxIWXdcDtHnhDYQ6g==&amp;uniplatform=NZKPT&amp;language=CHS" target="_blank" rel="noopener noreferrer" class="resource-link"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Paper</a></td>
+          </tr>
+<tr class="publication-toggle-row" id="publicationToggleRow">
+	            <td colspan="2">
+	              <button class="publication-list-toggle" id="publicationToggle" type="button" aria-expanded="false"></button>
+	            </td>
+	          </tr>
+
+	        </tbody></table>
+	        <script>
+	          (function() {
+	            var rows = document.querySelectorAll('.publications-table tr[data-tags]');
+
+	            rows.forEach(function(row, index) {
+	              var title = row.querySelector('papertitle');
+	              if (!title) return;
+
+	              var titleContainer = title.closest('a') || title;
+	              var firstBreak = titleContainer.nextElementSibling;
+                  if (firstBreak?.classList.contains('venue-badge')) firstBreak = firstBreak.nextElementSibling;
+	              if (!firstBreak || firstBreak.tagName !== 'BR') return;
+
+	              var lastBreak = firstBreak.nextElementSibling;
+	              while (lastBreak && lastBreak.tagName !== 'BR') {
+	                lastBreak = lastBreak.nextElementSibling;
+	              }
+	              if (!lastBreak) return;
+
+	              var authorNodes = [];
+	              var node = firstBreak.nextSibling;
+	              while (node && node !== lastBreak) {
+	                authorNodes.push(node);
+	                node = node.nextSibling;
+	              }
+
+	              var shell = document.createElement('div');
+	              shell.className = 'publication-authors-shell';
+	              var authors = document.createElement('div');
+	              authors.className = 'publication-authors';
+	              authors.id = 'publication-authors-' + index;
+	              authorNodes.forEach(function(authorNode) {
+	                authors.appendChild(authorNode);
+	              });
+
+	              var toggle = document.createElement('button');
+	              toggle.type = 'button';
+	              toggle.className = 'publication-authors-toggle';
+	              toggle.textContent = '▶';
+	              toggle.setAttribute('aria-controls', authors.id);
+	              toggle.setAttribute('aria-expanded', 'false');
+	              toggle.setAttribute('aria-label', 'Expand author list');
+	              toggle.title = 'Expand author list';
+
+	              shell.appendChild(authors);
+	              shell.appendChild(toggle);
+	              firstBreak.parentNode.insertBefore(shell, firstBreak);
+	              firstBreak.remove();
+	              lastBreak.remove();
+
+	              toggle.addEventListener('click', function() {
+	                var expanded = shell.classList.toggle('expanded');
+	                toggle.textContent = expanded ? '▼' : '▶';
+	                toggle.setAttribute('aria-expanded', String(expanded));
+	                toggle.setAttribute('aria-label', expanded ? 'Collapse author list' : 'Expand author list');
+	                toggle.title = expanded ? 'Collapse author list' : 'Expand author list';
+	              });
+	            });
+
+	            function updateAuthorToggles() {
+	              document.querySelectorAll('.publication-authors-shell').forEach(function(shell) {
+	                var authors = shell.querySelector('.publication-authors');
+	                var toggle = shell.querySelector('.publication-authors-toggle');
+	                var wasExpanded = shell.classList.contains('expanded');
+	                if (wasExpanded) shell.classList.remove('expanded');
+	                var hasOverflow = authors.scrollHeight > authors.clientHeight + 1;
+	                if (wasExpanded) shell.classList.add('expanded');
+	                toggle.hidden = !hasOverflow;
+	              });
+	            }
+
+	            updateAuthorToggles();
+                document.addEventListener("papers-changed", updateAuthorToggles);
+	            var resizeFrame;
+	            window.addEventListener('resize', function() {
+	              cancelAnimationFrame(resizeFrame);
+	              resizeFrame = requestAnimationFrame(updateAuthorToggles);
+	            }, { passive: true });
+	          })();
+	        </script>
+
+        </section>
+<section id="experience" class="page-section experience-section" aria-labelledby="experience-title">
+          <h2 id="experience-title">Education</h2>
+<ol class="experience-list">
+<li class="experience-item">
+              <img class="experience-logo" src="images/experience/edinburgh.svg" alt="" width="88" height="72">
+              <div class="experience-details">
+                <div class="experience-header"><h3><a href="https://www.ed.ac.uk" target="_blank" rel="noopener noreferrer">The University of Edinburgh</a></h3>
+                  <span class="experience-date">2026 - Present</span></div>
+                <p class="experience-role"><span>PhD, School of Engineering</span><span class="experience-mentor">Supervisors: <a href="https://eng.ed.ac.uk/about/people/dr-chang-liu" target="_blank" rel="noopener noreferrer">Dr. Chang Liu</a> and <a href="https://eng.ed.ac.uk/about/people/professor-brian-peterson" target="_blank" rel="noopener noreferrer">Prof. Brian Peterson</a></span></p>
+              </div>
+            </li>
+<li class="experience-item">
+              <img class="experience-logo" src="images/experience/edinburgh.svg" alt="" width="88" height="72">
+              <div class="experience-details">
+                <div class="experience-header"><h3><a href="https://www.ed.ac.uk" target="_blank" rel="noopener noreferrer">The University of Edinburgh</a></h3>
+                  <span class="experience-date">2025 - 2026</span></div>
+                <p class="experience-role"><span>MScR, Digital Communications <span class="degree-honour">Distinction</span></span><span class="experience-mentor">Supervisors: <a href="https://eng.ed.ac.uk/about/people/dr-chang-liu" target="_blank" rel="noopener noreferrer">Dr. Chang Liu</a> and <a href="https://eng.ed.ac.uk/about/people/professor-nicholas-polydorides" target="_blank" rel="noopener noreferrer">Prof. Nicholas Polydorides</a></span></p>
+              </div>
+            </li>
+<li class="experience-item">
+              <img class="experience-logo" src="images/experience/jianghan.svg" alt="" width="88" height="72">
+              <div class="experience-details">
+                <div class="experience-header"><h3><a href="https://www.jhun.edu.cn/" target="_blank" rel="noopener noreferrer">Jianghan University</a></h3>
+                  <span class="experience-date">2020.09 - 2024.06</span></div>
+                <p class="experience-role"><span>Bachelor, Process Equipment &amp; Control Engineering</span><span class="experience-mentor">Supervisor: <a href="https://jjxy.jhun.edu.cn/25/b9/c5953a140729/page.psp" target="_blank" rel="noopener noreferrer">Dr. Cong Yu</a></span></p><div class="experience-outputs"><span>Selected work:</span>
+                  <a href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>Combustion + SCR (Energy 2024)</a>
+                  <a href="https://doi.org/10.1016/j.energy.2023.128128" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#resource-paper"/></svg>NOx prediction (Energy 2023)</a></div>
+              </div>
+            </li>
+</ol>
+</section>
+
+        <section id="projects" class="reading-section">
+<h2 id="projects-heading">Projects</h2>
+<p class="project-motto">Research and engineering projects I have joined as a core member.</p>
+<ul id="project-list">
+<li><div class="project-row"><span class="project-name">Coupling of flame stability and evaporator-tube thermal behaviour in oxy-coal boilers<span lang="zh-CN">煤粉富氧燃烧锅炉火焰稳定性与蒸发受热管热力特性的耦合机制研究</span></span><small>NSFC</small><span class="stars">2021–2023</span></div></li>
+<li><div class="project-row"><span class="project-name">Industrial Internet safety monitoring for civil explosives production and storage<span lang="zh-CN">工业互联网+民用爆炸物品生产及仓储智能化安全监控系统</span></span><small>Hubei Kailong Chemical</small><span class="stars">2023–2026</span></div></li>
+<li><div class="project-row"><span class="project-name">Tomographic optical thermometry for high-temperature furnaces<span lang="zh-CN">基于层析成像的高温炉精准光学测温技术及其数字化平台研发</span></span><small>Hubei Joint Innovation Center</small><span class="stars">2022–2025</span></div></li>
+<li><div class="project-row"><span class="project-name">Carbon-catalysed oxidation for flue gas desulfurization<span lang="zh-CN">烟气脱硫碳催化氧化机理及关键技术研究</span></span><small>Hubei S&amp;T Program</small><span class="stars">2025–2027</span></div></li>
+<li><div class="project-row"><span class="project-name">Physics-inspired machine learning for NOx in deep peak-shaving coal boilers<span lang="zh-CN">物理启发机器学习助力深调燃煤锅炉氮氧化物迁移行为预测与调控</span></span><small>Hubei Key Laboratory</small><span class="stars">2023–2025</span></div></li>
+<li><div class="project-row"><span class="project-name">Combustion simulation platform for circulating fluidized bed boilers<span lang="zh-CN">循环流化床锅炉燃烧过程数值模拟平台开发及试验测试分析</span></span><small>Southeast University</small><span class="stars">2024–2025</span></div></li>
+<li><div class="project-row"><span class="project-name">Lifetime prediction for SCR denitration catalysts<span lang="zh-CN">数据与机理融合驱动的燃煤电站脱硝催化剂寿命预测模型研究</span></span><small>Jianghan University</small><span class="stars">2021–2023</span></div></li>
+<li><div class="project-row"><span class="project-name">Inspection and sorting of electroplated parts for wearables<span lang="zh-CN">穿戴产品电镀件智能检测与分拣系统研发</span></span><small>Dongguan Chaofei Hardware</small><span class="stars">2025–2027</span></div></li>
+<li><div class="project-row"><span class="project-name">QR-code quality traceability for cigarettes<span lang="zh-CN">基于二维码的卷烟质量追溯能力提升的研究与应用</span></span><small>Wuhan Cigarette Factory</small><span class="stars">2024–2025</span></div></li>
+</ul>
+<button type="button" id="more-projects" aria-expanded="false" aria-controls="project-list" hidden>Show all projects</button>
+</section>
+<dialog id="figure-view" aria-label="Publication figure">
+<button type="button" aria-label="Close figure">×</button>
+<img alt="">
+</dialog>
+<section id="patents" class="page-section plain-list" aria-labelledby="patents-title">
+  <h2 id="patents-title">Patents and Software</h2>
+  <ul>
+<li><time datetime="2026">2026</time><span>Combustion performance prediction for power station boilers based on local knowledge fusion (Granted, <a href="https://patents.google.com/patent/CN115495976B/zh" target="_blank" rel="noopener noreferrer">CN115495976B</a>)</span></li>
+<li><time datetime="2026">2026</time><span>Construction of SCR catalyst deactivation probability sets for power stations (Granted, <a href="https://patents.google.com/patent/CN115455809B/zh" target="_blank" rel="noopener noreferrer">CN115455809B</a>)</span></li>
+<li><time datetime="2022">2022</time><span>Physical deactivation rate prediction for SCR denitration catalysts based on multi-scale coupling modeling (Application, <a href="https://patents.google.com/patent/CN115458084A/zh" target="_blank" rel="noopener noreferrer">CN115458084A</a>)</span></li>
+<li><time datetime="2025">2025</time><span>Service life prediction for industrial flue gas purification catalysts (Application, No. 202511004003.7)</span></li>
+<li><time datetime="2025">2025</time><span>Optimization of combustion stability in power station boilers (Application, No. 202511007111.X)</span></li>
+<li><time datetime="2025">2025</time><span>Fault feature identification for civil explosives production equipment (Application, No. 202511007115.8)</span></li>
+<li><time datetime="2025">2025</time><span>Identification of potential safety hazards in civil explosives production (Application, No. 202511007113.9)</span></li>
+<li><time datetime="2022">2022</time><span>SCR Denitration High-Capacity Sample Mining and Catalyst Life Prediction Software V1.0 (software copyright)</span></li>
+  </ul>
+</section>
+<section id="skills" class="page-section plain-list" aria-labelledby="skills-title">
+  <h2 id="skills-title">Skills</h2>
+  <ul>
+<li><b>Programming</b><span>Python, MATLAB, C/C++</span></li>
+<li><b>Simulation</b><span>ANSYS Fluent, COMSOL, STAR-CCM+, OpenFOAM</span></li>
+<li><b>Engineering</b><span>SolidWorks, HTRI</span></li>
+  </ul>
+</section>
+<section id="service" class="page-section" aria-labelledby="service-title">
+  <h2 id="service-title">Service</h2>
+  <dl class="service-list">
+    <div class="service-row">
+      <dt>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 6C9 4 6 3.5 2 4v15c4-.5 7 0 10 2 3-2 6-2.5 10-2V4c-4-.5-7 0-10 2Zm0 0v15M5 8l4 1m-4 3 4 1"/></svg>
+        Journal Reviewer
+      </dt>
+      <dd>
+        <span>Energy and AI</span>
+        <span>EIT</span>
+        <span>IEEE Access</span>
+      </dd>
+    </div>
+    </dl>
+  
+</section>
+
+        
+              
+              
+
+        <section id="awards" class="page-section" aria-labelledby="awards-title">
+  <h2 id="awards-title">Awards and Honors</h2>
+  
+  <h3>Science, Technology and Innovation</h3>
+<ul>
+<li><time>2025</time><span><span class="award-icon" aria-hidden="true">🥈</span>Provincial Silver Award, China International College Students’ Innovation Competition, for safety control technology in civil explosives production</span></li>
+<li><time>2024</time><span><span class="award-icon" aria-hidden="true">🏭</span>Appraised as <strong>internationally leading</strong>: QR-code quality traceability for cigarettes, with Wuhan Cigarette Factory (project liaison and core member)</span></li>
+<li><time>2024</time><span><span class="award-icon" aria-hidden="true">🏭</span>Appraised as <strong>internationally advanced</strong> by China’s MIIT: Industrial Internet safety monitoring system for civil explosives (core member)</span></li>
+<li><time>2024</time><span><span class="award-icon" aria-hidden="true">🎓</span>President’s Scholarship of Jianghan University (10 recipients university-wide)</span></li>
+</ul>
+<h3>Competitions</h3>
+<ul>
+<li><time>2025</time><span><span class="award-icon" aria-hidden="true">🏅</span>M Prize, Mathematical Contest in Modeling (MCM/ICM)</span></li>
+<li><time>2024</time><span><span class="award-icon" aria-hidden="true">🏅</span>M Prize, Mathematical Contest in Modeling (MCM/ICM)</span></li>
+<li><time>2023</time><span><span class="award-icon" aria-hidden="true">🥇</span>First Prize, 4th MathorCup College Mathematical Modeling Challenge (top 5%)</span></li>
+<li><time>2023</time><span><span class="award-icon" aria-hidden="true">🥇</span>First Prize, 3rd MathorCup Mathematical Modeling Challenge in Colleges and Universities (top 5%)</span></li>
+<li><time>2023</time><span><span class="award-icon" aria-hidden="true">🥉</span>Bronze Medal, CAFA 5 Protein Function Prediction, Kaggle (124th of 1,675)</span></li>
+<li><time>2022</time><span><span class="award-icon" aria-hidden="true">🥇</span>First Prize, 1st Dingding Cup Big Data Challenge (1st of 2,439 teams)</span></li>
+<li><time>2022</time><span><span class="award-icon" aria-hidden="true">🥇</span>First Prize, 14th Huazhong Cup Mathematical Modeling Challenge (top 5%)</span></li>
+<li><time>2022</time><span><span class="award-icon" aria-hidden="true">🥇</span>First Prize, 7th Shuwei Cup National Undergraduate Mathematical Modeling Challenge (top 5%)</span></li>
+<li><time>2022</time><span><span class="award-icon" aria-hidden="true">🥈</span>Second Prize, 12th Asia-Pacific Mathematical Contest in Modeling</span></li>
+<li><time>2022</time><span><span class="award-icon" aria-hidden="true">🥈</span>Second Prize, 3rd National Undergraduate Algorithm Design and Programming Challenge (top 10%)</span></li>
+<li><time>2022</time><span><span class="award-icon" aria-hidden="true">🥉</span>Bronze Medal, 1st National University Mathematical Olympiad (top 15%)</span></li>
+<li><time>2021</time><span><span class="award-icon" aria-hidden="true">🥈</span>Second Prize, 13th National Undergraduate Mathematics Competition (top 10%)</span></li>
+</ul>
+</section>
+
+        
+  </main>
+
+  <section class="mountain-footer" aria-label="Footer landscape">
+    <div class="mountain-stage">
+      <picture id="random-mountain-picture">
+        <source type="image/webp" srcset="images/experience/background-960.webp 960w, images/experience/background-1440.webp 1440w, images/experience/background-1920.webp 1920w" sizes="100vw">
+        <img class="mountain-img" src="images/experience/background.jpeg" alt="" loading="lazy" decoding="async" fetchpriority="low"
+             onerror="this.style.display='none'; this.closest('picture').nextElementSibling.style.display='block';">
+      </picture>
+      <div class="mountain-fallback" style="display:none;"></div>
+      <div class="mountain-content">
+        <h2>Keep Exploring</h2>
+        <p class="mountain-sub">Do what matters, even when it's hard.</p>
+        <div class="mountain-actions">
+          <a href="mailto:zyk7915@163.com" class="mountain-cta">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span>Get in Touch</span>
+          </a>
+          <a href="https://destroy.spritefusion.com/?from=badge&amp;url=https%3A%2F%2Fyukunzhu-ed.work%2F" class="mountain-cta" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 14a1 1 0 0 1-.78-1.63l9-11a.5.5 0 0 1 .87.43l-1.69 6.19A1 1 0 0 0 12.36 9H20a1 1 0 0 1 .78 1.63l-9 11a.5.5 0 0 1-.87-.43l1.69-6.19A1 1 0 0 0 11.64 14Z"></path>
+            </svg>
+            <span>Destroy this website</span>
+          </a>
+        </div>
+        <p class="mountain-footnote">
+          <span>Yukun Zhu | 朱宇坤</span>
+          <span class="mountain-updated">Last updated: <!-- LAST_UPDATED_START -->December 27, 2026<!-- LAST_UPDATED_END -->.</span>
+          <span class="mountain-template">
+            Template by <a href="https://github.com/w-r-s/w-r-s.github.io">Rongsheng Wang</a>.
+          </span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  
+  <button id="backToTop" onclick="scrollToTop()" title="Back to top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"/>
+    </svg>
+  </button>
+
+  <div id="toast" class="toast-message">✅复制完成</div>
+
+
+  
+  <script>
+    // Back to Top
+    (function() {
+      var btn = document.getElementById('backToTop');
+      var sectionNav = document.querySelector('.section-drip-nav');
+      var footer = document.querySelector('.mountain-footer');
+
+      function updateSectionNav() {
+        if (!sectionNav || !footer) return;
+        var footerTop = footer.getBoundingClientRect().top;
+        var navBottom = sectionNav.getBoundingClientRect().bottom;
+        sectionNav.classList.toggle('is-footer-visible', footerTop < navBottom + 28);
+      }
+
+      window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+          btn.classList.add('visible');
+        } else {
+          btn.classList.remove('visible');
+        }
+        updateSectionNav();
+      });
+      window.addEventListener('resize', updateSectionNav);
+      updateSectionNav();
+    })();
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+  <script>
+    // Pick a different landscape at random each time the page is opened.
+    (function() {
+      var picture = document.getElementById('random-mountain-picture');
+      if (!picture) return;
+
+      var source = picture.querySelector('source');
+      var image = picture.querySelector('img');
+      var landscapes = [
+        {
+          fallback: 'images/experience/background.jpeg',
+          webp: 'images/experience/background-960.webp 960w, images/experience/background-1440.webp 1440w, images/experience/background-1920.webp 1920w'
+        },
+        { fallback: 'images/experience/background-mountain.webp' },
+        { fallback: 'images/experience/footer-fjord.webp', focus: '32%' },
+        { fallback: 'images/experience/footer-dunes.webp', focus: '63%' },
+        { fallback: 'images/experience/footer-coast.webp', focus: '17%' },
+        { fallback: 'images/experience/footer-rings.webp', focus: '84%' },
+        { fallback: 'images/experience/footer-forest.webp', focus: '30%' },
+        { fallback: 'images/experience/footer-volcano.webp', focus: '86%' },
+        { fallback: 'images/experience/footer-bamboo.webp', focus: '18%' },
+        { fallback: 'images/experience/footer-whale.webp', focus: '22%' }
+      ];
+
+      // Draw without replacement, including across visits in the same browser.
+      const key = 'footer-landscapes-seen-v1';
+      let seen = [];
+      try {
+        const saved = JSON.parse(localStorage.getItem(key));
+        if (Array.isArray(saved)) seen = saved;
+      } catch (_) { /* Storage may be unavailable or contain invalid JSON. */ }
+
+      let choices = landscapes.filter(item => !seen.includes(item.fallback));
+      if (!choices.length) {
+        const last = seen[seen.length - 1];
+        choices = landscapes.filter(item => item.fallback !== last || landscapes.length === 1);
+        seen = [];
+      }
+      const selected = choices[Math.floor(Math.random() * choices.length)];
+      seen.push(selected.fallback);
+      try {
+        localStorage.setItem(key, JSON.stringify(seen));
+      } catch (_) { /* Keep the selected image even when storage is blocked. */ }
+
+      image.style.objectPosition = (selected.focus || '50%') + ' center';
+      image.src = selected.fallback;
+      if (selected.webp) {
+        source.type = 'image/webp';
+        source.srcset = selected.webp;
+        source.sizes = '100vw';
+      } else {
+        source.removeAttribute('type');
+        source.removeAttribute('srcset');
+        source.removeAttribute('sizes');
+      }
+    })();
+  </script>
+  
+  
+  <script src="assets/academic-glass.js"></script>
+</body>
+</html>

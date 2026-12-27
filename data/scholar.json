@@ -1,0 +1,93 @@
+{
+ "updated": "2026-12-27",
+ "citations": 147,
+ "h_index": 7,
+ "i10_index": 6,
+ "papers": {
+  "qjMakFHDy7sC": {
+   "title": "A novel NOx emission prediction model for multimodal operational utility boilers considering local features and prior knowledge",
+   "citations": 35,
+   "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4387734074764084985"
+  },
+  "2osOgNQ5qMEC": {
+   "title": "Mechanism-enhanced data-driven method for the joint optimization of boiler combustion and selective catalytic reduction systems considering gas temperature deviations",
+   "citations": 27,
+   "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=414574176408898220"
+  },
+  "9yKSN-GCB0IC": {
+   "title": "NOx formation model for utility boilers using robust two-step steady-state detection and multimodal residual convolutional auto-encoder",
+   "citations": 24,
+   "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=18222251558328321889"
+  },
+  "d1gkVwhDpl0C": {
+   "title": "Forecast of NOx emissions for a 660MW coal-fired boiler with multilayered gradient boosting decision tree considering multiple operating modes",
+   "citations": 17,
+   "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=4307911852677411636"
+  },
+  "IjCSPb-OGe4C": {
+   "title": "Dynamic NOx Emission Modeling in a Utility Circulating Fluidized Bed Boiler Considering Denoising and Multi-Frequency Domain Information",
+   "citations": 12,
+   "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10367854134326783008"
+  },
+  "zYLM7Y9cAGgC": {
+   "title": "Quick combustion optimization for utility boilers using a novel adaptive hybrid case library",
+   "citations": 10,
+   "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17916251355500049281"
+  },
+  "Y0pCki6q_DkC": {
+   "title": "Does multi-scale GARCH information enhance volatility prediction?",
+   "citations": 7,
+   "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=1801472534379486738"
+  },
+  "_FxGoFyzp5QC": {
+   "title": "Effects of flue gas recirculation on combustion stability and pollutant formation in a 300 MW utility CFB boiler under ultra-low-load operation: A numerical study accounting …",
+   "citations": 6,
+   "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=7670929974489532358"
+  },
+  "ufrVoPGSRksC": {
+   "title": "Mechanism–data–text multimodal fusion for remaining useful life prediction of selective catalytic reduction catalysts in utility boilers",
+   "citations": 5,
+   "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9213162103807466153"
+  },
+  "WF5omc3nYNoC": {
+   "title": "A novel VMD‐LassoNet‐iTransformer framework with enhanced feature fusion for dynamic NOx forecasting in flexible utility boilers",
+   "citations": 2,
+   "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=14183697992730907086"
+  },
+  "UeHWp8X0CEIC": {
+   "title": "Multi‐Shadow Scenarios Tennis Ball Detection by an Improved RTMdet‐Light Model",
+   "citations": 2,
+   "url": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=9922037305099163371"
+  },
+  "hqOjcs7Dif8C": {
+   "title": "High-speed gas-turbine exhaust thermometry using multi-line wavelength modulation spectroscopic tomography",
+   "citations": 0,
+   "url": ""
+  },
+  "UebtZRa9Y70C": {
+   "title": "A Multi-Condition Pulverized-Coal Flame Stability Evaluation Method Based on an Image-Level Adversarial Autoencoder and Adaptive Updating",
+   "citations": 0,
+   "url": ""
+  },
+  "LkGwnXOMwfcC": {
+   "title": "A spatial-temporal filtering and adaptation framework for nitrogen oxides emission prediction in utility boilers under out-of-domain deep peak-shaving scenarios",
+   "citations": 0,
+   "url": ""
+  },
+  "Se3iqnhoufwC": {
+   "title": "Gated Residual Fusion Framework for Mitigating Error Accumulation in Multistep NOx Prediction for Utility CFB Boilers",
+   "citations": 0,
+   "url": ""
+  },
+  "roLk4NBRz8UC": {
+   "title": "Nesterov-Accelerated Laser Absorption Tomography for Robust Temperature and Gas Concentration Imaging",
+   "citations": 0,
+   "url": ""
+  },
+  "Tyk-4Ss8FVUC": {
+   "title": "A Novel End-to-end Framework for A-share Stock Market Portfolio Optimization Considering Risk Measure and Feature Exposure",
+   "citations": 0,
+   "url": ""
+  }
+ }
+}
