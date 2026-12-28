@@ -22,6 +22,15 @@
   cards.forEach(card => card.addEventListener('click', () => go(lately.get(card))));
   views.forEach(view => view.addEventListener('click', () => go(view.dataset.view)));
   const follow = () => { const name = location.hash.slice(1); if (names.includes(name)) { show(name); box.scrollIntoView(); } };
+  // A link to a demo elsewhere on the page works again and again, even if the address already names that demo.
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]'), name = link?.hash.slice(1);
+    if (!names.includes(name)) return;
+    event.preventDefault();
+    history.replaceState(null, '', link.hash);
+    go(name);
+    box.scrollIntoView();
+  });
   addEventListener('hashchange', follow);
   follow();
 })();
