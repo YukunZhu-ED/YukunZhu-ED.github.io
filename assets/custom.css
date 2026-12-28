@@ -317,7 +317,7 @@ body .reading-progress {transform:translateX(-100%);background:linear-gradient(t
 #academic-content #demos {scroll-margin-top:72px}
 [data-theme=dark] #demos {--c1:#ff9b8f;--c2:#a5d67a;--c3:#8dbbff;--t:#5fd0c5;--s:#d3a2e6;--st:#f2c14e;--leaf:#7ee0a0;--one:#8fc3ea;--two:#f0a35a;--pick:#ffe27a}
 /* A direct link to one demo keeps the chooser in view. */
-#tomography,#boiler,#staging,#cost,#graph,#experts,#unseen,#filter {scroll-margin-top:170px}
+#tomography,#boiler,#staging,#cost,#graph,#experts,#unseen,#filter,#spectrum,#apu {scroll-margin-top:170px}
 #demos p {margin:0;font:400 14px/1.5 var(--site-font);color:var(--secondary)}
 #demos .tomo-lead {margin-top:10px;font-size:15px}
 #demos .tomo-note {margin-top:10px;font-size:12.5px;color:var(--muted)}
@@ -480,6 +480,15 @@ body .reading-progress {transform:translateX(-100%);background:linear-gradient(t
 @media(max-width:700px) {#demos .nox-stage,#demos .nox-experts {grid-template-columns:minmax(0,1fr)}#demos .nox-stage canvas {height:190px;aspect-ratio:auto}}
 
 .resource-link.try-it svg {fill:currentColor;stroke:none}
+/* Reading the light, and the aircraft engine */
+#demos .two-stage {grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}
+#demos .apu-stage {grid-template-columns:var(--stage) minmax(0,1.5fr) minmax(0,1fr);gap:22px}
+#demos :is(.two-stage,.apu-stage) canvas {border-radius:0}
+.apu-stage .boiler-cost canvas {cursor:ew-resize}
+#spectrum .is-wide canvas {cursor:default}
+.boiler-key .k-pick::before {border-color:var(--pick)}
+@media(max-width:700px) {#demos :is(.two-stage,.apu-stage) {grid-template-columns:minmax(0,1fr)}#demos :is(.two-stage,.apu-stage) canvas {height:200px;aspect-ratio:auto}}
+
 /* Why filter, and links on the boiler */
 #demos .filter-stage {grid-template-columns:var(--stage) minmax(0,1fr);gap:26px}
 #demos .filter-stage canvas {border-radius:0}
