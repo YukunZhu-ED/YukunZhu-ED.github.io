@@ -188,11 +188,12 @@
 <section id="demos" class="reading-section" aria-labelledby="demos-title">
   <h2 id="demos-title">Interactive Demos</h2>
   <div class="demo-box">
-    <div role="group" aria-label="Demo"><div><button type="button" data-demo="tomography" aria-pressed="true">Laser tomography</button><button type="button" data-demo="boiler" aria-pressed="false">Boiler oxygen</button><button type="button" data-demo="staging" aria-pressed="false">Air staging</button></div></div>
+    <div role="group" aria-label="Demo"><div><button type="button" data-demo="tomography" aria-pressed="true">Laser tomography</button><button type="button" data-demo="boiler" aria-pressed="false">Boiler optimization</button></div></div>
+    <div role="group" aria-label="Part of the boiler demo" data-for="boiler staging" hidden><div><button type="button" data-view="boiler" aria-pressed="true">1 Oxygen</button><button type="button" data-view="staging" aria-pressed="false">2 Air staging</button></div></div>
     <div role="group" aria-label="Number of laser beams" data-for="tomography"><span>Beams</span><div><button type="button" data-beams="32" aria-pressed="false">32</button><button type="button" data-beams="64" aria-pressed="false">64</button><button type="button" data-beams="128" aria-pressed="true">128</button></div></div>
     <div role="group" aria-label="Number of flames" data-for="tomography"><span>Flames</span><div><button type="button" data-flames="1" aria-pressed="false">1</button><button type="button" data-flames="2" aria-pressed="true">2</button><button type="button" data-flames="3" aria-pressed="false">3</button></div></div>
-    <div role="group" aria-label="Oxygen in the flue gas" data-for="boiler" hidden><span>Oxygen</span><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-oxygen="2.1" aria-pressed="true">2.1%</button><button type="button" data-oxygen="2.6" aria-pressed="false">2.6%</button><button type="button" data-oxygen="3.2" aria-pressed="false">3.2%</button><button type="button" data-oxygen="3.7" aria-pressed="false">3.7%</button></div></div>
-    <div role="group" aria-label="Generation of the optimizer" data-for="staging" hidden><span>Generation</span><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-generation="0" aria-pressed="false">0</button><button type="button" data-generation="1" aria-pressed="false">10</button><button type="button" data-generation="2" aria-pressed="false">50</button><button type="button" data-generation="3" aria-pressed="true">200</button></div></div>
+    <div role="group" aria-label="Oxygen in the flue gas" data-for="boiler" hidden><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-oxygen="2.1" aria-pressed="true">2.1%</button><button type="button" data-oxygen="2.6" aria-pressed="false">2.6%</button><button type="button" data-oxygen="3.2" aria-pressed="false">3.2%</button><button type="button" data-oxygen="3.7" aria-pressed="false">3.7%</button></div></div>
+    <div role="group" aria-label="Generation of the optimizer" data-for="staging" hidden><span>Gen.</span><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-generation="0" aria-pressed="false">0</button><button type="button" data-generation="1" aria-pressed="false">10</button><button type="button" data-generation="2" aria-pressed="false">50</button><button type="button" data-generation="3" aria-pressed="true">200</button></div></div>
   </div>
   <div id="tomography">
   <p class="tomo-lead">Drag a flame, or pick a beam to follow its signal from the laser to the temperature image.</p>
@@ -1098,6 +1099,6 @@
   <script src="assets/academic-glass.js?v=a2d8ea8a"></script>
   <script src="assets/interact.js?v=e0459e0f"></script>
   <script defer src="assets/tomography.js?v=2bab3a4e"></script>
-  <script defer src="assets/boiler.js?v=6f57e33e"></script>
+  <script defer src="assets/boiler.js?v=d7d99bff"></script>
 </body>
 </html>

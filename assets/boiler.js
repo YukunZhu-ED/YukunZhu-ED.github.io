@@ -5,14 +5,20 @@
   const box = document.getElementById('demos');
   if (!box) return;
   const tabs = [...box.querySelectorAll('[data-demo]')];
-  const names = tabs.map(tab => tab.dataset.demo);
+  // The boiler demo has two parts, each a screen of its own.
+  const views = [...box.querySelectorAll('[data-view]')], names = ['tomography', 'boiler', 'staging'];
+  let part = 'boiler';
   const starters = {};
   function show(name) {
-    tabs.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.demo === name)));
+    if (name !== 'tomography') part = name;
+    tabs.forEach(tab => tab.setAttribute('aria-pressed', String((tab.dataset.demo === 'tomography') === (name === 'tomography'))));
+    views.forEach(view => view.setAttribute('aria-pressed', String(view.dataset.view === name)));
     names.forEach(item => { document.getElementById(item).hidden = item !== name; });
-    box.querySelectorAll('[data-for]').forEach(row => { row.hidden = row.dataset.for !== name; });
+    box.querySelectorAll('[data-for]').forEach(row => { row.hidden = !row.dataset.for.split(' ').includes(name); });
   }
-  tabs.forEach(tab => tab.addEventListener('click', () => { show(tab.dataset.demo); starters[tab.dataset.demo]?.(); }));
+  const go = name => { show(name); starters[name]?.(); };
+  tabs.forEach(tab => tab.addEventListener('click', () => go(tab.dataset.demo === 'tomography' ? 'tomography' : part)));
+  views.forEach(view => view.addEventListener('click', () => go(view.dataset.view)));
   const follow = () => { const name = location.hash.slice(1); if (names.includes(name)) { show(name); box.scrollIntoView(); } };
   addEventListener('hashchange', follow);
   follow();
