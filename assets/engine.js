@@ -118,20 +118,22 @@
       seed = kept;
       return sums.map(v => Math.sqrt(v / 300));
     })();
-    const KEEP = 90, BEAT = .24, LOW = 400, HIGH = 1100, history = [];
+    const KEEP = 60, BEAT = .55, LOW = 400, HIGH = 1100, history = [];
     let flow = 1, clock = 0, wait = 0, shot = null, last = null, gas = 780, playing = !still.matches;
     const next = () => { last = shot; shot = shoot(gas, flow); history.push(shot); if (history.length > KEEP) history.shift(); };
     const wander = () => { gas = 760 + 270 * Math.sin(clock * .5); };
     const player = box.querySelector('[data-for=spectrum] [data-auto]'), buttons = [...box.querySelectorAll('[data-flow]')];
-    const show = {two: 780, whole: 780};
+    const show = {two: 780, whole: 780}, told = {since: 9, list: []}; // the figures over the thermometers change twice a second
     function drawSpectrum(now, step) {
       while (history.length < KEEP) { if (playing) { clock += BEAT; wander(); } next(); }
       if (playing) { clock += step; wander(); }
       wait += step;
       if (wait > BEAT) { wait = 0; next(); }
-      const ink = inker(spectrum), [e2, e1] = errors(flow), mix = still.matches || !last ? 1 : Math.min(1, wait / BEAT * 1.6), ease = step ? Math.min(1, step * 9) : 1;
+      const ink = inker(spectrum), [e2, e1] = errors(flow), soft = v => v * v * (3 - 2 * v), mix = still.matches || !last ? 1 : soft(Math.min(1, wait / BEAT)), ease = step ? 1 - Math.exp(-step * 3.5) : 1;
       show.two += (shot.two - show.two) * ease;
       show.whole += (shot.whole - show.whole) * ease;
+      told.since += step;
+      if (!step || told.since > .5) { told.since = 0; told.list = [gas, show.two, show.whole]; }
       const between = (a, b) => a + (b - a) * mix, from = last ?? shot;
       {
         // The two peaks: dots are the light, orange the areas, blue the fitted curve
@@ -180,8 +182,8 @@
           c.fillStyle = ink(colour);
           c.fillRect(x - wide / 2, y(t), wide, h);
           c.restore();
-          write(c, ink, `${Math.round(t / 5) * 5} K`, x, 14, colour, 'center', 700, 15);
-          const off = Math.round(Math.abs(t - gas) / 5) * 5;
+          write(c, ink, `${Math.round(told.list[n] / 5) * 5} K`, x, 14, colour, 'center', 700, 15);
+          const off = Math.abs(Math.round(told.list[n] / 5) - Math.round(told.list[0] / 5)) * 5;
           write(c, ink, n ? `${off} K off` : 'drag me', x, 28, '--muted', 'center', n ? 600 : 400);
           write(c, ink, name, x, h - 5, '--ink', 'center', 600, 12);
         });
@@ -192,7 +194,7 @@
         c.stroke();
       }
       {
-        const [c, w, h] = fit(trail), left = 34, slide = mix < 1 ? 1 - mix : 0, x = n => left + (n + slide) / (KEEP - 1) * (w - left - 6), y = t => 5 + (1200 - Math.max(400, Math.min(1200, t))) / 800 * (h - 11);
+        const [c, w, h] = fit(trail), left = 34, slide = still.matches ? 0 : Math.max(0, 1 - wait / BEAT), x = n => left + (n + slide) / (KEEP - 1) * (w - left - 6), y = t => 5 + (1200 - Math.max(400, Math.min(1200, t))) / 800 * (h - 11);
         c.drawImage(layer(trail, 'grid', c => [500, 800, 1100].forEach(t => { c.fillStyle = ink('--line'); c.fillRect(left, y(t), w - left, 1); write(c, ink, String(t), left - 6, y(t) + 4, '--muted', 'right'); })), 0, 0, w, h);
         c.save();
         c.beginPath();
@@ -296,15 +298,24 @@
   const TOUR = [[0, 6], [1.2, 10], [3.6, 14], [6.4, 17], [10, 33], [13, 54], [15, 132], [18, 150], [19.5, END]];
   // The first minute takes most of the time axis, since everything happens there.
   const MINUTE = .66, share = t => t < 60 ? t / 60 * MINUTE : MINUTE + (t - 60) / (END - 60) * (1 - MINUTE), moment = u => u < MINUTE ? u / MINUTE * 60 : 60 + (u - MINUTE) / (1 - MINUTE) * (END - 60);
+  const RETURN = 2.2; // s
   const tour = s => { const k = Math.max(1, TOUR.findIndex(([when]) => when >= s)), [a, from] = TOUR[k - 1], [b, to] = TOUR[k]; return from + (to - from) * (s - a) / (b - a); };
   const player = box.querySelector('[data-for=apu] [data-auto]'), jumps = [...box.querySelectorAll('[data-second]')];
   const blend = new Float32Array(GRID * GRID), LEFT = 34;
   function drawEngine(now, step) {
-    if (playing) { clock = (clock + step) % TOUR[TOUR.length - 1][0]; at = tour(clock); }
-    const ink = inker(apu), laser = read(LASER, at), tc = read(TC, at), speed = read(SPEED, at);
-    spin += step * speed * .35;
+    // At the end the picture blends back to the cold engine instead of jumping there.
+    let back = 0;
+    if (playing) {
+      const all = TOUR[TOUR.length - 1][0];
+      clock = (clock + step) % (all + RETURN);
+      at = tour(Math.min(clock, all));
+      if (clock > all) { const u = (clock - all) / RETURN; back = u * u * (3 - 2 * u); }
+    }
+    const first = TOUR[0][1], homing = list => { const v = read(list, at); return v + (read(list, first) - v) * back; };
+    const ink = inker(apu), laser = homing(LASER), tc = homing(TC), speed = homing(SPEED);
+    spin += step * speed * .045;
     const k = Math.max(1, KEYS.findIndex(([t]) => t >= at)), [a, m] = KEYS[k - 1], [b, n] = KEYS[k], f = (at - a) / (b - a);
-    for (let p = 0; p < blend.length; p++) blend[p] = MAPS[m][p] + (MAPS[n][p] - MAPS[m][p]) * f;
+    for (let p = 0; p < blend.length; p++) { const t = MAPS[m][p] + (MAPS[n][p] - MAPS[m][p]) * f; blend[p] = t + (MAPS[0][p] - t) * back; }
     picture(map, ink, blend, tc);
     {
       // Both curves are drawn once; the moving part only uncovers them.
@@ -334,14 +345,26 @@
       c.drawImage(under, 0, 0, w, h);
       c.save();
       c.beginPath();
+      const here = x(at) + (x(first) - x(at)) * back;
       c.rect(0, 0, x(at), h);
       c.clip();
+      c.globalAlpha = 1 - back;
       c.drawImage(over, 0, 0, w, h);
+      if (back) {
+        // The part that will be there again at the start stays.
+        c.beginPath();
+        c.rect(0, 0, x(first), h);
+        c.clip();
+        c.clearRect(0, 0, x(first), h);
+        c.globalAlpha = 1;
+        c.drawImage(under, 0, 0, w, h);
+        c.drawImage(over, 0, 0, w, h);
+      }
       c.restore();
       c.fillStyle = ink('--pick');
-      c.fillRect(x(at) - 1, top - 4, 2, floor - top + 4);
-      disc(c, x(at), y(laser), 5, ink('--one'));
-      disc(c, x(at), y(tc), 5, ink('--two'));
+      c.fillRect(here - 1, top - 4, 2, floor - top + 4);
+      disc(c, here, y(laser), 5, ink('--one'));
+      disc(c, here, y(tc), 5, ink('--two'));
     }
     {
       // Side view of the engine: air in, two flames, turbine, guide tube, and the laser frame around the plume
@@ -357,7 +380,7 @@
       shape([[.5, .37], [.58, .36], [.58, .68], [.5, .67]], heat(.55 * burning));
       shape([[.58, .36], [.78, .36], [.78, .68], [.58, .68]], heat(.3 * burning));
       [.35, .69].forEach((v, n) => {
-        const flicker = 1 + .12 * Math.sin(now / 70 + n * 2), g = c.createRadialGradient(x(.3), y(v), 1, x(.34), y(v), x(.1) * flicker);
+        const flicker = 1 + .05 * Math.sin(now / 260 + n * 2), g = c.createRadialGradient(x(.3), y(v), 1, x(.34), y(v), x(.1) * flicker);
         g.addColorStop(0, `rgba(255,214,110,${burning})`);
         g.addColorStop(.5, `rgba(240,110,40,${.7 * burning})`);
         g.addColorStop(1, 'rgba(240,110,40,0)');
@@ -366,7 +389,7 @@
       });
       path(c, [[x(.03), y(.52)], [x(.58), y(.52)]], ink('--muted'), 2.4);
       // Blades seem to turn with the speed of the shaft.
-      [.05, .1, .15, .53, .56].forEach((u, n) => { const reach = (u < .2 ? .2 - u * .4 : .13) * (.55 + .45 * Math.abs(Math.sin(spin + n))); path(c, [[x(u), y(.52 - reach)], [x(u), y(.52 + reach)]], ink('--ink'), 2); });
+      [.05, .1, .15, .53, .56].forEach((u, n) => { const reach = (u < .2 ? .2 - u * .4 : .13) * (.86 + .14 * Math.sin(spin + n * 1.7)); path(c, [[x(u), y(.52 - reach)], [x(u), y(.52 + reach)]], ink('--ink'), 2); });
       const flow = Math.min(1, speed / 48);
       for (let n = 0; n < 16; n++) {
         const t = ((still.matches ? 0 : now / 2600) + n * .618) % 1, v = .4 + .24 * ((n * .37) % 1);
@@ -377,7 +400,7 @@
       c.strokeStyle = ink('--one');
       c.lineWidth = 2.2;
       c.strokeRect(x(.845), y(.16), x(.05), y(.88) - y(.16));
-      for (let n = 0; n < 5; n++) path(c, [[x(.852 + n * .009), y(.17)], [x(.852 + n * .009), y(.87)]], `rgba(120,190,255,${.35 + .35 * Math.sin(now / 160 + n)})`, 1);
+      for (let n = 0; n < 5; n++) path(c, [[x(.852 + n * .009), y(.17)], [x(.852 + n * .009), y(.87)]], `rgba(120,190,255,${.5 + .12 * Math.sin(now / 500 + n)})`, 1);
       write(c, ink, 'air', x(.02), y(.28) - 6, '--muted');
       write(c, ink, 'fuel burns', x(.31), y(.26) - 6, '--muted', 'center');
       write(c, ink, 'lasers', x(.87), y(.16) - 6, '--one', 'center', 600);
@@ -404,7 +427,7 @@
       if (at <= 60) disc(c, x(at), y(Math.max(0, laser - tc)), 4.6, ink('--ink'));
     }
     const behind = Math.round((laser - tc) / 10) * 10, near = Math.abs(behind) < 40;
-    const words = `${stage(at)}, ${at.toFixed(0)} s: laser ${Math.round(laser)} K, thermocouple ${Math.round(tc)} K. ${at < 10 ? 'The fuel is not lit yet.' : near ? 'Now they agree.' : behind > 0 ? `The probe is ${behind} K behind.` : `The probe is still ${-behind} K too hot.`}`;
+    const words = back ? 'Back to the cold engine.' : `${stage(at)}, ${at.toFixed(0)} s: laser ${Math.round(laser)} K, thermocouple ${Math.round(tc)} K. ${at < 10 ? 'The fuel is not lit yet.' : near ? 'Now they agree.' : behind > 0 ? `The probe is ${behind} K behind.` : `The probe is still ${-behind} K too hot.`}`;
     speak(now, [[line, words]], !step);
     if (step) return;
     line.setAttribute('aria-live', playing ? 'off' : 'polite');
