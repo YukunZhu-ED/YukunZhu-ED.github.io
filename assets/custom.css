@@ -414,6 +414,27 @@ body .reading-progress {transform:translateX(-100%);background:linear-gradient(t
   .boiler-stage :is(th,td) {font-size:12px}
 }
 
+/* Options that look like buttons: outlined when free, filled when chosen. Shared by the paper filter and the demo chooser. */
+#tagFilter.tag-filter {gap:9px 20px;padding:13px 16px}
+#tagFilter .tag-row {grid-template-columns:50px minmax(0,1fr);align-items:center}
+#tagFilter .tag-row>div {align-items:center;gap:6px}
+#tagFilter .tag-label,.demo-box>div>span {font:600 13px/1.4 var(--site-font);color:var(--ink)}
+[data-theme] #tagFilter .tag-btn:not(.tag-reset),#demos .demo-box button {padding:4px 10px;border:1px solid color-mix(in srgb,var(--ink) 24%,transparent);border-radius:99px;background:color-mix(in srgb,var(--ink) 5%,transparent);box-shadow:none;font-weight:500;color:var(--ink);transform:none}
+[data-theme] #tagFilter .tag-btn:not(.tag-reset,.active,:disabled):hover,#demos .demo-box button:not([aria-pressed=true]):hover {border-color:var(--link);background:color-mix(in srgb,var(--link) 16%,transparent)}
+[data-theme] #tagFilter .tag-btn.active:not(.tag-reset),#demos .demo-box button[aria-pressed=true] {border-color:var(--ink);background:var(--ink);color:var(--surface);font-weight:600}
+#tagFilter .tag-btn.active .tag-count {opacity:.7}
+#tagFilter .tag-btn:disabled {opacity:.32}
+.tag-status {margin-left:auto;font:400 13px/1.4 var(--site-font);color:var(--secondary);font-variant-numeric:tabular-nums}
+#tagFilter .tag-reset {padding:4px 0 4px 8px;color:var(--link)}
+.demo-box {align-items:center;padding:9px 16px}
+.demo-box>div {align-items:center;gap:10px}
+.demo-box>div>div {gap:6px}
+@media(max-width:700px) {
+  #tagFilter .tag-row>div {padding-block:2px}
+  #tagFilter .tag-btn {flex:none}
+  .tag-status {flex:none;padding-left:8px}
+}
+
 /* Chapter list */
 .chapters {position:fixed;z-index:60;font-family:var(--site-font)}
 .chapters ul {list-style:none;margin:0;padding:0}
