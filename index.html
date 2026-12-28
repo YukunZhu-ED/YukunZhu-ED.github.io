@@ -18,7 +18,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="images/icon/mobius.svg">
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/academic-glass.css?v=9f3fea64">
-  <link rel="stylesheet" href="assets/custom.css?v=81de087b">
+  <link rel="stylesheet" href="assets/custom.css?v=ed8f4520">
   <script defer src="assets/scholar.js?v=9dab6cbc"></script>
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('yz-theme') || 'dark'; } catch (_) {}
@@ -116,6 +116,7 @@
     </div>
     </div>
   </dialog>
+  <nav class="chapters" aria-label="Sections"><button type="button" aria-expanded="false" aria-controls="chapter-list" aria-label="Sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button><ul id="chapter-list"><li><a href="#about"><span>About</span></a></li><li><a href="#news"><span>News</span></a></li><li><a href="#tomography"><span>Laser demo</span></a></li><li><a href="#research-heading"><span>Publications</span></a></li><li><a href="#experience"><span>Education</span></a></li><li><a href="#projects"><span>Projects</span></a></li><li><a href="#patents"><span>Patents</span></a></li><li><a href="#awards"><span>Awards</span></a></li><li><a href="#media"><span>Media</span></a></li><li><a href="#service"><span>Service</span></a></li><li><a href="#skills"><span>Skills</span></a></li></ul></nav>
   <main id="academic-content">
 <section id="news" class="reading-section">
   <div class="section-line">
@@ -183,6 +184,19 @@
       });
     })();
   </script>
+</section>
+<section id="tomography" class="reading-section" aria-labelledby="tomography-title">
+  <h2 id="tomography-title">Try Laser Tomography</h2>
+  <p class="tomo-lead">Drag the hot gas. Each laser beam records only how much light is absorbed along its path; the image on the right is computed from those numbers alone.</p>
+  <div class="tomo-stage">
+    <figure><canvas tabindex="0" role="application" aria-label="Hot gas crossed by laser beams. The arrow keys move a hot spot, the space bar switches to the other one."></canvas><figcaption>Hot gas and beams</figcaption></figure>
+    <figure class="tomo-signal"><canvas role="img" aria-label="Absorption measured by the beams in four directions"></canvas><figcaption>What the beams record</figcaption></figure>
+    <figure><canvas role="img" aria-label="Image computed from the beam measurements"></canvas><figcaption>Computed image</figcaption></figure>
+  </div>
+  <div class="tomo-controls"><div role="group" aria-label="Number of laser beams"><span>Beams</span>
+    <button type="button" data-beams="32" aria-pressed="false">32</button><button type="button" data-beams="64" aria-pressed="false">64</button><button type="button" data-beams="128" aria-pressed="true">128</button></div>
+    <span class="tomo-error">Image error <b>–</b></span></div>
+  <p class="tomo-note">A simplified simulation in your browser, not measured data. Our <a href="https://doi.org/10.1109/TIM.2026.3764622" target="_blank" rel="noopener noreferrer">aircraft turbine study</a> also used 128 beams.</p>
 </section>
 <section class="reading-section" id="research-heading">
   <div class="section-line"><h2>Publications</h2><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=h5K5LXEAAAAJ"><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
@@ -1021,6 +1035,7 @@
   
   
   <script src="assets/academic-glass.js?v=a2d8ea8a"></script>
-  <script src="assets/interact.js?v=d6904e1a"></script>
+  <script src="assets/interact.js?v=e0459e0f"></script>
+  <script defer src="assets/tomography.js?v=17bbae5b"></script>
 </body>
 </html>

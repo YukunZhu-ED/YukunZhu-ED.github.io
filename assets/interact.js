@@ -266,6 +266,32 @@
     watch.observe(chart);
   }
 
+  // Chapter list: marks the section being read; on small screens it opens from a round button.
+  const chapters = document.querySelector('.chapters');
+  if (chapters) {
+    const links = [...chapters.querySelectorAll('a')], button = chapters.querySelector('button');
+    const open = on => { chapters.classList.toggle('open', on); button.setAttribute('aria-expanded', String(on)); };
+    let waiting = false;
+    const mark = () => {
+      waiting = false;
+      let now = links[0];
+      links.forEach(link => { if (document.querySelector(link.hash).getBoundingClientRect().top <= innerHeight * .35) now = link; });
+      links.forEach(link => link === now ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current'));
+    };
+    const later = () => { if (!waiting) { waiting = true; requestAnimationFrame(mark); } };
+    addEventListener('scroll', later, {passive: true});
+    addEventListener('resize', later);
+    mark();
+    button.addEventListener('click', () => open(!chapters.classList.contains('open')));
+    links.forEach(link => link.addEventListener('click', () => open(false)));
+    document.addEventListener('pointerdown', event => { if (!chapters.contains(event.target)) open(false); });
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || !chapters.classList.contains('open')) return;
+      open(false);
+      button.focus();
+    });
+  }
+
   if (still.matches || !('IntersectionObserver' in window)) return;
   // The citation totals count up once. If newer numbers arrive meanwhile, the count heads for those.
   document.querySelectorAll('[data-scholar-total]').forEach(place => {

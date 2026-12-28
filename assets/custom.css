@@ -311,3 +311,60 @@ body .reading-progress {transform:translateX(-100%);background:linear-gradient(t
 @keyframes orbit-turn {to {rotate:1turn}}
 @keyframes shelf-clock {from {background-size:0 2px} to {background-size:100% 2px}}
 @keyframes row-rise {from {opacity:.1;transform:translateY(18px)} to {opacity:1;transform:none}}
+
+/* Laser tomography demo */
+#tomography {font-family:var(--site-font)}
+#tomography p {margin:8px 0 0;font:400 15px/1.55 var(--site-font);color:var(--secondary)}
+#tomography .tomo-note {font-size:13px;color:var(--muted)}
+.tomo-stage {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr) minmax(0,1fr);gap:26px;align-items:end;margin-top:16px}
+.tomo-stage figure {margin:0}
+.tomo-stage canvas {display:block;width:100%;aspect-ratio:1;border-radius:50%}
+.tomo-stage .tomo-signal canvas {border-radius:0}
+.tomo-stage canvas[tabindex] {touch-action:pan-y}
+.tomo-stage canvas[tabindex]:focus-visible {outline:2px solid var(--link);outline-offset:2px}
+.tomo-stage canvas.near {cursor:grab}
+.tomo-stage canvas.held {cursor:grabbing}
+.tomo-stage figcaption {margin-top:8px;text-align:center;font:500 13px/1.4 var(--site-font);color:var(--ink)}
+.tomo-controls {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;margin-top:14px;font:400 14px/1.5 var(--site-font);color:var(--secondary)}
+.tomo-controls>div {display:flex;align-items:center;gap:4px}
+.tomo-controls>div span {margin-right:6px}
+.tomo-controls button {padding:6px 14px;border:1px solid transparent;border-radius:99px;background:none;font:500 14px/1.4 var(--site-font);color:var(--secondary);cursor:pointer}
+.tomo-controls button:hover {color:var(--ink)}
+.tomo-controls button[aria-pressed=true] {border-color:var(--line);background:var(--glass);color:var(--ink)}
+.tomo-error b {display:inline-block;min-width:2.6em;text-align:right;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(max-width:700px) {
+  .tomo-stage {grid-template-columns:1fr 1fr;gap:16px 14px}
+  .tomo-stage .tomo-signal {grid-row:2;grid-column:1/-1}
+  .tomo-stage .tomo-signal canvas {aspect-ratio:1.75}
+  .tomo-controls button {padding:9px 15px}
+}
+
+/* Chapter list */
+.chapters {position:fixed;z-index:60;font-family:var(--site-font)}
+.chapters ul {list-style:none;margin:0;padding:0}
+.chapters a {display:flex;align-items:center;text-decoration:none;color:var(--secondary);font:400 13px/1 var(--site-font)}
+.chapters a[aria-current] {color:var(--ink);font-weight:600}
+.chapters a:focus-visible {outline:2px solid var(--link);outline-offset:-2px;border-radius:8px}
+@media(min-width:1180px) {
+  .chapters {left:14px;top:50%;transform:translateY(-50%)}
+  .chapters button {display:none}
+  .chapters ul {padding:8px 6px;border:1px solid transparent;border-radius:16px;transition:background .2s,border-color .2s}
+  .chapters a {height:25px;padding:0 6px}
+  .chapters a::before {content:"";flex:none;width:12px;height:2px;border-radius:2px;background:var(--muted);opacity:.55;transition:width .25s var(--ease),background .2s,opacity .2s}
+  .chapters a[aria-current]::before {width:22px;background:var(--link);opacity:1}
+  .chapters span {width:0;overflow:hidden;white-space:nowrap;opacity:0;transition:opacity .2s}
+  .chapters:is(:hover,:has(a:focus-visible)) ul {border-color:var(--line);background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(14px)}
+  .chapters:is(:hover,:has(a:focus-visible)) span {width:auto;margin-left:10px;opacity:1;padding:3px 4px 3px 0}
+  .chapters a:hover {color:var(--link)}
+}
+@media(max-width:1179px) {
+  .chapters {right:16px;bottom:16px}
+  .chapters button {display:grid;place-items:center;width:46px;height:46px;padding:0;border:1px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--surface) 70%,transparent);backdrop-filter:blur(12px);color:var(--ink);box-shadow:var(--shadow);cursor:pointer}
+  .chapters svg {width:20px;height:20px}
+  .chapters ul {display:none;position:absolute;right:0;bottom:56px;min-width:168px;padding:8px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+  .chapters.open ul {display:block}
+  .chapters a {min-height:40px;padding:0 14px;border-radius:12px;font-size:15px}
+  .chapters a[aria-current] {background:var(--glass)}
+}
+@media(min-width:701px) and (max-width:1179px) {.chapters {right:27px;bottom:84px}}
+@media print {.chapters,#tomography {display:none}}
