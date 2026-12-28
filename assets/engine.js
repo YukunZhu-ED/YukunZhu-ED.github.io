@@ -376,18 +376,17 @@
       c.fillStyle = glow;
       c.fillRect(x(.78), y(.36), x(.22), y(.68) - y(.36));
       shape([[.02, .28], [.2, .38], [.2, .66], [.02, .76]], 'rgba(120,175,230,.28)');
-      shape([[.2, .26], [.42, .26], [.5, .37], [.5, .67], [.42, .78], [.2, .78]]);
+      shape([[.2, .26], [.42, .26], [.5, .37], [.5, .67], [.42, .78], [.2, .78]], '#0b0e15');
       shape([[.5, .37], [.58, .36], [.58, .68], [.5, .67]], heat(.55 * burning));
       shape([[.58, .36], [.78, .36], [.78, .68], [.58, .68]], heat(.3 * burning));
-      [.35, .69].forEach((v, n) => {
-        const flicker = 1 + .05 * Math.sin(now / 260 + n * 2), g = c.createRadialGradient(x(.3), y(v), 1, x(.34), y(v), x(.1) * flicker);
-        g.addColorStop(0, `rgba(255,214,110,${burning})`);
-        g.addColorStop(.5, `rgba(240,110,40,${.7 * burning})`);
-        g.addColorStop(1, 'rgba(240,110,40,0)');
-        c.fillStyle = g;
-        c.fillRect(x(.21), y(v) - x(.12), x(.27), x(.24));
-      });
-      path(c, [[x(.03), y(.52)], [x(.58), y(.52)]], ink('--muted'), 2.4);
+      // Two flames of the ring of burners; they light at 10 s.
+      c.save();
+      c.beginPath();
+      [[.2, .26], [.42, .26], [.5, .37], [.5, .67], [.42, .78], [.2, .78]].forEach(([u, v], n) => n ? c.lineTo(x(u), y(v)) : c.moveTo(x(u), y(v)));
+      c.clip();
+      [.355, .685].forEach((v, n) => Flame.draw(c, x(.215), y(v), {length: x(.25), width: x(.1), heat: burning, seed: n * 5 + 1, now: still.matches ? 900 : now, count: 40}));
+      c.restore();
+      path(c, [[x(.03), y(.52)], [x(.58), y(.52)]], '#8d959e', 2.4);
       // Blades seem to turn with the speed of the shaft.
       [.05, .1, .15, .53, .56].forEach((u, n) => { const reach = (u < .2 ? .2 - u * .4 : .13) * (.86 + .14 * Math.sin(spin + n * 1.7)); path(c, [[x(u), y(.52 - reach)], [x(u), y(.52 + reach)]], ink('--ink'), 2); });
       const flow = Math.min(1, speed / 48);

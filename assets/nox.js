@@ -163,16 +163,14 @@
       shell.closePath();
       c.save();
       c.clip(shell);
-      const heat = .35 + .6 * now3[0], fire = c.createRadialGradient(x(.21), y(.62), 2, x(.21), y(.55), h * .42);
-      fire.addColorStop(0, `rgba(255,176,64,${heat})`);
-      fire.addColorStop(.45, `rgba(238,92,40,${heat * .6})`);
-      fire.addColorStop(1, 'rgba(238,92,40,0)');
-      c.fillStyle = fire;
+      c.fillStyle = '#0b0e15';
       c.fillRect(0, 0, w, h);
+      const burn = {length: wide * .3, width: h * .11, rise: h * .2, heat: .4 + .6 * now3[0], now: still.matches ? 900 : now, count: 30};
+      [.52, .62, .72].forEach((v, n) => Flame.draw(c, x(.055), y(v), {...burn, seed: n * 4 + 2}));
       for (let n = 0; n < 34; n++) {
         const t = ((still.matches ? 0 : now / 5200) + n * .618) % 1, [u, v] = along(t), off = Math.sin(n * 12.9) * .06;
         c.globalAlpha = .15 + .6 * now3[2];
-        disc(c, x(u + (v > .25 ? off : 0)), y(v + (v > .25 ? 0 : off)), 1.7, ink(t < .45 ? '--muted' : '--c3'));
+        disc(c, x(u + (v > .25 ? off : 0)), y(v + (v > .25 ? 0 : off)), 1.7, t < .45 ? '#a9adb3' : '#8dbbff');
       }
       c.globalAlpha = 1;
       c.restore();
@@ -200,7 +198,11 @@
       });
       place.boiler.forEach(([a, b], k) => { disc(c, a, b, k === own ? 10 : 8, ink(INKS[k])); if (k === own) { c.strokeStyle = ink('--pick'); c.lineWidth = 2.6; c.stroke(); } });
       const label = (k, a, b, align) => { write(c, ink, NAMES[k], a, b, INKS[k], align, 600, 11); write(c, ink, READ[k](now3[k]), a, b + 13, '--ink', align, 600, 11); };
-      label(0, x(.21), y(.56) + 24, 'center');
+      // On the dark furnace in both themes
+      c.font = `600 11px ${ink.font}`;
+      c.textAlign = 'center';
+      c.fillStyle = '#fff';
+      c.fillText(READ[0](now3[0]), x(.21), y(.88));
       write(c, ink, `Oxygen ${READ[1](now3[1])}`, x(.44), y(.1) - 5, '--c2', 'center', 600);
       label(2, x(.67) + 11, y(.62) - 2, 'left');
     }

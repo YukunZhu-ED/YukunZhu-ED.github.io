@@ -266,15 +266,21 @@
     c.clip();
     // Fuel and air enter through the corner burners and swirl upwards, as in a tangentially fired boiler.
     c.globalCompositeOperation = 'lighter';
+    const time = still.matches ? 900 : now, gusts = LEVELS.map((_, n) => Flame.gust(time, n * 6 + 1));
     for (const p of flames) {
+      // Every row of burners leaps on its own, and so does every side of the fireball.
+      const leap = gusts[LEVELS.indexOf(p.level)], side = .2 + 1.35 * Flame.noise(time / 170 + p.angle * 1.9 + p.t * 2, 4);
       p.t += step * p.pace / (.85 + .75 * short);
       if (p.t > 1) { p.t %= 1; p.angle = Math.random() * 6.28; }
       const angle = p.angle + p.t * 7, radius = p.t < .25 ? .16 - .36 * p.t : .07 + .05 * p.wide * p.t, depth = Math.sin(angle);
-      const x = (.38 + radius * Math.cos(angle)) * w, y = (p.level + .04 - p.t * (.27 + .25 * short)) * h;
+      const x = (.38 + radius * Math.cos(angle)) * w, y = (p.level + .04 - p.t * (.27 + .25 * short) * (.55 + .45 * leap + .22 * side)) * h;
       const size = w * (.05 + .11 * Math.sin(Math.PI * p.t)) * (1 + .22 * depth);
-      c.globalAlpha = Math.sin(Math.PI * p.t) * (.155 - .085 * short) * (.8 + .2 * depth);
+      c.globalAlpha = Math.sin(Math.PI * p.t) * (.085 - .02 * short) * (.8 + .2 * depth) * (.2 + .7 * leap) * (.12 + .95 * side * side);
       c.drawImage(FIRE[Math.min(4, Math.floor(p.t * 2.7 + .5 + short * 2.2))], x - size, y - size, 2 * size, 2 * size);
     }
+    // Jets of fire from both walls; short of oxygen they are longer, but redder and weaker.
+    LEVELS.forEach((level, n) => [[.205, -.16], [.555, Math.PI + .16]].forEach(([u, angle], side) =>
+      Flame.draw(c, u * w, (level + .04) * h, {length: w * (.2 + .06 * short), width: w * .075, angle, rise: h * .1, heat: 1 - .55 * short, seed: n * 2 + side + 11, now: time, count: 16})));
     c.globalCompositeOperation = 'source-over';
     c.lineWidth = 1.5;
     air.forEach(p => { p.t = (p.t + step * 1.7) % 1; });

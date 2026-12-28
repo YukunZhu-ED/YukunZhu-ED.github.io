@@ -15,9 +15,20 @@
   const LINES = [{strength: .0197, energy: 1045}, {strength: .0011, energy: 1790}];
   const WIDTH = .05, DEPTH = .11, SWEEP = .3, RIPPLE = .3; // cm-1, cm-1, cm-1, relative
   const ALL = [{x: -.28, y: .12, size: .19, heat: 1}, {x: .36, y: -.26, size: .13, heat: .8}, {x: -.3, y: -.42, size: .14, heat: .9}];
-  let flames = ALL.slice(0, 2);
+  let flames = ALL.slice(0, 2), gas = [];
+  // A flame never burns evenly: its core breathes and three licks of hot gas dance around it.
+  function burn(now) {
+    gas = flames.flatMap(f => {
+      const k = ALL.indexOf(f) * 10, core = Flame.gust(now, k), list = [{x: f.x, y: f.y, size: f.size * (.76 + .12 * core), heat: f.heat * (.5 + .38 * core)}];
+      for (let n = 0; n < 3; n++) {
+        const turn = n * 2.09 + now / 900 + 2.6 * Flame.noise(now / 520, k + n + 1), far = f.size * (.55 + .75 * Flame.noise(now / 260, k + n + 4));
+        list.push({x: f.x + far * Math.cos(turn), y: f.y + far * Math.sin(turn), size: f.size * .42, heat: f.heat * (.12 + .5 * Flame.noise(now / 190, k + n + 7))});
+      }
+      return list;
+    });
+  }
   let beams = [], paths = null, reach = null, cover = null, factor = null, readings = null, areas = null, truth = null, rebuilt = null, chosen = null;
-  let ready = false, visible = false, drifting = !still.matches, held = null, clock = 0, last = 0, queued = false;
+  let ready = false, visible = false, drifting = !still.matches, held = null, clock = 0, last = 0, queued = false, told = 0, since = -1e9;
 
   // Abramowitz and Stegun 7.1.26
   const erf = x => {
@@ -35,7 +46,7 @@
   const spot = i => (i + .5) / GRID * 2 - 1;
 
   // Gas model: hot spots carry both the temperature and the water vapour.
-  const heatAt = (x, y) => flames.reduce((sum, f) => sum + f.heat * Math.exp(-((x - f.x) ** 2 + (y - f.y) ** 2) / (2 * f.size * f.size)), 0);
+  const heatAt = (x, y) => gas.reduce((sum, f) => sum + f.heat * Math.exp(-((x - f.x) ** 2 + (y - f.y) ** 2) / (2 * f.size * f.size)), 0);
   const kelvin = heat => COLD + 480 * Math.min(heat, 1.08);
   const water = heat => .01 + .045 * heat;
   const strength = (line, t) => line.strength * (296 / t) ** 2.5 * Math.exp(-1.4388 * line.energy * (1 / t - 1 / 296));
@@ -208,7 +219,10 @@
   const LEFT = 36;
   function draw() {
     if (!ready || !section.offsetWidth) return;
-    const wrong = measure();
+    burn(still.matches ? 900 : performance.now());
+    const wrong = measure(), time = performance.now();
+    told = held || time - since > 330 ? 0 : 1;
+    if (!told) since = time;
     // The gas with the beams on top; each beam fades as the gas absorbs its light.
     const [c, middle, radius] = disc(scene, truth);
     c.lineWidth = (beams.length > 64 ? .8 : 1.1) * Math.min(1, radius / 105);
@@ -217,7 +231,7 @@
       const point = t => [middle + radius * (beam.shift * beam.nx + t * beam.dx), middle + radius * (beam.shift * beam.ny + t * beam.dy)];
       const from = point(-beam.half), to = point(beam.half), ray = c.createLinearGradient(...from, ...to);
       for (let s = 0; s <= 6; s++) {
-        const passed = flames.reduce((sum, f) => sum + f.heat * along(beam, f.x, f.y, f.size, beam.half * (s / 3 - 1)), 0);
+        const passed = gas.reduce((sum, f) => sum + f.heat * along(beam, f.x, f.y, f.size, beam.half * (s / 3 - 1)), 0);
         ray.addColorStop(s / 6, `rgba(150,208,255,${(glow * Math.exp(-4 * passed)).toFixed(3)})`);
       }
       c.strokeStyle = ray;
@@ -266,7 +280,8 @@
       }
     }
     chain(areas[pick], pick, ink, style.fontFamily);
-    readout.textContent = `${Math.round(wrong)} K`;
+    // The flames never rest, but figures that changed with every picture could not be read.
+    if (told === 0) readout.textContent = `${Math.round(wrong)} K`;
   }
 
   // The four steps of the chosen beam. The modulation is drawn far slower than in the real system.
@@ -363,15 +378,16 @@
     half(lock, (i, offset) => harmonic(area[i], offset), Math.max(harmonic(.02, 0), harmonic(area[0], 0)), false);
     half(peaks, (i, offset) => area[i] * shape(offset), Math.max(.02, area[0]) * shape(0), true);
     const ratio = area[1] / area[0];
-    section.querySelector('.tomo-ratio').textContent = `Ratio ${ratio.toFixed(2)}, so about ${Math.round(thermometer(ratio) / 10) * 10} K along the beam.`;
+    if (told === 0) section.querySelector('.tomo-ratio').textContent = `Ratio ${ratio.toFixed(2)}, so about ${Math.round(thermometer(ratio) / 10) * 10} K along the beam.`;
   }
 
   function tick(now) {
     queued = false;
-    if (!visible || !drifting || held) return;
-    if (now - last > 40) {
-      clock += Math.min(60, now - last) / 1000;
+    if (!visible || still.matches || !section.offsetWidth) return;
+    if (now - last > 30) {
+      if (drifting && !held) clock += Math.min(60, now - last) / 1000;
       last = now;
+      if (drifting && !held) {
       const [first, second, third] = ALL;
       first.x = -.2 + .2 * Math.cos(clock * .7);
       first.y = .14 + .24 * Math.sin(clock * .9);
@@ -379,11 +395,12 @@
       second.y = -.22 + .2 * Math.cos(clock * .8);
       third.x = -.32 + .14 * Math.sin(clock * .5);
       third.y = -.42 + .1 * Math.cos(clock * .7);
+      }
       draw();
     }
     run();
   }
-  function run() { if (!queued && visible && drifting && !held) { queued = true; requestAnimationFrame(tick); } }
+  function run() { if (!queued && visible && !still.matches && section.offsetWidth) { queued = true; requestAnimationFrame(tick); } }
 
   const place = event => {
     const box = scene.getBoundingClientRect(), radius = box.width / 2 - 7;
