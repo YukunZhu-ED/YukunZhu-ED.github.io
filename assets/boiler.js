@@ -1,12 +1,12 @@
-// The demo box: chooses between the demos, and runs the two boiler ones.
+// The demo box: chooses between the demos, and runs the three parts of the boiler one.
 // Boiler: the values are those reported in Figs. 14 and 15 and Table 4 of 10.1016/j.energy.2024.130432
 // (660 MW boiler; q3 and q4 of the tests are read off Fig. 14b). Only the lines between them are interpolated.
 (() => {
   const box = document.getElementById('demos');
   if (!box) return;
   const tabs = [...box.querySelectorAll('[data-demo]')];
-  // The boiler demo has two parts, each a screen of its own.
-  const views = [...box.querySelectorAll('[data-view]')], names = ['tomography', 'boiler', 'staging'];
+  // The boiler demo has three parts, each a screen of its own.
+  const views = [...box.querySelectorAll('[data-view]')], names = ['tomography', 'boiler', 'staging', 'cost'];
   let part = 'boiler';
   const starters = {};
   function show(name) {
@@ -24,7 +24,7 @@
   follow();
 
   const panel = document.getElementById('boiler');
-  const [oven, chart, ...parts] = panel.querySelectorAll('canvas');
+  const [oven, chart, coChart, ...maps] = panel.querySelectorAll('canvas');
   const verdict = panel.querySelector('.boiler-verdict'), cells = [...panel.querySelectorAll('[data-cell]')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   // Heat losses in % of the heat input: q2 flue gas, q3 unburned gas (CO), q4 unburned carbon
@@ -146,9 +146,8 @@
     if (!panel.offsetWidth) return;
     const style = getComputedStyle(panel);
     plot(chart, 'total', [5.7, 7.3], [6, 6.5, 7], style, true);
-    plot(parts[0], 'q2', [4, 5.2], [4, 4.5, 5], style);
-    plot(parts[1], 'q3', [0, 1], [0, .5, 1], style);
-    plot(parts[2], 'q4', [1, 2.2], [1, 1.5, 2], style);
+    plot(coChart, 'q3', [0, 1], [0, .5, 1], style);
+    drawMaps(0, style);
     cells.forEach(cell => {
       const [key, name] = cell.dataset.cell.split('-'), known = mine >= SETS[name].o[0], value = read[name][key](mine);
       cell.textContent = known ? value.toFixed(2) : '–';
@@ -164,6 +163,87 @@
     player.setAttribute('aria-pressed', String(auto));
     verdict.setAttribute('aria-live', auto ? 'off' : 'polite');
     burn(performance.now(), style);
+  }
+
+  // NOx (mg/m3) that each model predicts over oxygen and SOFA opening at 660 MW, read off Fig. 11 (k) and (l).
+  // Data only: a grid of readings. With mechanism the map is a sum of one curve for each variable, both monotonic.
+  const GRID_O = [2, 2.5, 3, 3.5, 4], GRID_S = [0, 20, 40, 60, 80, 100];
+  const LOOSE = [[296.5, 297, 297.8, 298.5, 299], [294.5, 297.1, 298, 299, 300], [290, 293.5, 296, 299.5, 302], [275.5, 284, 292.5, 300, 306.5], [266.5, 277.5, 290, 301.5, 310], [261, 271.5, 289, 302, 313]].map(row => curve(GRID_O, row));
+  const byOxygen = curve([2, 2.1, 2.43, 3.25, 3.6, 3.92, 4], [257.5, 260, 269, 292, 306, 313, 314.5]);
+  const bySofa = curve([0, 4, 11, 17, 24, 30, 38, 45, 52, 61, 76, 100], [100, 95, 85, 75, 65, 55, 45, 35, 25, 15.5, 5.5, 0]);
+  const NOX = [(o, s) => curve(GRID_S, LOOSE.map(row => row(o)))(s), (o, s) => byOxygen(o) + bySofa(s)];
+  const TESTED = [2.1, 2.43, 3.25, 3.6, 3.92];
+  const NX = 44, NY = 36, SHADES = [[24, 52, 92], [44, 108, 150], [128, 180, 190], [240, 204, 132], [226, 118, 58]];
+  const fields = NOX.map(f => {
+    const v = Array.from({length: NY + 1}, (_, r) => Array.from({length: NX + 1}, (_, q) => f(2 + 2 * q / NX, 100 * r / NY)));
+    const sheet = Object.assign(document.createElement('canvas'), {width: NX + 1, height: NY + 1}), c = sheet.getContext('2d'), pixels = c.createImageData(NX + 1, NY + 1);
+    v.forEach((row, r) => row.forEach((value, q) => {
+      const t = Math.max(0, Math.min(3.999, (value - 255) / 160 * 4)), n = Math.floor(t);
+      pixels.data.set([...SHADES[n].map((a, m) => a + (SHADES[n + 1][m] - a) * (t - n)), 255], ((NY - r) * (NX + 1) + q) * 4);
+    }));
+    c.putImageData(pixels, 0, 0);
+    // Contour lines every 10 mg/m3, by marching squares, in units of the map
+    const lines = [];
+    for (let level = 260; level <= 410; level += 10) for (let r = 0; r < NY; r++) for (let q = 0; q < NX; q++) {
+      const corner = [[q, r], [q + 1, r], [q + 1, r + 1], [q, r + 1]], cut = [];
+      corner.forEach(([a, b], n) => {
+        const [x, y] = corner[(n + 1) % 4], one = v[b][a] - level, two = v[y][x] - level;
+        if (one < 0 !== two < 0) { const t = one / (one - two); cut.push([(a + (x - a) * t) / NX, (b + (y - b) * t) / NY]); }
+      });
+      if (cut.length === 2) lines.push(cut);
+    }
+    const slope = (x, y) => {
+      const at = (a, b) => { const q = Math.max(0, Math.min(NX - .001, a * NX)), r = Math.max(0, Math.min(NY - .001, b * NY)), m = Math.floor(q), n = Math.floor(r); return (v[n][m] * (1 - q + m) + v[n][m + 1] * (q - m)) * (1 - r + n) + (v[n + 1][m] * (1 - q + m) + v[n + 1][m + 1] * (q - m)) * (r - n); };
+      return [(at(x + .03, y) - at(x - .03, y)), (at(x, y + .03) - at(x, y - .03))];
+    };
+    return {sheet, lines, slope, drops: Array.from({length: 46}, () => ({age: Math.random() * 3, trail: [[Math.random(), Math.random()]]}))};
+  });
+  function drawMaps(step, style) {
+    maps.forEach((canvas, n) => {
+      const [c, w, h] = fit(canvas), {sheet, lines, slope, drops} = fields[n], left = 34, top = 6, wide = w - left - 6, tall = h - top - 18;
+      const x = a => left + a * wide, y = b => top + (1 - b) * tall;
+      c.save();
+      c.beginPath();
+      c.roundRect(left, top, wide, tall, 4);
+      c.clip();
+      c.imageSmoothingQuality = 'high';
+      c.drawImage(sheet, .5, .5, NX, NY, left, top, wide, tall);
+      c.strokeStyle = 'rgba(8,16,28,.5)';
+      c.lineWidth = 1;
+      c.beginPath();
+      lines.forEach(([a, b]) => { c.moveTo(x(a[0]), y(a[1])); c.lineTo(x(b[0]), y(b[1])); });
+      c.stroke();
+      // Each drop runs downhill, towards the settings where this model expects less NOx.
+      c.strokeStyle = '#fff';
+      c.lineWidth = 1.7;
+      c.lineCap = 'round';
+      drops.forEach(p => {
+        p.age += step;
+        const [a, b] = p.trail[0];
+        if (p.age > 3 || a < 0 || a > 1 || b < 0 || b > 1) { p.age = Math.random() * .6; p.trail = [[Math.random(), Math.random()]]; return; }
+        const [u, v] = slope(a, b), size = Math.hypot(u, v);
+        if (step && size > .02) { p.trail.unshift([a - u / size * step * .2, b - v / size * step * .2]); p.trail.length = Math.min(9, p.trail.length); }
+        c.globalAlpha = .9 * Math.min(1, p.age * 2, (3 - p.age) * 2);
+        c.beginPath();
+        p.trail.forEach(([q, r], m) => m ? c.lineTo(x(q), y(r)) : c.moveTo(x(q), y(r)));
+        c.stroke();
+        c.beginPath();
+        c.arc(x(p.trail[0][0]), y(p.trail[0][1]), 1.9, 0, 2 * Math.PI);
+        c.fillStyle = '#fff';
+        c.fill();
+      });
+      c.globalAlpha = 1;
+      c.fillStyle = '#ffe27a';
+      c.fillRect(x((mine - 2) / 2) - .75, top, 1.5, tall);
+      c.restore();
+      TESTED.forEach(o => { c.beginPath(); c.arc(x((o - 2) / 2), y(.97), 3, 0, 2 * Math.PI); c.fillStyle = '#e23b3b'; c.fill(); c.strokeStyle = '#fff'; c.lineWidth = 1; c.stroke(); });
+      c.font = `400 11px ${style.fontFamily}`;
+      c.fillStyle = style.getPropertyValue('--muted');
+      c.textAlign = 'right';
+      [0, 50, 100].forEach(v => c.fillText(String(v), left - 6, y(v / 100) + (v ? 5 : 2)));
+      c.textAlign = 'center';
+      [2, 2.5, 3, 3.5, 4].forEach(o => c.fillText(o.toFixed(1), Math.min(w - 9, x((o - 2) / 2)), h - 4));
+    });
   }
 
   // A schematic furnace at the chosen setting: less oxygen gives a longer, duller flame and more unburned CO.
@@ -262,6 +342,7 @@
       }
       if (auto || share(born, GROW + 100) < 1 || share(raced, RACE + 100) < 1) draw();
       else burn(now, getComputedStyle(panel));
+      drawMaps(step, getComputedStyle(panel));
     }
     run();
   }
@@ -461,4 +542,221 @@
   new ResizeObserver(() => { stageDraw(); stageRun(); }).observe(stage);
   new MutationObserver(stageDraw).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
   new IntersectionObserver(entries => { seen = entries[entries.length - 1].isIntersecting; stageRun(); }).observe(stage);
+
+  // ---------------------------------------------------------------- operating cost
+  // Read off Fig. 18: against boiler efficiency (%), total cost and urea cost in RMB/h and ammonia slip in ppm;
+  // against urea flow (L/h), NOx behind the SCR in mg/m3 for solutions 100, 150, 200 and 250.
+  const costPanel = document.getElementById('cost');
+  const [reactor, costChart, ureaChart, slipChart, outletChart] = costPanel.querySelectorAll('canvas');
+  const costText = costPanel.querySelector('.boiler-verdict'), costCells = [...costPanel.querySelectorAll('[data-cost]')];
+  const COST = {
+    total: [[93.17, 392950], [93.265, 392600], [93.38, 392100], [93.5, 391580], [93.81, 390330], [94, 389520], [94.2, 388810], [94.4, 387940], [94.5, 387560], [94.6, 387250], [94.7, 386970], [94.75, 386800], [94.81, 386660], [94.845, 386757]],
+    urea: [[93.06, 945], [93.25, 940], [93.5, 927], [93.75, 908], [93.95, 905], [94.1, 916], [94.25, 949], [94.35, 978], [94.5, 1057], [94.6, 1157], [94.7, 1265], [94.75, 1311], [94.8, 1392], [94.83, 1435], [94.845, 1540]],
+    slip: [[93.06, 13.1], [93.5, 13.15], [93.75, 13.4], [93.95, 13.7], [94.1, 14.2], [94.25, 14.96], [94.4, 15.7], [94.5, 15.93], [94.55, 15.7], [94.63, 15.2], [94.7, 13.7], [94.78, 12], [94.845, 10.7]]
+  };
+  const FLOW = [200, 250, 300, 350, 400, 450];
+  const OUTLET = [[118, 104, 88, 69.5, 55, 49], [125, 111, 95, 77, 62, 55.5], [139, 125, 109, 88.5, 75, 69.5], [157, 144, 127, 108.5, 93.5, 88]].map(values => curve(FLOW, values));
+  const price = Object.fromEntries(Object.entries(COST).map(([key, points]) => [key, curve(points.map(p => p[0]), points.map(p => p[1]))]));
+  const FIRST = 93.17, LAST = 94.845, BEST = 94.81, LAP = 15;
+  let eff = FIRST, moving = !still.matches, turn = 0, near = false, due = false, before2 = 0, taken = false;
+
+  function frame(canvas, {x: [x0, x1], y: [y0, y1], xs, ys, unit = '', show = String}, style) {
+    const [c, w, h] = fit(canvas), left = 36, right = 8, top = 10, bottom = unit ? 30 : 18;
+    const x = v => left + (v - x0) / (x1 - x0) * (w - left - right), y = v => h - bottom - (v - y0) / (y1 - y0) * (h - top - bottom);
+    c.font = `400 11px ${style.fontFamily}`;
+    c.textAlign = 'right';
+    ys.forEach(v => {
+      c.fillStyle = style.getPropertyValue('--line');
+      c.fillRect(left, y(v), w - left - right, 1);
+      c.fillStyle = style.getPropertyValue('--muted');
+      c.fillText(show(v), left - 6, y(v) + 4);
+    });
+    c.textAlign = 'center';
+    xs.forEach(v => c.fillText(String(v), x(v), h - bottom + 14));
+    if (unit) c.fillText(unit, left + (w - left - right) / 2, h - 3);
+    const path = (f, from, to, colour, thick) => {
+      c.beginPath();
+      for (let i = 0; i <= 100; i++) { const v = from + (to - from) * i / 100; i ? c.lineTo(x(v), y(f(v))) : c.moveTo(x(v), y(f(v))); }
+      c.strokeStyle = colour;
+      c.lineWidth = thick;
+      c.stroke();
+    };
+    const dot = (v, value, colour, size) => { c.beginPath(); c.arc(x(v), y(value), size, 0, 2 * Math.PI); c.fillStyle = colour; c.fill(); };
+    return {c, w, h, x, y, path, dot};
+  }
+
+  function costDraw() {
+    if (!costPanel.offsetWidth) return;
+    const style = getComputedStyle(costPanel), ink = name => style.getPropertyValue(name).trim(), total = price.total(eff);
+    {
+      const p = frame(costChart, {x: [93, 95], y: [386000, 393300], xs: [93, 93.5, 94, 94.5, 95], ys: [386000, 388000, 390000, 392000], unit: 'Boiler efficiency, %', show: v => `${v / 1000}k`}, style), {c} = p;
+      const floor = p.y(386000);
+      p.path(price.total, FIRST, eff, ink('--one'), 2.6);
+      c.lineTo(p.x(eff), floor);
+      c.lineTo(p.x(FIRST), floor);
+      c.globalAlpha = .16;
+      c.fillStyle = ink('--one');
+      c.fill();
+      c.globalAlpha = .45;
+      p.path(price.total, eff, LAST, ink('--one'), 2.2);
+      c.globalAlpha = 1;
+      c.fillStyle = ink('--pick');
+      c.fillRect(p.x(eff) - 1.25, 6, 2.5, floor - 6);
+      p.dot(eff, total, ink('--pick'), 7);
+      p.dot(eff, total, ink('--surface'), 3);
+      // The turn is only about 100 RMB/h deep, so it gets a magnifier, as in the paper.
+      const wide = Math.min(150, p.w * .42), tall = Math.min(92, p.h * .42), ox = p.w - wide - 8, oy = 8;
+      c.fillStyle = ink('--surface');
+      c.globalAlpha = .92;
+      c.beginPath();
+      c.roundRect(ox, oy, wide, tall, 8);
+      c.fill();
+      c.globalAlpha = 1;
+      c.strokeStyle = ink('--line');
+      c.lineWidth = 1;
+      c.stroke();
+      const zx = v => ox + 10 + (v - 94.6) / .25 * (wide - 20), zy = v => oy + tall - 12 - (v - 386600) / 700 * (tall - 32);
+      c.beginPath();
+      for (let i = 0; i <= 60; i++) { const v = 94.6 + (LAST - 94.6) * i / 60; i ? c.lineTo(zx(v), zy(price.total(v))) : c.moveTo(zx(v), zy(price.total(v))); }
+      c.strokeStyle = ink('--one');
+      c.lineWidth = 2.2;
+      c.stroke();
+      const star = (px, py, text, align) => {
+        c.beginPath();
+        c.arc(px, py, 4, 0, 2 * Math.PI);
+        c.fillStyle = ink('--two');
+        c.fill();
+        c.font = `600 11px ${style.fontFamily}`;
+        c.textAlign = align;
+        c.fillText(text, px, py + (align === 'right' ? 15 : -9));
+      };
+      star(zx(BEST), zy(price.total(BEST)), 'P1', 'right');
+      star(zx(LAST), zy(price.total(LAST)), 'P2', 'center');
+      if (eff >= 94.6) { c.beginPath(); c.arc(zx(eff), zy(total), 5, 0, 2 * Math.PI); c.strokeStyle = ink('--pick'); c.lineWidth = 2.4; c.stroke(); }
+    }
+    [[ureaChart, 'urea', [850, 1580], [900, 1200, 1500], '--two'], [slipChart, 'slip', [10, 16.6], [10, 13, 16], '--leaf']].forEach(([canvas, key, y, ys, colour]) => {
+      const p = frame(canvas, {x: [93, 95], y, xs: [93, 94, 95], ys}, style);
+      p.path(price[key], FIRST, LAST, ink(colour), 2.2);
+      p.c.fillStyle = ink('--pick');
+      p.c.fillRect(p.x(eff) - .75, 6, 1.5, p.y(y[0]) - 6);
+      p.dot(eff, price[key](eff), ink(colour), 4.6);
+    });
+    {
+      // Urea is added until the outlet is below the limit; solutions with more NOx need more of it.
+      const p = frame(outletChart, {x: [195, 455], y: [40, 162], xs: [200, 300, 400], ys: [50, 100, 150]}, style), {c} = p;
+      const flow = still.matches || taken ? 322 : 200 + 250 * (.5 - .5 * Math.cos(2 * Math.PI * turn / LAP * 2));
+      OUTLET.forEach((f, i) => { c.globalAlpha = .4 + .2 * i; p.path(f, 200, 450, ink('--one'), 1.8); });
+      c.globalAlpha = 1;
+      c.setLineDash([4, 3]);
+      c.strokeStyle = ink('--two');
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.moveTo(p.x(200), p.y(100));
+      c.lineTo(p.x(450), p.y(100));
+      c.stroke();
+      c.setLineDash([]);
+      OUTLET.forEach(f => p.dot(flow, f(flow), ink(f(flow) <= 100.5 ? '--leaf' : '--two'), 4));
+    }
+    const above = total - price.total(BEST), number = v => Math.round(v).toLocaleString('en-US');
+    const values = {eff: `${eff.toFixed(2)} %`, total: number(Math.round(total / 10) * 10), urea: number(price.urea(eff)), slip: `${price.slip(eff).toFixed(1)} ppm`, above: `+${number(Math.max(0, Math.round(above / 10) * 10))}`};
+    costCells.forEach(cell => { cell.textContent = values[cell.dataset.cost]; });
+    costText.textContent = Math.abs(eff - BEST) < .012 ? 'P1, the turning point: the lowest total cost, about 386,700 RMB/h.'
+      : eff > BEST ? 'Past P1, urea gets dearer faster than coal gets saved, and the total rises again.'
+      : `Another 0.1% of efficiency would save about ${number(Math.max(0, Math.round((total - price.total(Math.min(BEST, eff + .1))) / 10) * 10))} RMB/h.`;
+    costText.setAttribute('aria-live', moving ? 'off' : 'polite');
+    costChart.setAttribute('aria-valuenow', eff.toFixed(2));
+    costChart.setAttribute('aria-valuetext', `${eff.toFixed(2)}% efficiency, ${values.total} RMB per hour. ${costText.textContent}`);
+    costButtons.forEach(button => button.setAttribute('aria-pressed', String(!moving && Math.abs(Number(button.dataset.efficiency) - eff) < .005)));
+    costPlayer.setAttribute('aria-pressed', String(moving));
+    scr(performance.now());
+  }
+
+  // Schematic SCR reactor: ammonia meets the NOx, two catalyst layers turn most of both into nitrogen and water.
+  const gas = Array.from({length: 150}, (_, i) => ({t: Math.random(), kind: i % 2, rank: (i >> 1) / 75, fate: Math.random(), layer: Math.random() < .65 ? .47 : .65, across: Math.random() - .5}));
+  let blown = 0;
+  function scr(now) {
+    const [c, w, h] = fit(reactor), step = still.matches ? 0 : Math.min(.08, (now - blown) / 1000);
+    blown = now;
+    const shell = [[0, .09], [.86, .09], [.86, .77], [1, .77], [1, .93], [.32, .93], [.32, .27], [0, .27]];
+    const outline = () => { c.beginPath(); shell.forEach(([x, y], i) => i ? c.lineTo(x * w, y * h) : c.moveTo(x * w, y * h)); c.closePath(); };
+    outline();
+    c.fillStyle = '#0b0e15';
+    c.fill();
+    c.save();
+    c.clip();
+    [.47, .65].forEach(y => {
+      c.fillStyle = 'rgba(149,170,190,.28)';
+      c.fillRect(.32 * w, y * h, .54 * w, .06 * h);
+      c.strokeStyle = 'rgba(149,170,190,.6)';
+      c.lineWidth = 1;
+      for (let x = .34; x < .86; x += .04) { c.beginPath(); c.moveTo(x * w, y * h); c.lineTo(x * w, (y + .06) * h); c.stroke(); }
+    });
+    const load = Math.max(0, Math.min(1, (price.urea(eff) - 900) / 640)), slip = (price.slip(eff) - 9) / 7;
+    gas.forEach(p => {
+      p.t += step * .2;
+      if (p.t > 1) { p.t -= 1; p.fate = Math.random(); }
+      if (p.rank > .35 + .65 * load) return;
+      const start = p.kind ? .17 : -.03, t = p.t;
+      const [x, y] = t < .3 ? [start + (.59 + p.across * .46 - start) * t / .3, .18 + p.across * .13 * (p.kind ? .8 : 1)]
+        : t < .85 ? [.59 + p.across * .46, .18 + p.across * .13 + (t - .3) / .55 * (.85 - .18 - p.across * .03)] : [.59 + p.across * .46 + (t - .85) / .15 * .5, .85 + p.across * .1];
+      const reacted = y > p.layer + .03 && p.fate > (p.kind ? .1 + .22 * slip : .34);
+      if (reacted && y > p.layer + .2) return;
+      c.globalAlpha = reacted ? Math.max(0, 1 - (y - p.layer - .03) / .17) * .7 : .95;
+      c.fillStyle = reacted ? '#cfe6ff' : p.kind ? '#7ee0a0' : '#ff9a4d';
+      c.beginPath();
+      c.arc(x * w, y * h, reacted ? 1.6 : 2.3, 0, 2 * Math.PI);
+      c.fill();
+    });
+    c.restore();
+    // Ammonia grid
+    c.fillStyle = '#7ee0a0';
+    c.fillRect(.17 * w - 1.5, .02 * h, 3, .25 * h);
+    outline();
+    c.strokeStyle = 'rgba(149,170,190,.8)';
+    c.lineWidth = 1.6;
+    c.stroke();
+  }
+
+  function costTick(now) {
+    due = false;
+    if (!near || still.matches || !costPanel.offsetWidth) return;
+    if (now - before2 > 30) {
+      const step = Math.min(.1, (now - before2) / 1000);
+      before2 = now;
+      if (moving) {
+        turn = (turn + step) % LAP;
+        // Up in nine seconds, a rest around the turning point, then back.
+        const t = turn < 9 ? ease(turn / 9) : turn < 12 ? 1 : 1 - ease((turn - 12) / 3);
+        eff = FIRST + (LAST - FIRST) * t;
+        costDraw();
+      } else scr(now);
+    }
+    costRun();
+  }
+  function costRun() { if (!due && near && !still.matches && costPanel.offsetWidth) { due = true; requestAnimationFrame(costTick); } }
+  function costSet(value) { moving = false; taken = true; eff = Math.max(FIRST, Math.min(LAST, value)); costDraw(); costRun(); }
+  const costButtons = [...box.querySelectorAll('[data-efficiency]')], costPlayer = box.querySelector('[data-for=cost] [data-auto]');
+  costButtons.forEach(button => button.addEventListener('click', () => costSet(Number(button.dataset.efficiency))));
+  costPlayer.addEventListener('click', () => { moving = !moving; if (moving) { taken = false; turn = 0; } costDraw(); costRun(); });
+  const effAt = event => { const area = costChart.getBoundingClientRect(); return 93 + (event.clientX - area.left - 36) / (area.width - 44) * 2; };
+  let pulling = false;
+  costChart.addEventListener('pointerdown', event => {
+    if (event.button) return;
+    pulling = true;
+    try { costChart.setPointerCapture(event.pointerId); } catch (_) {}
+    costSet(effAt(event));
+  });
+  costChart.addEventListener('pointermove', event => { if (pulling) costSet(effAt(event)); });
+  ['pointerup', 'pointercancel'].forEach(kind => costChart.addEventListener(kind, () => { pulling = false; }));
+  costChart.addEventListener('keydown', event => {
+    const by = {ArrowLeft: -.05, ArrowDown: -.05, ArrowRight: .05, ArrowUp: .05}[event.key];
+    if (!by) return;
+    event.preventDefault();
+    costSet(eff + by);
+  });
+  starters.cost = () => { if (moving) turn = 0; costDraw(); costRun(); };
+  if (still.matches) eff = BEST;
+  new ResizeObserver(() => { costDraw(); costRun(); }).observe(costPanel);
+  new MutationObserver(costDraw).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+  new IntersectionObserver(entries => { near = entries[entries.length - 1].isIntersecting; costRun(); }).observe(costPanel);
 })();

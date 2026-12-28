@@ -18,7 +18,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="images/icon/mobius.svg">
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/academic-glass.css?v=9f3fea64">
-  <link rel="stylesheet" href="assets/custom.css?v=5d87a283">
+  <link rel="stylesheet" href="assets/custom.css?v=52121c59">
   <script defer src="assets/scholar.js?v=9dab6cbc"></script>
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('yz-theme') || 'dark'; } catch (_) {}
@@ -189,11 +189,12 @@
   <h2 id="demos-title">Interactive Demos</h2>
   <div class="demo-box">
     <div role="group" aria-label="Demo"><div><button type="button" data-demo="tomography" aria-pressed="true">Laser tomography</button><button type="button" data-demo="boiler" aria-pressed="false">Boiler optimization</button></div></div>
-    <div role="group" aria-label="Part of the boiler demo" data-for="boiler staging" hidden><div><button type="button" data-view="boiler" aria-pressed="true">1 Oxygen</button><button type="button" data-view="staging" aria-pressed="false">2 Air staging</button></div></div>
+    <div role="group" aria-label="Part of the boiler demo" data-for="boiler staging cost" hidden><div><button type="button" data-view="boiler" aria-pressed="true">1 Oxygen</button><button type="button" data-view="staging" aria-pressed="false">2 Air</button><button type="button" data-view="cost" aria-pressed="false">3 Cost</button></div></div>
     <div role="group" aria-label="Number of laser beams" data-for="tomography"><span>Beams</span><div><button type="button" data-beams="32" aria-pressed="false">32</button><button type="button" data-beams="64" aria-pressed="false">64</button><button type="button" data-beams="128" aria-pressed="true">128</button></div></div>
     <div role="group" aria-label="Number of flames" data-for="tomography"><span>Flames</span><div><button type="button" data-flames="1" aria-pressed="false">1</button><button type="button" data-flames="2" aria-pressed="true">2</button><button type="button" data-flames="3" aria-pressed="false">3</button></div></div>
     <div role="group" aria-label="Oxygen in the flue gas" data-for="boiler" hidden><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-oxygen="2.1" aria-pressed="true">2.1%</button><button type="button" data-oxygen="2.6" aria-pressed="false">2.6%</button><button type="button" data-oxygen="3.2" aria-pressed="false">3.2%</button><button type="button" data-oxygen="3.7" aria-pressed="false">3.7%</button></div></div>
     <div role="group" aria-label="Generation of the optimizer" data-for="staging" hidden><span>Gen.</span><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-generation="0" aria-pressed="false">0</button><button type="button" data-generation="1" aria-pressed="false">10</button><button type="button" data-generation="2" aria-pressed="false">50</button><button type="button" data-generation="3" aria-pressed="true">200</button></div></div>
+    <div role="group" aria-label="Boiler efficiency" data-for="cost" hidden><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-efficiency="93.5" aria-pressed="false">93.5%</button><button type="button" data-efficiency="94.2" aria-pressed="false">94.2%</button><button type="button" data-efficiency="94.81" aria-pressed="true">P1</button></div></div>
   </div>
   <div id="tomography">
   <p class="tomo-lead">Drag a flame, or pick a beam to follow its signal from the laser to the temperature image.</p>
@@ -221,12 +222,12 @@
   <ul class="boiler-key"><li class="k-real">Hot-state tests</li><li class="k-one">Data + mechanism (FM-SVR)</li><li class="k-two">Data only (LS-SVR)</li></ul>
   <p class="boiler-verdict" aria-live="polite"></p>
   <div class="boiler-why">
-    <figure><canvas role="img" aria-label="Flue gas heat loss against oxygen"></canvas><figcaption>Flue gas loss</figcaption><p>Grows with more air.</p></figure>
-    <figure><canvas role="img" aria-label="Unburned gas heat loss against oxygen"></canvas><figcaption>CO loss</figcaption><p>Data alone misses the rise.</p></figure>
-    <figure><canvas role="img" aria-label="Unburned carbon heat loss against oxygen"></canvas><figcaption>Unburned carbon loss</figcaption><p>Data alone falls less.</p></figure>
-    <div class="boiler-end"><h3>What the optimizer does</h3><p><b class="is-two">Data only:</b> more air seems useless, so it stops at 2.77%.</p><p><b class="is-one">With mechanism:</b> CO must fall as oxygen rises, so it goes to 3.96%.</p></div>
+    <figure><canvas role="img" aria-label="Unburned gas heat loss against oxygen"></canvas><figcaption>CO loss, %</figcaption><p>Data alone misses the rise.</p></figure>
+    <figure><canvas role="img" aria-label="NOx predicted from data alone over oxygen and SOFA opening: almost flat at small openings, and falling the wrong way at high oxygen"></canvas><figcaption class="is-two">NOx map, data only</figcaption><p>Loses its way at small SOFA.</p></figure>
+    <figure><canvas role="img" aria-label="NOx predicted with mechanism over oxygen and SOFA opening: it always rises with oxygen and falls with SOFA opening"></canvas><figcaption class="is-one">NOx map, with mechanism</figcaption><p>Monotonic everywhere.</p></figure>
+    <div class="boiler-end"><h3>Why the maps matter</h3><p>SOFA opening, %, against oxygen. Drops run to less NOx; red dots are tests.</p><p><b class="is-two">Data only</b> stops at 2.77% oxygen, <b class="is-one">with mechanism</b> goes to 3.96%.</p></div>
   </div>
-  <p class="tomo-note">Points are from our <a href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer">Energy 2024 paper</a>; lines interpolated, furnace schematic. Compare trends, not levels.</p>
+  <p class="tomo-note">From Figs. 11, 14 and 15 of our <a href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer">Energy 2024 paper</a>; maps redrawn, lines interpolated, furnace schematic. Compare trends, not levels.</p>
   </div>
   <div id="staging" hidden>
   <p class="tomo-lead">Where should the air enter? Watch two optimizers search, one of them without prior knowledge.</p>
@@ -244,6 +245,22 @@
     <div class="boiler-end"><h3>That is staged combustion</h3><p><b class="is-one">With mechanism:</b> overfire air opens wide, about 60–100%; burner air stays near 30–35%.</p><p><b class="is-two">Data only:</b> no clear setting.</p></div>
   </div>
   <p class="tomo-note">Redrawn from our <a href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer">Energy 2024 paper</a> (Figs. 13 and 16); motion between generations and the furnace are schematic.</p>
+  </div>
+  <div id="cost" hidden>
+  <p class="tomo-lead">What does it cost to run? Higher efficiency saves coal, but makes NOx that urea must clean up.</p>
+  <div class="tomo-stage boiler-stage">
+    <figure><canvas role="img" aria-label="Schematic SCR reactor: ammonia meets NOx and reacts on two catalyst layers"></canvas><figcaption>SCR: <span class="dot-nox">NOx</span> meets <span class="dot-nh3">ammonia</span></figcaption></figure>
+    <figure class="boiler-cost"><canvas tabindex="0" role="slider" aria-label="Boiler efficiency" aria-valuemin="93.17" aria-valuemax="94.85"></canvas><figcaption>Total running cost, RMB/h</figcaption></figure>
+    <table class="cost-table"><caption>At your setting</caption><tbody><tr><th scope="row">Efficiency</th><td data-cost="eff"></td></tr><tr><th scope="row">Total cost, RMB/h</th><td data-cost="total"></td></tr><tr><th scope="row">Urea, RMB/h</th><td data-cost="urea"></td></tr><tr><th scope="row">Ammonia slip</th><td data-cost="slip"></td></tr><tr><th scope="row">Above the lowest</th><td data-cost="above"></td></tr></tbody></table>
+  </div>
+  <p class="boiler-verdict" aria-live="polite"></p>
+  <div class="boiler-why">
+    <figure><canvas role="img" aria-label="Urea cost against boiler efficiency"></canvas><figcaption>Urea cost, RMB/h</figcaption><p>Shoots up near the end.</p></figure>
+    <figure><canvas role="img" aria-label="Ammonia slip against boiler efficiency"></canvas><figcaption>Ammonia slip, ppm</figcaption><p>Rises, then falls.</p></figure>
+    <figure><canvas role="img" aria-label="NOx behind the SCR against urea flow for four solutions, with the limit of 100"></canvas><figcaption>NOx after SCR, by urea flow</figcaption><p>Limit: 100 mg/m³</p></figure>
+    <div class="boiler-end"><h3>The best buy is P1</h3><p><b class="is-one">Up to P1:</b> saved coal outweighs urea.</p><p><b class="is-two">To P2:</b> cost rises again, and NOx is hard to keep under the limit.</p></div>
+  </div>
+  <p class="tomo-note">Read off Fig. 18 of our <a href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer">Energy 2024 paper</a>; lines interpolated, reactor schematic.</p>
   </div>
 </section>
 <section class="reading-section" id="research-heading">
@@ -1099,6 +1116,6 @@
   <script src="assets/academic-glass.js?v=a2d8ea8a"></script>
   <script src="assets/interact.js?v=e0459e0f"></script>
   <script defer src="assets/tomography.js?v=2bab3a4e"></script>
-  <script defer src="assets/boiler.js?v=d7d99bff"></script>
+  <script defer src="assets/boiler.js?v=8d2e66c3"></script>
 </body>
 </html>
