@@ -1,4 +1,4 @@
-// Step 2 of the EAAI 2026 demo: why a NOx model should not listen to every signal. Everything here is simulated and computed
+// Step 1 of the EAAI 2026 demo: why a NOx model should not listen to every signal. Everything here is simulated and computed
 // in the page: 118 signals (the number in 10.1016/j.engappai.2026.116095), three of which really drive NOx. A linear model
 // is fitted at 400-500 MW, one link after the other, always the one that helps the training data most (forward selection by
 // Gram-Schmidt), and then used at 580-660 MW. It shows the idea of filtering; it is not TFN and gives none of its numbers.
@@ -8,7 +8,9 @@
   const [ring, chart, curve, cloud] = panel.querySelectorAll('canvas'), verdict = panel.querySelector('.boiler-verdict');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const T = 480, TRAINED = 300, JUDGED = 320, M = 118, DRIVERS = new Set([1, 2, 3]); // oxygen, over-fire air, coal
-  let model = null, keep = 3, playing = !still.matches, clock = 0, seen = false, queued = false, before = 0, line = null;
+  // It opens with a question; the answer shows once the visitor has picked, or by itself after PATIENCE seconds.
+  const PATIENCE = 9;
+  let model = null, asking = true, keep = 3, playing = false, clock = 0, seen = false, queued = false, before = 0, line = null;
 
   function build() {
     let seed = 19;
@@ -68,7 +70,7 @@
     for (let t = 0; t < T; t++) line[t] += (goal[t] - line[t]) * ease;
     {
       // All signals around NOx; the kept ones are linked to it
-      const [c, w, h] = fit(ring), x = w / 2, y = h / 2, R = Math.min(w, h) / 2 - 6, kept = new Map(order.slice(0, keep).map((i, n) => [i, n]));
+      const [c, w, h] = fit(ring), x = w / 2, y = h / 2, R = Math.min(w, h) / 2 - 6, kept = new Map(order.slice(0, asking ? 0 : keep).map((i, n) => [i, n]));
       for (let i = 0; i < M; i++) {
         const angle = (i * 47 % M) / M * 2 * Math.PI, far = R * (i % 2 ? 1 : .88), px = x + far * Math.cos(angle), py = y + far * Math.sin(angle), on = kept.has(i), real = DRIVERS.has(i);
         if (on) {
@@ -81,9 +83,10 @@
           c.stroke();
           if (!still.matches && (real || i % 3 === 0)) { const t = (now / 1300 + i * .29) % 1; c.beginPath(); c.arc(px + (x - px) * t, py + (y - py) * t, real ? 2.6 : 1.5, 0, 2 * Math.PI); c.fillStyle = ink(real ? '--ink' : '--two'); c.fill(); }
         }
-        c.globalAlpha = on ? 1 : .4;
+        const wink = asking && !still.matches ? Math.max(0, Math.sin(now / 520 + i * 2.4)) : 0;
+        c.globalAlpha = on ? 1 : .4 + .5 * wink;
         c.beginPath();
-        c.arc(px, py, on && real ? 5 : on ? 3 : 2.2, 0, 2 * Math.PI);
+        c.arc(px, py, on && real ? 5 : on ? 3 : 2.2 + 1.3 * wink, 0, 2 * Math.PI);
         c.fillStyle = ink(on ? real ? '--one' : '--two' : '--muted');
         c.fill();
       }
@@ -92,7 +95,7 @@
       c.arc(x, y, 18, 0, 2 * Math.PI);
       c.fillStyle = ink('--ink');
       c.fill();
-      write(c, 'NOx', x, y + 4, '--surface', 'center', 700);
+      write(c, asking ? 'NOx?' : 'NOx', x, y + 4, '--surface', 'center', 700);
     }
     {
       const [c, w, h] = fit(chart), floor = h - 6, strip = Math.max(18, h * .13), top = strip + 22, x = t => LEFT + (t - FROM) / (T - 1 - FROM) * (w - LEFT - 4), y = v => Math.max(top, Math.min(floor, floor - (v - 300) / 95 * (floor - top)));
@@ -101,6 +104,18 @@
       c.fillRect(x(TRAINED), 0, w - 4 - x(TRAINED), h);
       c.globalAlpha = 1;
       [310, 340, 370].forEach(v => { c.fillStyle = ink('--line'); c.fillRect(LEFT, y(v), w - LEFT - 4, 1); write(c, String(v), LEFT - 6, y(v) + 4, '--muted', 'right'); });
+      if (asking) {
+        // Only what the model was trained on; the rest is the riddle.
+        c.beginPath();
+        for (let t = FROM; t < TRAINED; t++) t > FROM ? c.lineTo(x(t), y(nox[t])) : c.moveTo(x(t), y(nox[t]));
+        c.strokeStyle = ink('--ink');
+        c.lineWidth = 1.3;
+        c.stroke();
+        c.font = `700 ${Math.round((floor - top) * .62)}px ${style.fontFamily}`;
+        c.textAlign = 'center';
+        c.fillStyle = ink('--two');
+        c.fillText('?', (x(TRAINED) + w - 4) / 2, (floor + top) / 2 + (floor - top) * .22);
+      } else {
       // The gap between prediction and measurement is the error.
       c.beginPath();
       for (let t = FROM; t < T; t++) t > FROM ? c.lineTo(x(t), y(nox[t])) : c.moveTo(x(t), y(nox[t]));
@@ -113,6 +128,7 @@
       const path = (list, colour, thick) => { c.beginPath(); for (let t = FROM; t < T; t++) t > FROM ? c.lineTo(x(t), y(list[t])) : c.moveTo(x(t), y(list[t])); c.strokeStyle = ink(colour); c.lineWidth = thick; c.lineJoin = 'round'; c.stroke(); };
       path(line, '--one', 2.2);
       path(nox, '--ink', 1.1);
+      }
       c.beginPath();
       load.forEach((v, t) => { if (t < FROM) return; const py = 3 + (1 - (v - 395) / 270) * (strip - 4); t > FROM ? c.lineTo(x(t), py) : c.moveTo(x(t), py); });
       c.strokeStyle = ink('--leaf');
@@ -126,6 +142,8 @@
       const [c, w, h] = fit(curve), floor = h - 17, x = k => EDGE + along(k) * (w - EDGE - 8), y = v => Math.max(5, floor - v / 14 * (floor - 5));
       [0, 5, 10].forEach(v => { c.fillStyle = ink('--line'); c.fillRect(EDGE, y(v), w - EDGE - 8, 1); write(c, String(v), EDGE - 6, y(v) + 4, '--muted', 'right'); });
       [1, 3, 10, 30, 118].forEach(k => write(c, String(k), Math.min(w - 11, x(k)), h - 4, '--muted', 'center'));
+      if (asking) write(c, 'Pick first', (w + EDGE) / 2, floor / 2 + 4, '--muted', 'center', 600);
+      else {
       [[known, '--one'], [unseen, '--two']].forEach(([list, colour]) => {
         c.beginPath();
         list.forEach((v, n) => n ? c.lineTo(x(n + 1), y(v)) : c.moveTo(x(1), y(v)));
@@ -139,6 +157,7 @@
       c.fillStyle = ink('--pick');
       c.fillRect(x(keep) - 1, 0, 2, floor);
       [[known, '--one'], [unseen, '--two']].forEach(([list, colour]) => { c.beginPath(); c.arc(x(keep), y(list[keep - 1]), 4.6, 0, 2 * Math.PI); c.fillStyle = ink(colour); c.fill(); });
+      }
     }
     {
       // Predicted against measured, unseen loads only
@@ -154,7 +173,7 @@
       c.stroke();
       c.setLineDash([]);
       c.globalAlpha = .65;
-      for (let t = JUDGED; t < T; t++) {
+      for (let t = JUDGED; t < T && !asking; t++) {
         c.beginPath();
         c.arc(x(nox[t]), Math.max(4, Math.min(side, y(line[t]))), 2.4, 0, 2 * Math.PI);
         c.fillStyle = ink(Math.abs(line[t] - nox[t]) > 6 ? '--two' : '--one');
@@ -163,12 +182,15 @@
       c.globalAlpha = 1;
     }
     const a = known[keep - 1].toFixed(1), b = unseen[keep - 1].toFixed(1);
-    verdict.textContent = `${keep} ${keep === 1 ? 'link' : 'links'}: error ${a} in training, ${b} at unseen loads. ${keep < 3 ? 'Too few, it misses real causes.' : keep < 8 ? 'The real causes are enough.' : keep < 40 ? 'Chance matches creep in.' : 'Better at home, lost elsewhere.'}`;
+    const word = keep < 3 ? 'Too few, it misses real causes.' : keep === 3 ? 'Best pick: these three really drive NOx.' : keep < 40 ? 'Chance matches creep in.' : 'Best at home, lost elsewhere.';
+    verdict.textContent = asking ? 'Your guess: 1, 3, 30 or all of them?' : `${keep === M ? 'All 118' : keep} ${keep === 1 ? 'signal' : 'signals'}: error ${a} in training, ${b} at the new load. ${word}`;
+    row.classList.toggle('is-asking', asking);
+    panel.classList.toggle('is-asking', asking);
     verdict.setAttribute('aria-live', playing ? 'off' : 'polite');
     curve.setAttribute('aria-valuenow', String(keep));
     curve.setAttribute('aria-valuetext', verdict.textContent);
     player.setAttribute('aria-pressed', String(playing));
-    buttons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.keep) === keep)));
+    buttons.forEach(button => button.setAttribute('aria-pressed', String(!asking && Number(button.dataset.keep) === keep)));
   }
 
   // Auto: one link, two, three with a pause, then ever more up to all of them.
@@ -181,17 +203,20 @@
     queued = false;
     if (!seen || still.matches || !panel.offsetWidth) return;
     if (now - before > 30) {
-      const step = Math.min(.1, (now - before) / 1000);
+      const passed = Math.min(1, (now - before) / 1000), step = Math.min(.1, passed);
       before = now;
+      if (asking && (clock += passed) > PATIENCE) { answer(); playing = true; clock = 0; }
       if (playing) { clock = (clock + step) % (OPENING + CLIMB + END); keep = scene(clock); }
       draw(now, Math.min(1, step * 7));
     }
     run();
   }
   function run() { if (!queued && seen && !still.matches && panel.offsetWidth) { queued = true; requestAnimationFrame(tick); } }
-  function go(k) { playing = false; keep = Math.max(1, Math.min(M, Math.round(k))); draw(performance.now(), still.matches ? 1 : .3); run(); }
-  const player = box.querySelector('[data-for=filter] [data-auto]'), buttons = [...box.querySelectorAll('[data-keep]')];
-  player.addEventListener('click', () => { playing = !playing; if (playing) clock = 0; draw(); run(); });
+  // The first answer grows out of a flat line.
+  function answer() { if (asking) { asking = false; if (!still.matches) line.fill(340); } }
+  function go(k) { answer(); playing = false; keep = Math.max(1, Math.min(M, Math.round(k))); draw(performance.now(), still.matches ? 1 : .3); run(); }
+  const player = box.querySelector('[data-for=filter] [data-auto]'), buttons = [...box.querySelectorAll('[data-keep]')], row = player.closest('[data-for]');
+  player.addEventListener('click', () => { answer(); playing = !playing; if (playing) clock = 0; draw(); run(); });
   buttons.forEach(button => button.addEventListener('click', () => go(Number(button.dataset.keep))));
   let pulling = false;
   const place = event => { const area = curve.getBoundingClientRect(); return M ** Math.max(0, Math.min(1, (event.clientX - area.left - EDGE) / (area.width - EDGE - 8))); };
@@ -199,7 +224,7 @@
   curve.addEventListener('pointermove', event => { if (pulling) go(place(event)); });
   ['pointerup', 'pointercancel'].forEach(kind => curve.addEventListener(kind, () => { pulling = false; }));
   curve.addEventListener('keydown', event => { const by = {ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageUp: 10, PageDown: -10}[event.key]; if (by) { event.preventDefault(); go(keep + by); } });
-  box.addEventListener('demo', event => { if (event.detail === 'filter') { if (playing) clock = 0; draw(); run(); } });
+  box.addEventListener('demo', event => { if (event.detail === 'filter') { if (playing || asking) clock = 0; draw(); run(); } });
   new ResizeObserver(() => { draw(); run(); }).observe(panel);
   new MutationObserver(() => draw()).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
   new IntersectionObserver(entries => { seen = entries[entries.length - 1].isIntersecting; run(); }).observe(panel);

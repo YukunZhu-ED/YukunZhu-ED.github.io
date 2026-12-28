@@ -1,4 +1,4 @@
-// Step 1 of the EAAI 2026 demo: NOx prediction at loads the models were hardly trained on (dataset D2).
+// Step 4, the result, of the EAAI 2026 demo: NOx prediction at loads the models were hardly trained on (dataset D2).
 // From 10.1016/j.engappai.2026.116095: measured NOx and load are traced from Fig. 17 (one value every ten samples),
 // the errors are those of Fig. 16b, R2 those of Fig. 18, the load distributions follow Fig. 6d. Crossformer is traced
 // roughly; the four models that stay flat in Fig. 17 are redrawn as noise around that level. TFN lies on the measured line.
@@ -24,6 +24,9 @@
   const bells = (list, x) => list.reduce((sum, [c, w, h]) => sum + h * Math.exp(-((x - c) ** 2) / (2 * w * w)), 0);
 
   const RUN = 16, HOLD = 3.5;
+  // The one number to remember: 27.278 against 0.386 mg/m3 in Fig. 16b. It counts up when the step opens.
+  const big = panel.querySelector('.big-number'), RATIO = Math.floor(27.278 / .386);
+  let opened = 0;
   let at = 0, playing = !still.matches, clock = 0, seen = false, queued = false, before = 0;
 
   function fit(canvas) {
@@ -127,6 +130,8 @@
       }
       c.globalAlpha = 1;
     });
+    const grown = still.matches || !playing ? 1 : Math.min(1, (now - opened) / 1800);
+    big.textContent = `${Math.max(1, Math.round(RATIO * (1 - (1 - grown) ** 3)))}×`;
     const flat = Math.round(value(FLAT, at)), high = load > 540;
     verdict.textContent = high
       ? `${Math.round(load)} MW, far above most training loads: NOx is ${Math.round(nox)}, and four of six models keep saying about ${flat}.`
@@ -162,7 +167,7 @@
   race.addEventListener('keydown', event => { const by = {ArrowLeft: -3, ArrowDown: -3, ArrowRight: 3, ArrowUp: 3}[event.key]; if (by) { event.preventDefault(); go(at + by); } });
   // The bars of the score table grow once, when the step is first opened.
   rows.forEach(row => row.style.setProperty('--w', String(Number(row.dataset.model) / 31.366)));
-  box.addEventListener('demo', event => { if (event.detail === 'unseen') { if (playing) { clock = 0; at = 0; } draw(); run(); } });
+  box.addEventListener('demo', event => { if (event.detail === 'unseen') { opened = performance.now(); if (playing) { clock = 0; at = 0; } draw(); run(); } });
   if (still.matches) at = LAST;
   new ResizeObserver(() => { draw(); run(); }).observe(panel);
   new MutationObserver(() => draw()).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});

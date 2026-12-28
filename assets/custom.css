@@ -388,7 +388,7 @@ body .reading-progress {transform:translateX(-100%);background:linear-gradient(t
 .boiler-end b {font-weight:600}
 #demos b:not([class]) {color:inherit}
 
-@media(max-height:700px) and (min-width:701px) {#demos {--stage:clamp(140px,22.5vh,170px);--chart:clamp(86px,13.5vh,110px)}#demos .tomo-lead {display:none}#demos .tomo-stage {margin-top:10px}}
+@media(max-height:700px) and (min-width:701px) {#demos {--stage:clamp(140px,22.5vh,170px);--chart:clamp(86px,13.5vh,110px)}#demos .tomo-lead:not(.is-hook) {display:none}#demos .is-hook {margin-top:6px}#demos .tomo-stage {margin-top:10px}}
 @media(min-width:701px) and (max-width:820px) {
   .tomo-chain,.boiler-why {grid-template-columns:1fr 1fr}
   .tomo-stage {gap:26px}
@@ -488,9 +488,25 @@ body .reading-progress {transform:translateX(-100%);background:linear-gradient(t
 #demos .nox-links {grid-template-columns:minmax(0,1.55fr) minmax(0,.95fr) minmax(0,.95fr);gap:20px}
 .tie-table tbody th::before {content:"";display:inline-block;width:9px;height:9px;margin-right:6px;border-radius:50%;background:var(--tint)}
 .tie-table :is(th,td) {white-space:nowrap;line-height:1.25!important}
+#demos .unseen-stage .score-table :is(th,td) {font-size:14px;line-height:1.25}
 .tie-table tbody td {font-weight:500}
 #demos .filter-stage figcaption {white-space:nowrap}
 @media(max-width:700px) {#demos .filter-stage,#demos .nox-links {grid-template-columns:minmax(0,1fr)}.boiler-why .is-wide {grid-column:auto}}
+
+/* One line to remember for every step, a question to open with, a number to end with */
+#demos .is-hook b {margin-right:6px;font-size:18px;font-weight:700;color:var(--ink)}
+@media(min-width:701px) {#demos .is-hook {white-space:nowrap}}
+#filter .boiler-end {transition:opacity .6s}
+#filter.is-asking .boiler-end {opacity:0}
+#demos .big-number {display:block;font-size:clamp(38px,6.6vh,58px);font-weight:700;line-height:1;letter-spacing:-.02em;color:var(--one);font-variant-numeric:tabular-nums}
+#demos .big-end p {margin-top:4px}
+@media(prefers-reduced-motion:no-preference) {
+  #demos .is-asking [data-keep] {animation:ask 1.8s ease-in-out infinite}
+  #demos .is-asking [data-keep]:nth-of-type(3) {animation-delay:.15s}
+  #demos .is-asking [data-keep]:nth-of-type(4) {animation-delay:.3s}
+  #demos .is-asking [data-keep]:nth-of-type(5) {animation-delay:.45s}
+  @keyframes ask {0%,60%,100% {box-shadow:0 0 0 0 transparent}30% {box-shadow:0 0 0 3px color-mix(in srgb,var(--pick) 70%,transparent)}}
+}
 
 /* Unseen loads */
 #demos .unseen-stage {grid-template-columns:minmax(0,.85fr) minmax(0,1.75fr) minmax(0,1.1fr);gap:22px}

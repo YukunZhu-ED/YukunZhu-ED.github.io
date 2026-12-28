@@ -1,4 +1,4 @@
-// How the NOx prediction model works, steps 3 and 4 of the demo of 10.1016/j.engappai.2026.116095, following its method figure:
+// How the NOx prediction model works, steps 2 and 3 of the demo of 10.1016/j.engappai.2026.116095, following its method figure:
 // cut the signals into patches and link similar ones, then let three experts score the links and keep the best.
 // The signals are simulated, and plain similarity scores stand in for the trained layers of the model.
 (() => {
