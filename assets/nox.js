@@ -1,25 +1,28 @@
-// How the NOx prediction model works, steps 2 and 3 of the demo of 10.1016/j.engappai.2026.116095, following its method figure:
+// How the NOx prediction model works, steps 3 and 4 of the demo of 10.1016/j.engappai.2026.116095, following its method figure:
 // cut the signals into patches and link similar ones, then let three experts score the links and keep the best.
 // The signals are simulated, and plain similarity scores stand in for the trained layers of the model.
 (() => {
   const box = document.getElementById('demos');
   if (!box) return;
   const graphPanel = document.getElementById('graph'), expertPanel = document.getElementById('experts');
-  const [signals, net, matrix, ego, match, mix] = graphPanel.querySelectorAll('canvas');
+  const [signals, boiler, ego, matrix, match] = graphPanel.querySelectorAll('canvas'), ties = graphPanel.querySelector('tbody');
   const [bars, filtered, plan, ...masks] = expertPanel.querySelectorAll('canvas');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const NAMES = ['Load', 'Oxygen', 'NOx'], INKS = ['--c1', '--c2', '--c3'], TYPES = ['Temporal', 'Spatial', 'Spatio-temporal'], TINTS = ['--t', '--s', '--st'];
   const CHANNELS = 3, PATCHES = 6, SAMPLES = 16, N = CHANNELS * PATCHES;
   const channel = i => Math.floor(i / PATCHES), slot = i => i % PATCHES;
   const type = (i, j) => channel(i) === channel(j) ? 0 : slot(i) === slot(j) ? 1 : 2;
-  let links = 5, theta = .6, picked = 14, time = 40, playing = !still.matches, seen = false, queued = false, before = 0, hop = 0;
+  let links = 5, theta = .6, picked = 17, time = 40, playing = !still.matches, seen = false, queued = false, before = 0, hop = 0;
 
-  // A boiler that follows the grid: load moves, oxygen answers with a delay, NOx follows both.
+  // A boiler that follows the grid: load moves, oxygen answers with a delay, NOx follows oxygen one slice later.
   const load = t => .5 + .3 * Math.tanh(2.2 * Math.sin(t * .07)) + .1 * Math.sin(t * .19 + 1);
   const oxygen = t => .52 - .62 * (load(t - 5) - .5) + .11 * Math.sin(t * .37) + .04 * Math.sin(t * .9);
-  const nox = t => .5 + .7 * (oxygen(t - 5) - .5) + .28 * (load(t - 2) - .5) + .07 * Math.sin(t * .52 + .4) + .035 * Math.sin(t * 1.3);
+  const nox = t => .5 + .85 * (oxygen(t - SAMPLES) - .5) + .22 * (load(t - 2) - .5) + .07 * Math.sin(t * .52 + .4) + .035 * Math.sin(t * 1.3);
   const SIGNALS = [load, oxygen, nox];
 
+  // Auto visits late slices, whose links reach back in time.
+  const TOUR = [17, 10, 16, 5, 11, 15];
+  let tour = 0;
   let patches = [], alike = [], near = [], shares = [], keep = [];
   const glow = Array.from({length: N}, () => new Float32Array(N));
   function compute() {
@@ -102,8 +105,13 @@
     write(c, ink, String(slot(picked) + 1), x, y + 4, '--surface', 'center', 700, 12);
   }
 
-  // ------------------------------------------------ step 1
-  const place = {net: [], signals: null, matrix: null};
+  // ------------------------------------------------ links
+  const place = {boiler: [], signals: null, matrix: null};
+  const READ = [v => `${Math.round(400 + 260 * v)} MW`, v => `${(2.2 + 2 * v).toFixed(1)}%`, v => `${Math.round(260 + 140 * v)} mg/m³`];
+  const when = i => { const by = slot(i) - slot(picked); return by ? `${Math.abs(by)} ${by < 0 ? 'earlier' : 'later'}` : 'same'; };
+  // Way of the flue gas through the furnace, the duct and down to the stack
+  const WAY = [[.21, .66], [.21, .24], [.33, .2], [.49, .2], [.59, .26], [.59, .95]];
+  const along = t => { const at = t * (WAY.length - 1), k = Math.min(WAY.length - 2, Math.floor(at)), f = at - k; return WAY[k].map((v, n) => v + (WAY[k + 1][n] - v) * f); };
   function graphDraw(now) {
     if (!graphPanel.offsetWidth) return;
     const ink = inker(graphPanel), linked = new Map(near[picked].map(e => [e.j, e]));
@@ -129,47 +137,85 @@
         c.stroke();
       }
       NAMES.forEach((name, k) => write(c, ink, name, 0, k * row + row / 2, INKS[k], 'left', 600, 12));
+      // The links themselves, from each related slice to the chosen one
+      const middle = i => [left + (slot(i) + .5) * wide, (channel(i) + .5) * row - 1], [bx, by] = middle(picked);
+      near[picked].forEach((e, n) => {
+        const [ax, ay] = middle(e.j), flat = channel(e.j) === channel(picked), mx = (ax + bx) / 2 + (ax === bx ? wide * .45 : 0), my = (ay + by) / 2 - (flat ? row * .62 : 0);
+        c.beginPath();
+        c.moveTo(ax, ay);
+        c.quadraticCurveTo(mx, my, bx, by);
+        c.strokeStyle = ink(TINTS[e.type]);
+        c.lineWidth = 1 + 2.4 * e.v;
+        c.globalAlpha = .9;
+        c.stroke();
+        c.globalAlpha = 1;
+        disc(c, ax, ay, 3.6, ink(TINTS[e.type]));
+        if (!still.matches) { const t = (now / 1200 + n * .23) % 1, a = (1 - t) ** 2, b = 2 * t * (1 - t), d = t * t; disc(c, a * ax + b * mx + d * bx, a * ay + b * my + d * by, 2.8, ink('--ink')); }
+      });
+      disc(c, bx, by, 5.5, ink('--pick'));
     }
     {
-      const [c, w, h] = fit(net), R = Math.min(w / 2, h / 2) - 4, centres = [[-.5, -.42], [.52, -.32], [-.05, .54]];
-      place.net = Array.from({length: N}, (_, i) => {
-        const [a, b] = centres[channel(i)], angle = slot(i) / PATCHES * 2 * Math.PI - Math.PI / 2;
-        return [w / 2 + (a * 1.12 + .3 * Math.cos(angle)) * R, h / 2 + (b * 1.02 + .3 * Math.sin(angle)) * R];
-      });
-      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
-        const strong = glow[i][j];
-        if (strong < .03 || i === picked) continue;
-        c.globalAlpha = .2 * strong;
-        c.strokeStyle = ink(TINTS[type(i, j)]);
-        c.lineWidth = 1;
-        c.beginPath();
-        c.moveTo(...place.net[i]);
-        c.lineTo(...place.net[j]);
-        c.stroke();
-      }
-      const [x, y] = place.net[picked];
-      for (let j = 0; j < N; j++) {
-        const strong = glow[picked][j];
-        if (strong < .03) continue;
-        const [px, py] = place.net[j];
-        c.globalAlpha = strong;
-        c.strokeStyle = ink(TINTS[type(picked, j)]);
-        c.lineWidth = 2.6;
-        c.beginPath();
-        c.moveTo(x, y);
-        c.lineTo(px, py);
-        c.stroke();
-        if (!still.matches) { const t = (now / 1000 + j * .31) % 1; disc(c, px + (x - px) * t, py + (y - py) * t, 2.6, ink('--ink')); }
+      // Where the signals come from. The fire follows the load; the readings are those of the chosen moment.
+      const [c, w, h] = fit(boiler), wide = Math.min(w, h * 1.15), x = u => (w - wide) / 2 + u * wide, y = v => v * h;
+      const now3 = SIGNALS.map((_, k) => { const list = patches[k * PATCHES + slot(picked)].values; return list.reduce((a, b) => a + b) / SAMPLES; });
+      const outline = [[.05, .1], [.67, .1], [.67, .97], [.51, .97], [.51, .32], [.37, .32], [.37, .8], [.26, .97], [.16, .97], [.05, .8]], shell = new Path2D();
+      outline.forEach(([u, v], n) => n ? shell.lineTo(x(u), y(v)) : shell.moveTo(x(u), y(v)));
+      shell.closePath();
+      c.save();
+      c.clip(shell);
+      const heat = .35 + .6 * now3[0], fire = c.createRadialGradient(x(.21), y(.62), 2, x(.21), y(.55), h * .42);
+      fire.addColorStop(0, `rgba(255,176,64,${heat})`);
+      fire.addColorStop(.45, `rgba(238,92,40,${heat * .6})`);
+      fire.addColorStop(1, 'rgba(238,92,40,0)');
+      c.fillStyle = fire;
+      c.fillRect(0, 0, w, h);
+      for (let n = 0; n < 34; n++) {
+        const t = ((still.matches ? 0 : now / 5200) + n * .618) % 1, [u, v] = along(t), off = Math.sin(n * 12.9) * .06;
+        c.globalAlpha = .15 + .6 * now3[2];
+        disc(c, x(u + (v > .25 ? off : 0)), y(v + (v > .25 ? 0 : off)), 1.7, ink(t < .45 ? '--muted' : '--c3'));
       }
       c.globalAlpha = 1;
-      place.net.forEach(([a, b], i) => {
-        disc(c, a, b, i === picked ? 10 : 8, ink(INKS[channel(i)]));
-        if (i === picked) { c.strokeStyle = ink('--pick'); c.lineWidth = 2.6; c.stroke(); }
-        write(c, ink, String(slot(i) + 1), a, b + 4, '--surface', 'center', 700);
+      c.restore();
+      c.strokeStyle = ink('--muted');
+      c.lineWidth = 1.6;
+      c.stroke(shell);
+      [.52, .62, .72].forEach(v => { c.fillStyle = ink('--c1'); c.fillRect(x(.05) - 7, y(v) - 1.5, 11, 3); });
+      place.boiler = [[.21, .56], [.44, .21], [.59, .62]].map(([u, v]) => [x(u), y(v)]);
+      const own = channel(picked), [bx, by] = place.boiler[own];
+      [0, 1, 2].forEach(k => {
+        const [ax, ay] = place.boiler[k];
+        [0, 1, 2].forEach(kind => {
+          const list = near[picked].filter(e => channel(e.j) === k && e.type === kind);
+          if (!list.length) return;
+          c.strokeStyle = ink(TINTS[kind]);
+          c.lineWidth = 1.5 + 1.2 * list.length;
+          c.beginPath();
+          if (kind === 0) { c.arc(bx, by, 17, 0, 2 * Math.PI); c.stroke(); return; }
+          const bend = kind === 1 ? -16 : 16, mx = (ax + bx) / 2 + bend, my = (ay + by) / 2 + bend;
+          c.moveTo(ax, ay);
+          c.quadraticCurveTo(mx, my, bx, by);
+          c.stroke();
+          if (!still.matches) { const t = (now / 1200 + kind * .4) % 1; disc(c, (1 - t) ** 2 * ax + 2 * t * (1 - t) * mx + t * t * bx, (1 - t) ** 2 * ay + 2 * t * (1 - t) * my + t * t * by, 3, ink('--ink')); }
+        });
       });
+      place.boiler.forEach(([a, b], k) => { disc(c, a, b, k === own ? 10 : 8, ink(INKS[k])); if (k === own) { c.strokeStyle = ink('--pick'); c.lineWidth = 2.6; c.stroke(); } });
+      const label = (k, a, b, align) => { write(c, ink, NAMES[k], a, b, INKS[k], align, 600, 11); write(c, ink, READ[k](now3[k]), a, b + 13, '--ink', align, 600, 11); };
+      label(0, x(.21), y(.56) + 24, 'center');
+      write(c, ink, `Oxygen ${READ[1](now3[1])}`, x(.44), y(.1) - 5, '--c2', 'center', 600);
+      label(2, x(.67) + 11, y(.62) - 2, 'left');
     }
+    ties.replaceChildren(...near[picked].slice(0, 5).map(e => {
+      const row = document.createElement('tr'), name = document.createElement('th'), far = document.createElement('td'), like = document.createElement('td');
+      row.style.setProperty('--tint', `var(${TINTS[e.type]})`);
+      name.scope = 'row';
+      name.textContent = title(e.j);
+      far.textContent = when(e.j);
+      like.textContent = e.v.toFixed(2);
+      row.append(name, far, like);
+      return row;
+    }));
     {
-      const [c, w, h] = fit(matrix), size = Math.min(w, h) - 8, cell = size / N, left = w - size, top = 0;
+      const [c, w, h] = fit(matrix), size = Math.min(w, h) - 8, cell = size / N, left = (w - size) / 2 + 3, top = 0;
       place.matrix = {left, top, cell};
       for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
         const kept = glow[i][j];
@@ -203,24 +249,11 @@
         write(c, ink, `similarity ${best.v.toFixed(2)}`, w / 2, h - 3, '--muted', 'center');
       }
     }
-    {
-      const [c, w, h] = fit(mix), count = [0, 0, 0], row = h / 3;
-      near.forEach(list => list.forEach(e => { count[e.type]++; }));
-      const all = count.reduce((a, b) => a + b);
-      count.forEach((v, k) => {
-        write(c, ink, TYPES[k], 0, k * row + 13, TINTS[k], 'left', 600);
-        write(c, ink, `${v}`, w, k * row + 13, '--ink', 'right', 600);
-        c.fillStyle = ink('--line');
-        c.fillRect(0, k * row + 19, w, 7);
-        c.fillStyle = ink(TINTS[k]);
-        c.fillRect(0, k * row + 19, w * v / all, 7);
-      });
-    }
-    const kinds = [0, 1, 2].map(k => near[picked].filter(e => e.type === k).length);
-    say(graphPanel, `${title(picked)} is linked to ${near[picked].length} slices: ${kinds[0]} of its own signal, ${kinds[1]} at the same moment, ${kinds[2]} elsewhere.`);
+    const best = near[picked][0];
+    say(graphPanel, best ? `${title(picked)} is most like ${title(best.j)}${best.type === 1 ? ' at the same time' : `, ${when(best.j).replace(' ', when(best.j).startsWith('1 ') ? ' slice ' : ' slices ')}`}: likeness ${best.v.toFixed(2)} of 1.` : `${title(picked)} resembles no other slice.`);
   }
 
-  // ------------------------------------------------ step 2
+  // ------------------------------------------------ experts
   function expertDraw(now) {
     if (!expertPanel.offsetWidth) return;
     const ink = inker(expertPanel), share = shares[picked], kept = keep[picked];
@@ -282,11 +315,18 @@
         const x = slot(i) * wide + 1.5, y = channel(i) * row + 2, fits = i !== picked && type(picked, i) === k;
         c.beginPath();
         c.roundRect(x, y, wide - 3, row - 4, 4);
-        c.globalAlpha = i === picked ? .9 : read.has(i) ? (on ? .85 : .3) : fits ? .2 : .06;
+        c.globalAlpha = i === picked ? .5 : read.has(i) ? (on ? .5 : .2) : fits ? .14 : .05;
         c.fillStyle = ink(i === picked || fits ? INKS[channel(i)] : '--muted');
         c.fill();
         c.globalAlpha = 1;
         if (i === picked) { c.strokeStyle = ink('--pick'); c.lineWidth = 2.4; c.stroke(); }
+        c.beginPath();
+        patches[i].values.forEach((v, n) => { const px = x + 3 + n / (SAMPLES - 1) * (wide - 9), py = y + row - 7 - Math.max(0, Math.min(1, v)) * (row - 10); n ? c.lineTo(px, py) : c.moveTo(px, py); });
+        c.globalAlpha = i === picked ? 1 : read.has(i) ? (on ? 1 : .5) : fits ? .6 : .3;
+        c.strokeStyle = ink(i === picked || (read.has(i) && on) ? '--ink' : fits ? INKS[channel(i)] : '--muted');
+        c.lineWidth = i === picked || read.has(i) ? 1.8 : 1.1;
+        c.stroke();
+        c.globalAlpha = 1;
       }
     });
     const parts = kept.map(k => share[k].toFixed(2)), total = parts.reduce((sum, part) => sum + Number(part), 0); // of the rounded values, so that the line adds up
@@ -322,7 +362,7 @@
       if (playing) {
         time += step * 5;
         hop += step;
-        if (hop > 3.2) { hop = 0; picked = (picked + 7) % N; }
+        if (hop > 3.2) { hop = 0; tour = (tour + 1) % TOUR.length; picked = TOUR[tour]; }
       }
       draw(step);
     }
@@ -339,9 +379,9 @@
   };
   signals.addEventListener('click', inGrid(signals, 'signals'));
   plan.addEventListener('click', inGrid(plan, 'plan'));
-  net.addEventListener('click', event => {
-    const [x, y] = at(net, event), far = place.net.map(([a, b]) => Math.hypot(a - x, b - y)), best = far.indexOf(Math.min(...far));
-    if (far[best] < 20) pick(best);
+  boiler.addEventListener('click', event => {
+    const [x, y] = at(boiler, event), far = place.boiler.map(([a, b]) => Math.hypot(a - x, b - y)), best = far.indexOf(Math.min(...far));
+    if (far[best] < 26) pick(best * PATCHES + slot(picked));
   });
   matrix.addEventListener('click', event => { const y = at(matrix, event)[1]; pick(Math.floor((y - place.matrix.top) / place.matrix.cell)); });
   [signals, plan].forEach(canvas => canvas.addEventListener('keydown', event => {
