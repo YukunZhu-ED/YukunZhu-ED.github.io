@@ -265,3 +265,49 @@ body .profile-meta .co-authors a:hover {color:var(--ink)}
   .scholar-stats {order:1;max-width:none;margin-top:24px}
   .profile .intro-launch {order:2;margin:14px auto 0}
 }
+
+/* Reading progress as a laser beam with a bright tip. */
+body .reading-progress {transform:translateX(-100%);background:linear-gradient(to right,transparent,var(--link) 70%,color-mix(in srgb,var(--link) 40%,white));box-shadow:0 0 8px color-mix(in srgb,var(--link) 60%,transparent)}
+.reading-progress::after {content:"";position:absolute;right:0;top:50%;width:7px;height:7px;border-radius:50%;transform:translateY(-50%);background:color-mix(in srgb,var(--link) 30%,white);box-shadow:0 0 10px 3px color-mix(in srgb,var(--link) 75%,transparent)}
+
+/* Research areas: a small drawing before each title. */
+.area-icon {width:20px;height:20px;margin-right:8px;vertical-align:-4px;overflow:visible;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.area-icon :is(.spot,.dot,.core) {fill:var(--accent);stroke:none}
+.area-icon .beam {stroke-width:1.1;stroke-dasharray:18;opacity:.85}
+.area-icon .wave {stroke-dasharray:2.4 .6}
+.area-icon .orbit {transform-origin:12px 12px;transform:rotate(35deg)}
+.area-icon .orbit.two {transform:rotate(-35deg)}
+.area-icon .flame {transform-origin:12px 20px}
+.area-icon .spot {transform-origin:12px 12px}
+.focus-list li {position:relative;padding-left:29px}
+.focus-list .area-icon {position:absolute;left:0;top:1px;margin:0}
+@media(max-width:420px) {.focus-list li {padding-left:0}.focus-list .area-icon {position:static;display:block;margin:0 0 5px}}
+
+/* The clock of the representative papers. */
+.shelf span {padding-bottom:5px;background:linear-gradient(var(--link),var(--link)) left bottom/0 2px no-repeat}
+
+@media screen and (prefers-reduced-motion:no-preference) {
+  .live .beam {animation:beam-sweep 3.6s linear infinite}
+  .live .spot {animation:spot-glow 1.8s ease-in-out infinite alternate}
+  .live .flame {animation:flame-sway 1.5s ease-in-out infinite alternate}
+  .live .flame.core {animation:flame-sway .9s ease-in-out infinite alternate-reverse}
+  .live .wave {animation:wave-run 1.6s linear infinite}
+  .live .wave.back {animation-direction:reverse}
+  .live .orbit {animation:orbit-turn 10s linear infinite}
+  .shelf.auto button[aria-selected=true] span {animation:shelf-clock 7s linear forwards}
+  .shelf:is(.held,.away) button[aria-selected=true] span {animation-play-state:paused}
+  .shelf:focus-within button[aria-selected=true] span {animation-play-state:paused}
+
+  /* Rows rise into place as they are scrolled to (browsers without scroll timelines simply show them). */
+  @supports (animation-timeline:view()) {
+    #project-list,#experience ul,#patents ul,#awards ul,#media ul {max-height:none;overflow:visible}
+    #publications tr[data-tags],#project-list>li,#experience .experience-item,#patents li,#awards li,#media li {animation:row-rise linear both;animation-timeline:view();animation-range:entry 0% entry 70px}
+  }
+}
+@keyframes beam-sweep {from {stroke-dashoffset:36} to {stroke-dashoffset:0}}
+@keyframes spot-glow {from {transform:scale(.6);opacity:.5} to {transform:scale(1.25);opacity:1}}
+@keyframes flame-sway {from {transform:scale(1,.93) skewX(-2deg)} to {transform:scale(.96,1.05) skewX(3deg)}}
+@keyframes wave-run {from {stroke-dashoffset:3} to {stroke-dashoffset:0}}
+@keyframes orbit-turn {to {rotate:1turn}}
+@keyframes shelf-clock {from {background-size:0 2px} to {background-size:100% 2px}}
+@keyframes row-rise {from {opacity:.1;transform:translateY(18px)} to {opacity:1;transform:none}}

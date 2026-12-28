@@ -85,6 +85,23 @@
       } else choose(step ? list[(at + step + list.length) % list.length] : list.at(event.key === 'Home' ? 0 : -1), true);
     });
 
+    // The papers take turns until the visitor touches them; the line under the label is the clock, so a pause is a paused animation.
+    if (!still.matches && tabs.length > 1 && 'IntersectionObserver' in window) {
+      const block = [shelf, strip];
+      const stop = () => { strip.classList.remove('auto'); block.forEach(part => ['pointerdown', 'keydown', 'touchstart'].forEach(kind => part.removeEventListener(kind, stop))); };
+      block.forEach(part => {
+        ['pointerdown', 'keydown', 'touchstart'].forEach(kind => part.addEventListener(kind, stop, {passive: true}));
+        part.addEventListener('pointerenter', () => strip.classList.add('held'));
+        part.addEventListener('pointerleave', () => strip.classList.remove('held'));
+      });
+      strip.addEventListener('animationend', event => {
+        if (event.animationName !== 'shelf-clock' || !strip.classList.contains('auto')) return;
+        const list = order();
+        choose(list[(list.findIndex(tab => tab.tabIndex === 0) + 1) % list.length]);
+      });
+      strip.classList.add('auto', 'away');
+      new IntersectionObserver(([entry]) => strip.classList.toggle('away', !entry.isIntersecting), {threshold: .6}).observe(shelf);
+    }
     // The right edge fades while there is more to scroll to.
     const fade = () => strip.classList.toggle('more', strip.scrollWidth - strip.scrollLeft - strip.clientWidth > 4);
     strip.addEventListener('scroll', fade, {passive: true});
@@ -248,4 +265,30 @@
     }, {threshold: .3});
     watch.observe(chart);
   }
+
+  if (still.matches || !('IntersectionObserver' in window)) return;
+  // The citation totals count up once. If newer numbers arrive meanwhile, the count heads for those.
+  document.querySelectorAll('[data-scholar-total]').forEach(place => {
+    let goal = Number(place.textContent), last = place.textContent, begin = 0;
+    if (!goal) return;
+    const news = () => { if (place.textContent !== last && Number(place.textContent)) goal = Number(place.textContent); };
+    const write = value => { place.textContent = last = String(value); };
+    const step = now => {
+      begin = begin || now;
+      news();
+      const part = Math.min(1, (now - begin) / 1000);
+      write(Math.round(goal * (1 - (1 - part) ** 3)));
+      if (part < 1) requestAnimationFrame(step);
+    };
+    new IntersectionObserver((entries, watch) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      watch.disconnect();
+      news();
+      requestAnimationFrame(step);
+      setTimeout(() => { news(); begin = -1e9; write(goal); }, 1600);
+    }).observe(place);
+  });
+  // The drawings of the research areas move only while they are on screen.
+  const live = new IntersectionObserver(entries => entries.forEach(entry => entry.target.classList.toggle('live', entry.isIntersecting)));
+  document.querySelectorAll('.area-icon').forEach(icon => live.observe(icon));
 })();

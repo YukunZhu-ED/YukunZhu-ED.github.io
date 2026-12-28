@@ -53,7 +53,7 @@
     });
     select(active);
     const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? Math.min(1,scrollY / max) : 0})`;
+    progress.style.transform = `translateX(${max > 0 ? Math.min(0, scrollY / max * 100 - 100) : -100}%)`;
   }
   function schedule() { if (!queued) { queued = true; requestAnimationFrame(update); } }
   addEventListener('scroll',schedule,{passive:true});
