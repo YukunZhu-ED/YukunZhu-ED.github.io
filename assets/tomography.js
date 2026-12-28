@@ -304,7 +304,7 @@
     }
     // 2 One detector sees the sum of both; the gap to the dashed line is the light the gas took away.
     {
-      const [c, w, h] = fit(light), box = 20, high = h - box - 34;
+      const [c, w, h] = fit(light), box = 20, high = h - box - 24, tight = w < 260;
       const value = (u, gas) => [0, 1].reduce((sum, i) => sum + (1 + .16 * sweep(u) / SWEEP) * (1 + .035 * Math.sin(turn(i, u)))
         * Math.exp(-(gas ? 4 : 0) * area[i] * shape(sweep(u) + .5 * DEPTH * Math.cos(turn(i, u)))) / 2, 0);
       const line = gas => steps(700, u => [u * w, high - Math.max(0, value(u, gas) - .3) / .95 * (high - 8)]);
@@ -319,11 +319,11 @@
       trace(c, without, muted, 1.3, [4, 4]);
       trace(c, got, ink('--pick'), 1.8);
       write(c, 'without gas', 0, without[0][1] - 13, muted);
-      write(c, 'time →', w, high + 2, muted, 'right');
-      write(c, 'absorbed', w / 2, high + 2, ink('--pick'), 'center', 600);
+      write(c, 'time →', w, h - box - 8, muted, 'right');
+      write(c, 'absorbed', w / 2, h - box - 8, ink('--pick'), 'center', 600);
       // The converter reads four neighbouring beams in turn.
-      const first = pick - pick % 4, left = 100, wide = (w - left - 12) / 4;
-      write(c, 'DAQ reads beam', 0, h - 6, muted);
+      const first = pick - pick % 4, left = tight ? 30 : 100, wide = (w - left - 12) / 4;
+      write(c, tight ? 'DAQ' : 'DAQ reads beam', 0, h - 6, muted);
       for (let n = 0; n < 4; n++) {
         const on = first + n === pick, x = left + 4 + n * (wide + 3);
         c.fillStyle = on ? ink('--pick') : ink('--line');
@@ -355,14 +355,14 @@
         c.beginPath();
         c.arc(left + wide / 2, y(peak), 4, 0, 2 * Math.PI);
         c.fill();
-        write(c, filled ? `absorbance ${peak.toFixed(2)}` : `peak ${peak.toFixed(2)}`, left + wide / 2, y(peak) - 10, strong, 'center', 600);
-        write(c, `${NAMES[i]} cm⁻¹`, left + wide / 2, h - 5, colours[i], 'center', 600);
+        write(c, peak.toFixed(2), left + wide / 2, y(peak) - 10, strong, 'center', 600);
+        write(c, w < 200 ? NAMES[i] : `${NAMES[i]} cm⁻¹`, left + wide / 2, h - 5, colours[i], 'center', 600);
       });
     };
     half(lock, (i, offset) => harmonic(area[i], offset), Math.max(harmonic(.02, 0), harmonic(area[0], 0)), false);
     half(peaks, (i, offset) => area[i] * shape(offset), Math.max(.02, area[0]) * shape(0), true);
     const ratio = area[1] / area[0];
-    section.querySelector('.tomo-ratio').textContent = `Here line 2 is ${ratio.toFixed(2)} times line 1, which means about ${Math.round(thermometer(ratio) / 10) * 10} K along this beam.`;
+    section.querySelector('.tomo-ratio').textContent = `Ratio ${ratio.toFixed(2)}, so about ${Math.round(thermometer(ratio) / 10) * 10} K along the beam.`;
   }
 
   function tick(now) {

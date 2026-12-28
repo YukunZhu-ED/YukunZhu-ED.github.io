@@ -138,7 +138,7 @@
     });
     const start = Math.max(mine, TEST[0]), gain = name => signed(read[name].total(HIGH) - read[name].total(start));
     verdict.textContent = start < 3.6
-      ? `Raise oxygen from ${start.toFixed(1)}% to 3.7% and the tests show ${gain('test')} points of heat loss. Data + mechanism expects ${gain('fused')}; data alone expects ${gain('data')}.`
+      ? `From ${start.toFixed(1)}% to 3.7% oxygen, heat loss changes by ${gain('test')} in the tests, ${gain('fused')} with mechanism, ${gain('data')} with data alone.`
       : 'At the end of the tested range the heat loss is lowest. Drag the line to the left to see what the models expect.';
     chart.setAttribute('aria-valuenow', mine.toFixed(2));
     chart.setAttribute('aria-valuetext', `${mine.toFixed(1)}% oxygen. ${verdict.textContent}`);
