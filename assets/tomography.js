@@ -28,7 +28,7 @@
     });
   }
   let beams = [], paths = null, reach = null, cover = null, factor = null, readings = null, areas = null, truth = null, rebuilt = null, chosen = null;
-  let ready = false, visible = false, drifting = !still.matches, held = null, clock = 0, last = 0, queued = false, told = 0, since = -1e9;
+  let ready = false, visible = false, drifting = !still.matches, held = null, clock = 0, last = 0, queued = false, told = 0, since = -1e9, cost = 6;
 
   // Abramowitz and Stegun 7.1.26
   const erf = x => {
@@ -384,7 +384,8 @@
   function tick(now) {
     queued = false;
     if (!visible || still.matches || !section.offsetWidth) return;
-    if (now - last > 30) {
+    // Slow devices get fewer pictures, so that scrolling stays smooth.
+    if (now - last > Math.max(30, 3 * cost)) {
       if (drifting && !held) clock += Math.min(60, now - last) / 1000;
       last = now;
       if (drifting && !held) {
@@ -396,7 +397,9 @@
       third.x = -.32 + .14 * Math.sin(clock * .5);
       third.y = -.42 + .1 * Math.cos(clock * .7);
       }
+      const began = performance.now();
       draw();
+      cost += (performance.now() - began - cost) * .2;
     }
     run();
   }

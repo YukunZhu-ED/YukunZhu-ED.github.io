@@ -77,6 +77,7 @@
 (() => {
   const list = document.querySelector('#project-list');
   const more = document.querySelector('#more-projects');
+  const FEW = matchMedia('(max-width:700px)').matches ? 4 : 7;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const reveal = node => {
     if (!motion.matches) node.animate([{opacity:.25, transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:230,easing:'ease-out'});
@@ -88,10 +89,10 @@
     [...list.children].forEach(row => { if (!rows.includes(row)) row.hidden = true; });
     rows.forEach((row,i) => {
       const wasHidden = row.hidden;
-      row.hidden = !all && i >= 7;
+      row.hidden = !all && i >= FEW;
       if (wasHidden && all) reveal(row);
     });
-    more.hidden = rows.length <= 7;
+    more.hidden = rows.length <= FEW;
     more.textContent = all ? 'Show fewer projects' : 'Show all ' + rows.length + ' projects';
     more.setAttribute('aria-expanded', String(all));
   }

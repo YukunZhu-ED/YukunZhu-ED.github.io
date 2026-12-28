@@ -40,9 +40,10 @@
     }
     return {length,direction,phase,glyphs,size};
   }
-  function resize() {
+  function resize(event) {
+    if(event && water.clientWidth===w && w<760 && Math.abs(water.clientHeight-h)<180) return;
     w=water.clientWidth; h=water.clientHeight;
-    const ratio=Math.min(devicePixelRatio||1,2);
+    const ratio=Math.min(devicePixelRatio||1,w<760?1.5:2);
     water.width=Math.round(w*ratio); water.height=Math.round(h*ratio);
     pen.setTransform(ratio,0,0,ratio,0,0);
     pen.textAlign='center'; pen.textBaseline='middle';
@@ -112,7 +113,7 @@
     pen.globalAlpha=1;
   }
   function animate(now) {
-    if(now-last>=1000/25) {
+    if(now-last>=(w<760?1000/14:1000/25)) {
       if(last) clock+=Math.min(.1,(now-last)/1000);
       last=now;
       draw();
