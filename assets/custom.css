@@ -435,6 +435,20 @@ body .reading-progress {transform:translateX(-100%);background:linear-gradient(t
   .tag-status {flex:none;padding-left:8px}
 }
 
+/* Competitions fold by year; the closed line keeps the count and the medals in view. */
+.award-year {border-bottom:1px solid var(--line)}
+.award-year summary {display:flex;align-items:center;gap:12px;padding:10px 4px;list-style:none;cursor:pointer;font:400 13px/1.4 var(--site-font);color:var(--secondary)}
+.award-year[open] summary {padding-bottom:2px}
+.award-year summary::-webkit-details-marker {display:none}
+.award-year summary::before {content:"";flex:none;width:7px;height:7px;margin:0 2px;border:solid var(--secondary);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .2s var(--ease)}
+.award-year[open] summary::before {transform:rotate(45deg) translate(-1px,-1px)}
+.award-year summary b {font:600 16px/1.4 var(--site-font);color:var(--ink);font-variant-numeric:tabular-nums}
+.award-year summary:hover b {color:var(--link)}
+.award-year summary:focus-visible {outline:2px solid var(--link);outline-offset:-2px;border-radius:8px}
+.award-medals {margin-left:auto;font-size:16px;letter-spacing:3px}
+.award-year[open] .award-medals {opacity:0}
+#awards .award-year ul {margin:0 0 8px;padding-left:23px}
+
 /* Chapter list */
 .chapters {position:fixed;z-index:60;font-family:var(--site-font)}
 .chapters ul {list-style:none;margin:0;padding:0}
