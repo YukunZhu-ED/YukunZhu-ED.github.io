@@ -18,7 +18,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="images/icon/mobius.svg">
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/academic-glass.css?v=9f3fea64">
-  <link rel="stylesheet" href="assets/custom.css?v=ed8f4520">
+  <link rel="stylesheet" href="assets/custom.css?v=5debb371">
   <script defer src="assets/scholar.js?v=9dab6cbc"></script>
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('yz-theme') || 'dark'; } catch (_) {}
@@ -116,7 +116,7 @@
     </div>
     </div>
   </dialog>
-  <nav class="chapters" aria-label="Sections"><button type="button" aria-expanded="false" aria-controls="chapter-list" aria-label="Sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button><ul id="chapter-list"><li><a href="#about"><span>About</span></a></li><li><a href="#news"><span>News</span></a></li><li><a href="#tomography"><span>Laser demo</span></a></li><li><a href="#research-heading"><span>Publications</span></a></li><li><a href="#experience"><span>Education</span></a></li><li><a href="#projects"><span>Projects</span></a></li><li><a href="#patents"><span>Patents</span></a></li><li><a href="#awards"><span>Awards</span></a></li><li><a href="#media"><span>Media</span></a></li><li><a href="#service"><span>Service</span></a></li><li><a href="#skills"><span>Skills</span></a></li></ul></nav>
+  <nav class="chapters" aria-label="Sections"><button type="button" aria-expanded="false" aria-controls="chapter-list" aria-label="Sections"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></button><ul id="chapter-list"><li><a href="#about"><span>About</span></a></li><li><a href="#news"><span>News</span></a></li><li><a href="#demos"><span>Demos</span></a></li><li><a href="#research-heading"><span>Publications</span></a></li><li><a href="#experience"><span>Education</span></a></li><li><a href="#projects"><span>Projects</span></a></li><li><a href="#patents"><span>Patents</span></a></li><li><a href="#awards"><span>Awards</span></a></li><li><a href="#media"><span>Media</span></a></li><li><a href="#service"><span>Service</span></a></li><li><a href="#skills"><span>Skills</span></a></li></ul></nav>
   <main id="academic-content">
 <section id="news" class="reading-section">
   <div class="section-line">
@@ -185,18 +185,49 @@
     })();
   </script>
 </section>
-<section id="tomography" class="reading-section" aria-labelledby="tomography-title">
-  <h2 id="tomography-title">Try Laser Tomography</h2>
-  <p class="tomo-lead">Drag the hot gas. Each laser beam records only how much light is absorbed along its path; the image on the right is computed from those numbers alone.</p>
+<section id="demos" class="reading-section" aria-labelledby="demos-title">
+  <h2 id="demos-title">Interactive Demos</h2>
+  <div class="demo-box">
+    <div role="group" aria-label="Demo"><span>Demo</span><div><button type="button" data-demo="tomography" aria-pressed="true">Laser tomography</button><button type="button" data-demo="boiler" aria-pressed="false">Boiler optimization</button></div></div>
+    <div role="group" aria-label="Number of laser beams" data-for="tomography"><span>Beams</span><div><button type="button" data-beams="32" aria-pressed="false">32</button><button type="button" data-beams="64" aria-pressed="false">64</button><button type="button" data-beams="128" aria-pressed="true">128</button></div></div>
+    <div role="group" aria-label="Oxygen in the flue gas" data-for="boiler" hidden><span>Oxygen</span><div><button type="button" data-oxygen="2.1" aria-pressed="true">2.1%</button><button type="button" data-oxygen="2.6" aria-pressed="false">2.6%</button><button type="button" data-oxygen="3.2" aria-pressed="false">3.2%</button><button type="button" data-oxygen="3.7" aria-pressed="false">3.7%</button></div></div>
+  </div>
+  <div id="tomography">
+  <p class="tomo-lead">Drag the hot gas. Every laser beam that crosses it becomes two absorption peaks, and the temperature image is computed from those peaks alone. Pick a beam to follow its signal.</p>
   <div class="tomo-stage">
     <figure><canvas tabindex="0" role="application" aria-label="Hot gas crossed by laser beams. The arrow keys move a hot spot, the space bar switches to the other one."></canvas><figcaption>Hot gas and beams</figcaption></figure>
-    <figure class="tomo-signal"><canvas role="img" aria-label="Absorption measured by the beams, one row for each viewing direction"></canvas><figcaption>What the beams record</figcaption></figure>
-    <figure><canvas role="img" aria-label="Image computed from the beam measurements"></canvas><figcaption>Computed image</figcaption></figure>
+    <figure class="tomo-signal"><canvas role="img" aria-label="Absorbance measured by every beam at two water vapour lines, one row for each viewing direction"></canvas><figcaption>Absorbance of every beam</figcaption></figure>
+    <figure><canvas role="img" aria-label="Temperature image computed from the beam measurements"></canvas><figcaption>Computed temperature</figcaption></figure>
   </div>
-  <div class="tomo-controls"><div role="group" aria-label="Number of laser beams"><span>Beams</span>
-    <button type="button" data-beams="32" aria-pressed="false">32</button><button type="button" data-beams="64" aria-pressed="false">64</button><button type="button" data-beams="128" aria-pressed="true">128</button></div>
-    <span class="tomo-error">Image error <b>–</b></span></div>
-  <p class="tomo-note">A simplified simulation in your browser, not measured data. Our <a href="https://doi.org/10.1109/TIM.2026.3764622" target="_blank" rel="noopener noreferrer">aircraft turbine study</a> also used 128 beams.</p>
+  <div class="tomo-controls"><span class="tomo-scale">400 K <i></i> 940 K</span>
+    <span class="tomo-error">Mean error <b>–</b></span></div>
+  <h3 class="tomo-inside">Inside the <mark>highlighted beam</mark></h3>
+  <ol class="tomo-chain">
+    <li><canvas role="img" aria-label="Wavelength of the two lasers during one sweep"></canvas><h4>Two modulated lasers</h4><p>Each sweeps across one H₂O line at 1 kHz while wobbling at 188 or 250 kHz.</p></li>
+    <li><canvas role="img" aria-label="Light received by the detector during one sweep"></canvas><h4>Detector and DAQ board</h4><p>One detector sees both lasers. Digitised at the sensor: each converter stream visits four beams in turn.</p></li>
+    <li><canvas role="img" aria-label="2f over 1f signals of the two lines"></canvas><h4>WMS-2f/1f</h4><p>Harmonics at each laser’s own frequency separate the two lines and reject noise.</p></li>
+    <li><canvas role="img" aria-label="Absorption peaks of the two lines"></canvas><h4>Absorption peaks</h4><p>Fitted at 7185.6 and 7444.37 cm⁻¹. Their ratio in every pixel gives the temperature.</p></li>
+  </ol>
+  <p class="tomo-note">A simplified simulation in your browser, not measured data. The sensor layout, H₂O lines and frequencies follow our <a href="https://doi.org/10.1109/TIM.2026.3764622" target="_blank" rel="noopener noreferrer">aircraft turbine study</a>, which records 250 frames per second with 128 beams.</p>
+  </div>
+  <div id="boiler" hidden>
+  <p class="tomo-lead">How much oxygen should a 660 MW boiler get? Drag the yellow line and compare the heat loss measured in hot-state tests with what two models expect, one of them without any mechanism.</p>
+  <div class="tomo-stage boiler-stage">
+    <figure><canvas role="img" aria-label="Schematic furnace: with less oxygen the flame is duller and more unburned CO leaves the boiler"></canvas><figcaption>Furnace, dots are unburned CO</figcaption></figure>
+    <figure class="boiler-cost"><canvas tabindex="0" role="slider" aria-label="Oxygen in the flue gas" aria-valuemin="2" aria-valuemax="3.7"></canvas><figcaption>Total heat loss, % of heat input</figcaption></figure>
+    <table><caption>At your setting</caption><thead><tr><td>Heat loss, %</td><th scope="col">Tests</th><th scope="col" class="is-one">Fused</th><th scope="col" class="is-two">Data</th></tr></thead><tbody><tr><th scope="row">Flue gas</th><td data-cell="q2-test"></td><td data-cell="q2-fused"></td><td data-cell="q2-data"></td></tr><tr><th scope="row">CO</th><td data-cell="q3-test"></td><td data-cell="q3-fused"></td><td data-cell="q3-data"></td></tr><tr><th scope="row">Carbon</th><td data-cell="q4-test"></td><td data-cell="q4-fused"></td><td data-cell="q4-data"></td></tr><tr><th scope="row">Total</th><td data-cell="total-test"></td><td data-cell="total-fused"></td><td data-cell="total-data"></td></tr></tbody></table>
+  </div>
+  <ul class="boiler-key"><li class="k-real">Hot-state tests</li><li class="k-one">Data + mechanism (FM-SVR)</li><li class="k-two">Data only (LS-SVR)</li></ul>
+  <p class="boiler-verdict" aria-live="polite"></p>
+  <h3 class="tomo-inside">Where data alone goes wrong</h3>
+  <div class="boiler-why">
+    <figure><canvas role="img" aria-label="Flue gas heat loss against oxygen"></canvas><figcaption>Flue gas loss</figcaption><p>More air carries more heat away. Both models agree.</p></figure>
+    <figure><canvas role="img" aria-label="Unburned gas heat loss against oxygen"></canvas><figcaption>CO loss</figcaption><p>Too little oxygen leaves CO unburned. Data alone misses most of this rise.</p></figure>
+    <figure><canvas role="img" aria-label="Unburned carbon heat loss against oxygen"></canvas><figcaption>Unburned carbon loss</figcaption><p>It falls with oxygen, and falls less in the data-only model.</p></figure>
+  </div>
+  <p>With few samples at low oxygen, the data-only model sees nothing to gain from more air, so the optimizer stops at 2.77% oxygen for the highest efficiency. The mechanism is a rule added to the same kind of model: CO can only fall, and NOx only rise, as oxygen increases. The optimizer then goes to 3.96%.</p>
+  <p class="tomo-note">Points are values from our <a href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer">Energy 2024 paper</a>; the lines between them are interpolated and the furnace is schematic. The models were evaluated at optimized settings, so compare their trends with the tests, not their levels.</p>
+  </div>
 </section>
 <section class="reading-section" id="research-heading">
   <div class="section-line"><h2>Publications</h2><a target="_blank" rel="noopener noreferrer" href="https://scholar.google.com/citations?user=h5K5LXEAAAAJ"><svg width="16" height="16" style="vertical-align:-3px;margin-right:4px" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
@@ -1036,6 +1067,7 @@
   
   <script src="assets/academic-glass.js?v=a2d8ea8a"></script>
   <script src="assets/interact.js?v=e0459e0f"></script>
-  <script defer src="assets/tomography.js?v=17bbae5b"></script>
+  <script defer src="assets/tomography.js?v=b5ee3d47"></script>
+  <script defer src="assets/boiler.js?v=3cf9301a"></script>
 </body>
 </html>

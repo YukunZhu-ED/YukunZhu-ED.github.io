@@ -1,17 +1,21 @@
-// A small laser tomography demo. Everything is simulated in the browser:
-// each beam records only the absorption summed along its path, and the image is
-// computed from those numbers alone: a Gaussian-process estimate with a smoothness prior,
-// then a few MLEM steps, which keep the absorption positive.
+// A small demo of two-line laser tomography. Everything is simulated in the browser, following the
+// chain of the aircraft turbine study (10.1109/TIM.2026.3764622) with approximate line constants:
+// gas -> two modulated lasers -> transmitted light -> 2f/1f harmonics -> absorbance of each beam
+// -> image of each H2O line -> temperature from the ratio of the two lines.
 (() => {
   const section = document.getElementById('tomography');
   if (!section) return;
-  const [scene, signal, image] = section.querySelectorAll('canvas');
+  const [scene, signal, image, drive, light, lock, peaks] = section.querySelectorAll('canvas');
   const readout = section.querySelector('.tomo-error b');
-  const choices = [...section.querySelectorAll('[data-beams]')];
+  const choices = [...document.querySelectorAll('[data-beams]')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const GRID = 48, SPAN = .9, SMOOTH = .16, NOISE = .004, LIMIT = .66, PIXEL = .05;
+  const GRID = 48, SPAN = .94, SMOOTH = .17, NOISE = .006, LIMIT = .66, PIXEL = .05, VIEWS = 4, ROUNDS = 8;
+  const COLD = 420, LOW = 400, HIGH = 940, RADIUS = 16; // K, K, K, cm
+  // Strength at 296 K (cm-2/atm) and lower-state energy (cm-1) of the two H2O lines, rounded
+  const LINES = [{strength: .0197, energy: 1045}, {strength: .0011, energy: 1790}];
+  const WIDTH = .05, DEPTH = .11, SWEEP = .3, RIPPLE = .3; // cm-1, cm-1, cm-1, relative
   const flames = [{x: -.28, y: .12, size: .19, heat: 1}, {x: .36, y: -.26, size: .13, heat: .8}];
-  let views = 4, beams = [], paths = null, reach = null, cover = null, factor = null, readings = null, truth = null, rebuilt = null;
+  let beams = [], paths = null, reach = null, cover = null, factor = null, readings = null, areas = null, truth = null, rebuilt = null, chosen = null;
   let ready = false, visible = false, drifting = !still.matches, held = null, clock = 0, last = 0, queued = false;
 
   // Abramowitz and Stegun 7.1.26
@@ -29,12 +33,43 @@
   };
   const spot = i => (i + .5) / GRID * 2 - 1;
 
+  // Gas model: hot spots carry both the temperature and the water vapour.
+  const heatAt = (x, y) => flames.reduce((sum, f) => sum + f.heat * Math.exp(-((x - f.x) ** 2 + (y - f.y) ** 2) / (2 * f.size * f.size)), 0);
+  const kelvin = heat => COLD + 480 * Math.min(heat, 1.08);
+  const water = heat => .01 + .045 * heat;
+  const strength = (line, t) => line.strength * (296 / t) ** 2.5 * Math.exp(-1.4388 * line.energy * (1 / t - 1 / 296));
+  const ambient = LINES.map(line => strength(line, COLD) * water(0) * RADIUS);
+  const ratioAt296 = LINES[1].strength / LINES[0].strength, gap = 1.4388 * (LINES[1].energy - LINES[0].energy);
+  const thermometer = ratio => 1 / (1 / 296 - Math.log(ratio / ratioAt296) / gap);
+
+  // Wavelength modulation: the first two harmonics of the light during one modulation period
+  const shape = offset => WIDTH / Math.PI / (offset * offset + WIDTH * WIDTH);
+  // The power of a diode laser follows its wavelength with about a quarter period of delay, hence the sine.
+  const WAVE = Array.from({length: 24}, (_, i) => (i + .5) * Math.PI / 12).map(a => [Math.cos(a), Math.sin(a), Math.cos(2 * a), Math.sin(2 * a)]);
+  function harmonic(area, offset) {
+    let x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+    for (const [cos, sin, cos2, sin2] of WAVE) {
+      const passed = (1 + RIPPLE * sin) * Math.exp(-area * shape(offset + DEPTH * cos));
+      x1 += passed * cos;
+      y1 += passed * sin;
+      x2 += passed * cos2;
+      y2 += passed * sin2;
+    }
+    return Math.hypot(x2, y2) / Math.hypot(x1, y1);
+  }
+  // Peak of 2f/1f for a given absorbance area, and back again
+  const TOP = .12, KNOTS = 60, curve = Array.from({length: KNOTS + 1}, (_, i) => harmonic(TOP * i / KNOTS, 0));
+  function decode(peak) {
+    let i = 0;
+    while (i < KNOTS - 1 && curve[i + 1] < peak) i++;
+    return Math.max(0, TOP / KNOTS * (i + (peak - curve[i]) / (curve[i + 1] - curve[i])));
+  }
+
   function setUp(count) {
-    views = count > 64 ? 8 : 4;
-    const each = count / views;
+    const each = count / VIEWS;
     beams = [];
-    for (let view = 0; view < views; view++) {
-      const angle = view * Math.PI / views;
+    for (let view = 0; view < VIEWS; view++) {
+      const angle = view * Math.PI / VIEWS;
       for (let i = 0; i < each; i++) {
         const shift = ((i + .5) / each * 2 - 1) * SPAN;
         beams.push({view, shift, half: Math.sqrt(1 - shift * shift), dx: Math.cos(angle), dy: Math.sin(angle), nx: -Math.sin(angle), ny: Math.cos(angle)});
@@ -65,7 +100,7 @@
         const t = -one.half + (s + .5) * width;
         sum += along(beams[b], one.shift * one.nx + t * one.dx, one.shift * one.ny + t * one.dy, SMOOTH);
       }
-      k[a][b] = sum * width + (a === b ? 4e-4 : 0);
+      k[a][b] = sum * width + (a === b ? 4e-3 : 0);
     }
     for (let a = 0; a < n; a++) for (let b = 0; b <= a; b++) {
       let sum = k[a][b];
@@ -76,38 +111,58 @@
     // Fixed detector noise, so that the picture does not flicker
     let seed = 7;
     const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-    beams.forEach(beam => { beam.noise = NOISE * Math.sqrt(-2 * Math.log(random())) * Math.cos(2 * Math.PI * random()); });
+    const normal = () => Math.sqrt(-2 * Math.log(random())) * Math.cos(2 * Math.PI * random());
+    beams.forEach(beam => { beam.noise = LINES.map(normal); });
+    chosen = null;
   }
 
-  function measure() {
-    const n = beams.length;
-    readings = beams.map(beam => flames.reduce((sum, f) => sum + f.heat * along(beam, f.x, f.y, f.size), 0) + beam.noise);
-    const w = Float64Array.from(readings);
+  // The absorption field of one line from the readings of all beams, above the known cold background
+  function rebuild(values, background) {
+    const n = beams.length, extra = values.map((value, a) => value - background * 2 * beams[a].half);
+    const top = Math.max(...extra, 1e-6), w = Float64Array.from(extra, value => value / top);
     for (let a = 0; a < n; a++) { for (let c = 0; c < a; c++) w[a] -= factor[a][c] * w[c]; w[a] /= factor[a][a]; }
     for (let a = n - 1; a >= 0; a--) { for (let c = a + 1; c < n; c++) w[a] -= factor[c][a] * w[c]; w[a] /= factor[a][a]; }
-    rebuilt = new Float32Array(GRID * GRID);
-    for (let a = 0; a < n; a++) { const row = cover[a]; for (let p = 0; p < rebuilt.length; p++) rebuilt[p] += w[a] * row[p]; }
-    for (let p = 0; p < rebuilt.length; p++) rebuilt[p] = Math.max(.01, rebuilt[p]);
-    // With many beams the first estimate is already good; more steps would only fit the noise.
-    const change = new Float32Array(GRID * GRID);
-    for (let round = 0; round < (views > 4 ? 2 : 10); round++) {
+    const field = new Float32Array(GRID * GRID), change = new Float32Array(GRID * GRID);
+    for (let a = 0; a < n; a++) { const row = cover[a]; for (let p = 0; p < field.length; p++) field[p] += w[a] * row[p]; }
+    for (let p = 0; p < field.length; p++) field[p] = Math.max(.004, field[p]);
+    for (let round = 0; round < ROUNDS; round++) {
       change.fill(0);
       paths.forEach(([cells, parts], a) => {
         let sum = 1e-6;
-        for (let c = 0; c < cells.length; c++) sum += parts[c] * rebuilt[cells[c]];
-        const ratio = Math.max(readings[a], 1e-5) / sum;
+        for (let c = 0; c < cells.length; c++) sum += parts[c] * field[cells[c]];
+        const ratio = Math.max(extra[a] / top, 1e-5) / sum;
         for (let c = 0; c < cells.length; c++) change[cells[c]] += parts[c] * ratio;
       });
-      for (let p = 0; p < rebuilt.length; p++) if (reach[p] > 0) rebuilt[p] *= change[p] / reach[p];
+      for (let p = 0; p < field.length; p++) if (reach[p] > 0) field[p] *= change[p] / reach[p];
     }
+    return field.map(value => value * top + background);
+  }
+
+  function measure() {
+    // What the gas does to each beam at the two lines
+    const STEPS = 36;
+    areas = beams.map(beam => {
+      const sum = [0, 0], width = 2 * beam.half / STEPS;
+      for (let s = 0; s < STEPS; s++) {
+        const t = -beam.half + (s + .5) * width, heat = heatAt(beam.shift * beam.nx + t * beam.dx, beam.shift * beam.ny + t * beam.dy), k = kelvin(heat);
+        LINES.forEach((line, i) => { sum[i] += strength(line, k) * water(heat) * RADIUS * width; });
+      }
+      return sum;
+    });
+    // What comes back out of the 2f/1f signals
+    const noise = LINES.map((_, i) => NOISE * harmonic(Math.max(...areas.map(area => area[i])), 0));
+    readings = areas.map((area, b) => area.map((value, i) => decode(harmonic(value, 0) + noise[i] * beams[b].noise[i])));
+    const fields = LINES.map((_, i) => rebuild(readings.map(reading => reading[i]), ambient[i]));
     truth = new Float32Array(GRID * GRID);
-    let wrong = 0, total = 0;
+    rebuilt = new Float32Array(GRID * GRID);
+    let wrong = 0, cells = 0;
     for (let j = 0; j < GRID; j++) for (let i = 0; i < GRID; i++) {
       const p = j * GRID + i, x = spot(i), y = spot(j);
-      truth[p] = flames.reduce((sum, f) => sum + f.heat * Math.exp(-((x - f.x) ** 2 + (y - f.y) ** 2) / (2 * f.size * f.size)), 0);
-      if (x * x + y * y <= 1) { wrong += (truth[p] - rebuilt[p]) ** 2; total += truth[p] ** 2; }
+      truth[p] = kelvin(heatAt(x, y));
+      rebuilt[p] = x * x + y * y > 1.1 ? COLD : Math.max(300, Math.min(1200, thermometer(fields[1][p] / fields[0][p])));
+      if (x * x + y * y <= 1) { wrong += Math.abs(truth[p] - rebuilt[p]); cells++; }
     }
-    return Math.sqrt(wrong / total);
+    return wrong / cells;
   }
 
   const STOPS = [[9, 13, 20], [52, 20, 82], [142, 36, 92], [222, 82, 48], [250, 168, 52], [255, 244, 194]];
@@ -131,7 +186,7 @@
   function disc(canvas, field) {
     const [c, width] = fit(canvas), middle = width / 2, radius = middle - 7;
     field.forEach((value, p) => {
-      const colour = HEAT[Math.max(0, Math.min(255, Math.round(value * 235)))];
+      const colour = HEAT[Math.max(0, Math.min(255, Math.round((value - LOW) / (HIGH - LOW) * 255)))];
       pixels.data.set([colour[0], colour[1], colour[2], 255], p * 4);
     });
     pen.putImageData(pixels, 0, 0);
@@ -149,8 +204,9 @@
     c.stroke();
     return [c, middle, radius];
   }
+  const LEFT = 36;
   function draw() {
-    if (!ready) return;
+    if (!ready || !section.offsetWidth) return;
     const wrong = measure();
     // The gas with the beams on top; each beam fades as the gas absorbs its light.
     const [c, middle, radius] = disc(scene, truth);
@@ -158,17 +214,27 @@
     const glow = beams.length > 64 && radius < 95 ? .42 : .62;
     for (const beam of beams) {
       const point = t => [middle + radius * (beam.shift * beam.nx + t * beam.dx), middle + radius * (beam.shift * beam.ny + t * beam.dy)];
-      const from = point(-beam.half), to = point(beam.half), light = c.createLinearGradient(...from, ...to);
+      const from = point(-beam.half), to = point(beam.half), ray = c.createLinearGradient(...from, ...to);
       for (let s = 0; s <= 6; s++) {
         const passed = flames.reduce((sum, f) => sum + f.heat * along(beam, f.x, f.y, f.size, beam.half * (s / 3 - 1)), 0);
-        light.addColorStop(s / 6, `rgba(150,208,255,${(glow * Math.exp(-4 * passed)).toFixed(3)})`);
+        ray.addColorStop(s / 6, `rgba(150,208,255,${(glow * Math.exp(-4 * passed)).toFixed(3)})`);
       }
-      c.strokeStyle = light;
+      c.strokeStyle = ray;
       c.beginPath();
       c.moveTo(...from);
       c.lineTo(...to);
       c.stroke();
     }
+    // The beam whose signals are shown below; until the visitor picks one, it follows the larger hot spot.
+    const each = beams.length / VIEWS;
+    const pick = chosen ?? Math.max(0, Math.min(each - 1, Math.floor((flames[0].y / SPAN + 1) / 2 * each)));
+    const main = beams[pick];
+    c.strokeStyle = '#ffe27a';
+    c.lineWidth = 2.2;
+    c.beginPath();
+    c.moveTo(middle + radius * (main.shift * main.nx - main.half * main.dx), middle + radius * (main.shift * main.ny - main.half * main.dy));
+    c.lineTo(middle + radius * (main.shift * main.nx + main.half * main.dx), middle + radius * (main.shift * main.ny + main.half * main.dy));
+    c.stroke();
     c.setLineDash([3, 3]);
     c.strokeStyle = 'rgba(255,255,255,.85)';
     c.lineWidth = 1.2;
@@ -179,30 +245,97 @@
     }
     c.setLineDash([]);
     disc(image, rebuilt);
-    // One row of bars for each viewing direction
-    const [s, width, height] = fit(signal), style = getComputedStyle(section);
-    const row = height / views, left = 44, each = beams.length / views, step = (width - left) / each;
+    // Every beam, one row for each viewing direction: first line upwards, second line downwards
+    const [s, width, height] = fit(signal), style = getComputedStyle(section), ink = name => style.getPropertyValue(name);
+    const row = height / VIEWS, step = (width - LEFT) / each, tallest = Math.max(.045, ...readings.map(reading => reading[0]));
     s.font = `400 12px ${style.fontFamily}`;
-    s.textBaseline = 'alphabetic';
-    for (let view = 0; view < views; view++) {
-      const base = (view + 1) * row - 5;
-      s.fillStyle = style.getPropertyValue('--muted');
-      s.fillText(`${view * 180 / views}°`, 0, base);
-      s.fillStyle = style.getPropertyValue('--line');
-      s.fillRect(left, base, width - left, 1);
-      s.fillStyle = style.getPropertyValue('--accent');
+    for (let view = 0; view < VIEWS; view++) {
+      const base = view * row + row * .7;
+      s.fillStyle = ink('--muted');
+      s.fillText(`${view * 180 / VIEWS}°`, 0, base + 4);
+      s.fillStyle = ink('--line');
+      s.fillRect(LEFT, base, width - LEFT, 1);
       for (let i = 0; i < each; i++) {
-        const tall = Math.max(0, Math.min(1, readings[view * each + i] / .62)) * (row - 10);
-        s.fillRect(left + i * step + step * .12, base - tall, step * .76, tall);
+        const index = view * each + i, [up, down] = readings[index].map(value => value / tallest * (row * .7 - 6));
+        const x = LEFT + i * step + step * .12;
+        s.fillStyle = ink(index === pick ? '--pick' : '--one');
+        s.fillRect(x, base - up, step * .76, up);
+        s.fillStyle = ink(index === pick ? '--pick' : '--two');
+        s.fillRect(x, base + 1, step * .76, Math.min(down, row * .28));
       }
     }
-    readout.textContent = `${Math.round(wrong * 100)}%`;
+    chain(areas[pick], pick, ink, style.fontFamily);
+    readout.textContent = `${Math.round(wrong)} K`;
+  }
+
+  // The four steps of the chosen beam. The modulation is drawn eight times slower than in the real system.
+  function chain(area, pick, ink, font) {
+    const colours = ['--one', '--two'].map(ink), SPEED = [23.5, 31.25];
+    const sweep = u => -SWEEP * Math.cos(Math.PI * u), wave = (i, u) => Math.cos(2 * Math.PI * SPEED[i] * u);
+    const trace = (c, points, colour, thick = 1.3) => {
+      c.strokeStyle = colour;
+      c.lineWidth = thick;
+      c.lineJoin = 'round';
+      c.beginPath();
+      points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+      c.stroke();
+    };
+    const steps = (count, make) => Array.from({length: count + 1}, (_, i) => make(i / count));
+    // 1 Both lasers sweep slowly across their line and wobble quickly.
+    {
+      const [c, w, h] = fit(drive);
+      [0, 1].forEach(i => {
+        const middle = h * (i ? .74 : .26);
+        c.fillStyle = ink('--line');
+        c.fillRect(0, middle, w, 1);
+        trace(c, steps(700, u => [u * w, middle - (sweep(u) + .5 * DEPTH * wave(i, u)) / (SWEEP + DEPTH) * h * .23]), colours[i]);
+      });
+    }
+    // 2 One detector sees the sum of both; its converter visits four beams in turn. The dip is drawn deeper than it is.
+    {
+      const [c, w, h] = fit(light), slots = 7, high = h - slots - 8;
+      const value = u => [0, 1].reduce((sum, i) => {
+        const offset = sweep(u) + DEPTH * wave(i, u);
+        return sum + (1 + .2 * sweep(u) / SWEEP) * (1 + .07 * Math.sin(2 * Math.PI * SPEED[i] * u)) * Math.exp(-3.5 * area[i] * shape(offset)) / 2;
+      }, 0);
+      trace(c, steps(900, u => [u * w, high - Math.max(0, value(u) - .35) * 1.08 * (high - 4)]), ink('--pick'), 1.1);
+      for (let i = 0; i < 4; i++) {
+        c.fillStyle = ink(i === pick % 4 ? '--pick' : '--line');
+        c.fillRect(i * (w + 4) / 4, h - slots, (w - 12) / 4, slots);
+      }
+    }
+    // 3 and 4 The harmonics pull the two lines apart; the fit turns them into absorption peaks.
+    const half = (canvas, make, top, filled) => {
+      const [c, w, h] = fit(canvas), base = h - 18, wide = (w - 14) / 2;
+      c.font = `400 11px ${font}`;
+      c.textAlign = 'center';
+      [0, 1].forEach(i => {
+        const left = i * (wide + 14), points = steps(80, u => [left + u * wide, base - Math.min(1, make(i, (2 * u - 1) * SWEEP) / top) * (base - 6)]);
+        c.fillStyle = ink('--line');
+        c.fillRect(left, base, wide, 1);
+        if (filled) {
+          c.globalAlpha = .28;
+          c.fillStyle = colours[i];
+          c.beginPath();
+          c.moveTo(left, base);
+          points.forEach(([x, y]) => c.lineTo(x, y));
+          c.lineTo(left + wide, base);
+          c.fill();
+          c.globalAlpha = 1;
+        }
+        trace(c, points, colours[i], 1.8);
+        c.fillStyle = ink('--muted');
+        c.fillText(i ? '7444.37' : '7185.6', left + wide / 2, h - 3);
+      });
+    };
+    half(lock, (i, offset) => harmonic(area[i], offset), Math.max(harmonic(.03, 0), harmonic(area[0], 0)), false);
+    half(peaks, (i, offset) => area[i] * shape(offset), Math.max(.03, area[0]) * shape(0), true);
   }
 
   function tick(now) {
     queued = false;
     if (!visible || !drifting || held) return;
-    if (now - last > 32) {
+    if (now - last > 40) {
       clock += Math.min(60, now - last) / 1000;
       last = now;
       flames[0].x = -.2 + .2 * Math.cos(clock * .7);
@@ -258,6 +391,23 @@
     event.preventDefault();
     drifting = false;
     if (step) move(flames[picked], flames[picked].x + step[0], flames[picked].y + step[1]);
+  });
+  // A click on a beam or on its bar shows the signals of that beam.
+  let pressed = null;
+  scene.addEventListener('pointerdown', event => { pressed = held ? null : [event.clientX, event.clientY]; });
+  scene.addEventListener('click', event => {
+    if (!ready || !pressed || Math.hypot(event.clientX - pressed[0], event.clientY - pressed[1]) > 6) return;
+    const [x, y] = place(event);
+    const far = beams.map(beam => Math.abs(x * beam.nx + y * beam.ny - beam.shift));
+    chosen = far.indexOf(Math.min(...far));
+    draw();
+  });
+  signal.addEventListener('click', event => {
+    if (!ready) return;
+    const box = signal.getBoundingClientRect(), each = beams.length / VIEWS;
+    const view = Math.min(VIEWS - 1, Math.floor((event.clientY - box.top) / box.height * VIEWS));
+    chosen = view * each + Math.max(0, Math.min(each - 1, Math.floor((event.clientX - box.left - LEFT) / (box.width - LEFT) * each)));
+    draw();
   });
   choices.forEach(choice => choice.addEventListener('click', () => {
     choices.forEach(item => item.setAttribute('aria-pressed', String(item === choice)));
