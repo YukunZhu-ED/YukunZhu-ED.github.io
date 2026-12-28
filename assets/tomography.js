@@ -268,68 +268,101 @@
     readout.textContent = `${Math.round(wrong)} K`;
   }
 
-  // The four steps of the chosen beam. The modulation is drawn eight times slower than in the real system.
+  // The four steps of the chosen beam. The modulation is drawn far slower than in the real system.
   function chain(area, pick, ink, font) {
-    const colours = ['--one', '--two'].map(ink), SPEED = [23.5, 31.25];
-    const sweep = u => -SWEEP * Math.cos(Math.PI * u), wave = (i, u) => Math.cos(2 * Math.PI * SPEED[i] * u);
-    const trace = (c, points, colour, thick = 1.3) => {
+    const colours = ['--one', '--two'].map(ink), SPEED = [12, 16], NAMES = ['7185.6', '7444.37'];
+    const sweep = u => -SWEEP * Math.cos(Math.PI * u), turn = (i, u) => 2 * Math.PI * SPEED[i] * u;
+    const steps = (count, make) => Array.from({length: count + 1}, (_, n) => make(n / count));
+    const trace = (c, points, colour, thick, dash = []) => {
       c.strokeStyle = colour;
       c.lineWidth = thick;
       c.lineJoin = 'round';
+      c.setLineDash(dash);
       c.beginPath();
-      points.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y));
+      points.forEach(([x, y], n) => n ? c.lineTo(x, y) : c.moveTo(x, y));
       c.stroke();
+      c.setLineDash([]);
     };
-    const steps = (count, make) => Array.from({length: count + 1}, (_, i) => make(i / count));
+    const write = (c, text, x, y, colour, align = 'left', weight = 400) => {
+      c.font = `${weight} 12px ${font}`;
+      c.textAlign = align;
+      c.fillStyle = colour;
+      c.fillText(text, x, y);
+    };
+    const muted = ink('--muted'), strong = ink('--ink');
     // 1 Both lasers sweep slowly across their line and wobble quickly.
     {
-      const [c, w, h] = fit(drive);
+      const [c, w, h] = fit(drive), high = h - 20;
       [0, 1].forEach(i => {
-        const middle = h * (i ? .74 : .26);
-        c.fillStyle = ink('--line');
-        c.fillRect(0, middle, w, 1);
-        trace(c, steps(700, u => [u * w, middle - (sweep(u) + .5 * DEPTH * wave(i, u)) / (SWEEP + DEPTH) * h * .23]), colours[i]);
+        const middle = high * (i ? .77 : .29);
+        trace(c, [[0, middle], [w, middle]], muted, 1, [3, 4]);
+        write(c, `H₂O line ${NAMES[i]}`, w, middle + 15, muted, 'right');
+        trace(c, steps(600, u => [u * w, middle - (sweep(u) + .55 * DEPTH * Math.cos(turn(i, u))) / (SWEEP + DEPTH) * high * .24]), colours[i], 1.8);
+        write(c, `Laser ${i + 1}, ${i ? 250 : 188} kHz`, 0, middle - 12, colours[i], 'left', 600);
       });
+      write(c, 'time →', w, h - 3, muted, 'right');
     }
-    // 2 One detector sees the sum of both; its converter visits four beams in turn. The dip is drawn deeper than it is.
+    // 2 One detector sees the sum of both; the gap to the dashed line is the light the gas took away.
     {
-      const [c, w, h] = fit(light), slots = 7, high = h - slots - 8;
-      const value = u => [0, 1].reduce((sum, i) => {
-        const offset = sweep(u) + DEPTH * wave(i, u);
-        return sum + (1 + .2 * sweep(u) / SWEEP) * (1 + .07 * Math.sin(2 * Math.PI * SPEED[i] * u)) * Math.exp(-3.5 * area[i] * shape(offset)) / 2;
-      }, 0);
-      trace(c, steps(900, u => [u * w, high - Math.max(0, value(u) - .35) * 1.08 * (high - 4)]), ink('--pick'), 1.1);
-      for (let i = 0; i < 4; i++) {
-        c.fillStyle = ink(i === pick % 4 ? '--pick' : '--line');
-        c.fillRect(i * (w + 4) / 4, h - slots, (w - 12) / 4, slots);
+      const [c, w, h] = fit(light), box = 20, high = h - box - 34;
+      const value = (u, gas) => [0, 1].reduce((sum, i) => sum + (1 + .16 * sweep(u) / SWEEP) * (1 + .035 * Math.sin(turn(i, u)))
+        * Math.exp(-(gas ? 4 : 0) * area[i] * shape(sweep(u) + .5 * DEPTH * Math.cos(turn(i, u)))) / 2, 0);
+      const line = gas => steps(700, u => [u * w, high - Math.max(0, value(u, gas) - .3) / .95 * (high - 8)]);
+      const without = steps(60, u => [u * w, high - ((1 + .16 * sweep(u) / SWEEP) - .3) / .95 * (high - 8)]), got = line(true);
+      c.globalAlpha = .16;
+      c.fillStyle = ink('--pick');
+      c.beginPath();
+      without.forEach(([x, y], n) => n ? c.lineTo(x, y) : c.moveTo(x, y));
+      got.slice().reverse().forEach(([x, y]) => c.lineTo(x, y));
+      c.fill();
+      c.globalAlpha = 1;
+      trace(c, without, muted, 1.3, [4, 4]);
+      trace(c, got, ink('--pick'), 1.8);
+      write(c, 'without gas', 0, without[0][1] - 13, muted);
+      write(c, 'time →', w, high + 2, muted, 'right');
+      write(c, 'absorbed', w / 2, high + 2, ink('--pick'), 'center', 600);
+      // The converter reads four neighbouring beams in turn.
+      const first = pick - pick % 4, left = 100, wide = (w - left - 12) / 4;
+      write(c, 'DAQ reads beam', 0, h - 6, muted);
+      for (let n = 0; n < 4; n++) {
+        const on = first + n === pick, x = left + 4 + n * (wide + 3);
+        c.fillStyle = on ? ink('--pick') : ink('--line');
+        c.beginPath();
+        c.roundRect(x, h - box, wide - 1, box, 5);
+        c.fill();
+        write(c, String(first + n + 1), x + wide / 2, h - 6, on ? ink('--surface') : muted, 'center', on ? 700 : 400);
       }
     }
     // 3 and 4 The harmonics pull the two lines apart; the fit turns them into absorption peaks.
     const half = (canvas, make, top, filled) => {
-      const [c, w, h] = fit(canvas), base = h - 18, wide = (w - 14) / 2;
-      c.font = `400 11px ${font}`;
-      c.textAlign = 'center';
+      const [c, w, h] = fit(canvas), base = h - 22, wide = (w - 20) / 2;
       [0, 1].forEach(i => {
-        const left = i * (wide + 14), points = steps(80, u => [left + u * wide, base - Math.min(1, make(i, (2 * u - 1) * SWEEP) / top) * (base - 6)]);
-        c.fillStyle = ink('--line');
-        c.fillRect(left, base, wide, 1);
+        const left = i * (wide + 20), y = v => base - Math.min(1, v / top) * (base - 26);
+        const points = steps(160, u => [left + u * wide, y(make(i, (2 * u - 1) * SWEEP))]), peak = make(i, 0);
+        trace(c, [[left, base], [left + wide, base]], ink('--line'), 1);
         if (filled) {
-          c.globalAlpha = .28;
+          c.globalAlpha = .25;
           c.fillStyle = colours[i];
           c.beginPath();
           c.moveTo(left, base);
-          points.forEach(([x, y]) => c.lineTo(x, y));
+          points.forEach(([px, py]) => c.lineTo(px, py));
           c.lineTo(left + wide, base);
           c.fill();
           c.globalAlpha = 1;
         }
-        trace(c, points, colours[i], 1.8);
-        c.fillStyle = ink('--muted');
-        c.fillText(i ? '7444.37' : '7185.6', left + wide / 2, h - 3);
+        trace(c, points, colours[i], 2.4);
+        c.fillStyle = colours[i];
+        c.beginPath();
+        c.arc(left + wide / 2, y(peak), 4, 0, 2 * Math.PI);
+        c.fill();
+        write(c, filled ? `absorbance ${peak.toFixed(2)}` : `peak ${peak.toFixed(2)}`, left + wide / 2, y(peak) - 10, strong, 'center', 600);
+        write(c, `${NAMES[i]} cm⁻¹`, left + wide / 2, h - 5, colours[i], 'center', 600);
       });
     };
-    half(lock, (i, offset) => harmonic(area[i], offset), Math.max(harmonic(.03, 0), harmonic(area[0], 0)), false);
-    half(peaks, (i, offset) => area[i] * shape(offset), Math.max(.03, area[0]) * shape(0), true);
+    half(lock, (i, offset) => harmonic(area[i], offset), Math.max(harmonic(.02, 0), harmonic(area[0], 0)), false);
+    half(peaks, (i, offset) => area[i] * shape(offset), Math.max(.02, area[0]) * shape(0), true);
+    const ratio = area[1] / area[0];
+    section.querySelector('.tomo-ratio').textContent = `Here line 2 is ${ratio.toFixed(2)} times line 1, which means about ${Math.round(thermometer(ratio) / 10) * 10} K along this beam.`;
   }
 
   function tick(now) {

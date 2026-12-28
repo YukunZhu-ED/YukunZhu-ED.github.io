@@ -18,7 +18,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="images/icon/mobius.svg">
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/academic-glass.css?v=9f3fea64">
-  <link rel="stylesheet" href="assets/custom.css?v=a859895a">
+  <link rel="stylesheet" href="assets/custom.css?v=f202e788">
   <script defer src="assets/scholar.js?v=9dab6cbc"></script>
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('yz-theme') || 'dark'; } catch (_) {}
@@ -203,10 +203,10 @@
     <span class="tomo-error">Mean error <b>–</b></span></div>
   <h3 class="tomo-inside">Inside the <mark>highlighted beam</mark></h3>
   <ol class="tomo-chain">
-    <li><canvas role="img" aria-label="Wavelength of the two lasers during one sweep"></canvas><h4>Two modulated lasers</h4><p>Each sweeps across one H₂O line at 1 kHz while wobbling at 188 or 250 kHz.</p></li>
-    <li><canvas role="img" aria-label="Light received by the detector during one sweep"></canvas><h4>Detector and DAQ board</h4><p>One detector sees both lasers. Digitised at the sensor: each converter stream visits four beams in turn.</p></li>
-    <li><canvas role="img" aria-label="2f over 1f signals of the two lines"></canvas><h4>WMS-2f/1f</h4><p>Harmonics at each laser’s own frequency separate the two lines and reject noise.</p></li>
-    <li><canvas role="img" aria-label="Absorption peaks of the two lines"></canvas><h4>Absorption peaks</h4><p>Fitted at 7185.6 and 7444.37 cm⁻¹. Their ratio in every pixel gives the temperature.</p></li>
+    <li><h4>Sweep two lasers</h4><p>Each laser crosses one H₂O line slowly and wobbles fast, at its own frequency.</p><canvas role="img" aria-label="Wavelength of the two lasers against time, crossing the two water vapour lines"></canvas></li>
+    <li><h4>Record the light</h4><p>One detector sees both lasers. A DAQ board at the sensor digitises it, four beams in turn.</p><canvas role="img" aria-label="Light on the detector with and without gas, and the four beams read in turn"></canvas></li>
+    <li><h4>Extract WMS-2f/1f</h4><p>Listening at each laser’s own frequency separates the two lines and rejects noise.</p><canvas role="img" aria-label="2f over 1f signals of the two lines with their peak values"></canvas></li>
+    <li><h4>Recover the absorption peaks</h4><p class="tomo-ratio">The ratio of the two peaks gives the temperature.</p><canvas role="img" aria-label="Absorbance peaks of the two lines with their values"></canvas></li>
   </ol>
   <p class="tomo-note">A simplified simulation in your browser, not measured data. The sensor layout, H₂O lines and frequencies follow our <a href="https://doi.org/10.1109/TIM.2026.3764622" target="_blank" rel="noopener noreferrer">aircraft turbine study</a>, which records 250 frames per second with 128 beams.</p>
   </div>
@@ -1067,7 +1067,7 @@
   
   <script src="assets/academic-glass.js?v=a2d8ea8a"></script>
   <script src="assets/interact.js?v=e0459e0f"></script>
-  <script defer src="assets/tomography.js?v=b5ee3d47"></script>
+  <script defer src="assets/tomography.js?v=31b7fdfc"></script>
   <script defer src="assets/boiler.js?v=3cf9301a"></script>
 </body>
 </html>
