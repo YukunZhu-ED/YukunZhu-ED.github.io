@@ -18,7 +18,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="images/icon/mobius.svg">
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/academic-glass.css?v=9f3fea64">
-  <link rel="stylesheet" href="assets/custom.css?v=948f3eb3">
+  <link rel="stylesheet" href="assets/custom.css?v=5d87a283">
   <script defer src="assets/scholar.js?v=9dab6cbc"></script>
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('yz-theme') || 'dark'; } catch (_) {}
@@ -188,10 +188,11 @@
 <section id="demos" class="reading-section" aria-labelledby="demos-title">
   <h2 id="demos-title">Interactive Demos</h2>
   <div class="demo-box">
-    <div role="group" aria-label="Demo"><span>Demo</span><div><button type="button" data-demo="tomography" aria-pressed="true">Laser tomography</button><button type="button" data-demo="boiler" aria-pressed="false">Boiler optimization</button></div></div>
+    <div role="group" aria-label="Demo"><div><button type="button" data-demo="tomography" aria-pressed="true">Laser tomography</button><button type="button" data-demo="boiler" aria-pressed="false">Boiler oxygen</button><button type="button" data-demo="staging" aria-pressed="false">Air staging</button></div></div>
     <div role="group" aria-label="Number of laser beams" data-for="tomography"><span>Beams</span><div><button type="button" data-beams="32" aria-pressed="false">32</button><button type="button" data-beams="64" aria-pressed="false">64</button><button type="button" data-beams="128" aria-pressed="true">128</button></div></div>
     <div role="group" aria-label="Number of flames" data-for="tomography"><span>Flames</span><div><button type="button" data-flames="1" aria-pressed="false">1</button><button type="button" data-flames="2" aria-pressed="true">2</button><button type="button" data-flames="3" aria-pressed="false">3</button></div></div>
-    <div role="group" aria-label="Oxygen in the flue gas" data-for="boiler" hidden><span>Oxygen</span><div><button type="button" data-oxygen="2.1" aria-pressed="true">2.1%</button><button type="button" data-oxygen="2.6" aria-pressed="false">2.6%</button><button type="button" data-oxygen="3.2" aria-pressed="false">3.2%</button><button type="button" data-oxygen="3.7" aria-pressed="false">3.7%</button></div></div>
+    <div role="group" aria-label="Oxygen in the flue gas" data-for="boiler" hidden><span>Oxygen</span><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-oxygen="2.1" aria-pressed="true">2.1%</button><button type="button" data-oxygen="2.6" aria-pressed="false">2.6%</button><button type="button" data-oxygen="3.2" aria-pressed="false">3.2%</button><button type="button" data-oxygen="3.7" aria-pressed="false">3.7%</button></div></div>
+    <div role="group" aria-label="Generation of the optimizer" data-for="staging" hidden><span>Generation</span><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-generation="0" aria-pressed="false">0</button><button type="button" data-generation="1" aria-pressed="false">10</button><button type="button" data-generation="2" aria-pressed="false">50</button><button type="button" data-generation="3" aria-pressed="true">200</button></div></div>
   </div>
   <div id="tomography">
   <p class="tomo-lead">Drag a flame, or pick a beam to follow its signal from the laser to the temperature image.</p>
@@ -210,9 +211,9 @@
   <p class="tomo-note">Simplified simulation, not measured data; wobble slowed, absorption enlarged. Setup follows our <a href="https://doi.org/10.1109/TIM.2026.3764622" target="_blank" rel="noopener noreferrer">aircraft turbine study</a>.</p>
   </div>
   <div id="boiler" hidden>
-  <p class="tomo-lead">How much oxygen should a 660 MW boiler get? Drag the yellow line and compare two models with the hot-state tests.</p>
+  <p class="tomo-lead">How much oxygen should a 660 MW boiler get? Watch the sweep, or drag the yellow line yourself.</p>
   <div class="tomo-stage boiler-stage">
-    <figure><canvas role="img" aria-label="Schematic furnace: with less oxygen the flame is duller and more unburned CO leaves the boiler"></canvas><figcaption>Furnace, dots are unburned CO</figcaption></figure>
+    <figure><canvas role="img" aria-label="Schematic furnace: with less oxygen the flame is duller and more unburned CO leaves the boiler"></canvas><figcaption>Grey dots: unburned CO</figcaption></figure>
     <figure class="boiler-cost"><canvas tabindex="0" role="slider" aria-label="Oxygen in the flue gas" aria-valuemin="2" aria-valuemax="3.7"></canvas><figcaption>Total heat loss, % of heat input</figcaption></figure>
     <table><caption>At your setting</caption><thead><tr><td>Heat loss, %</td><th scope="col">Tests</th><th scope="col" class="is-one">Fused</th><th scope="col" class="is-two">Data</th></tr></thead><tbody><tr><th scope="row">Flue gas</th><td data-cell="q2-test"></td><td data-cell="q2-fused"></td><td data-cell="q2-data"></td></tr><tr><th scope="row">CO</th><td data-cell="q3-test"></td><td data-cell="q3-fused"></td><td data-cell="q3-data"></td></tr><tr><th scope="row">Carbon</th><td data-cell="q4-test"></td><td data-cell="q4-fused"></td><td data-cell="q4-data"></td></tr><tr><th scope="row">Total</th><td data-cell="total-test"></td><td data-cell="total-fused"></td><td data-cell="total-data"></td></tr></tbody></table>
   </div>
@@ -225,6 +226,23 @@
     <div class="boiler-end"><h3>What the optimizer does</h3><p><b class="is-two">Data only:</b> more air seems useless, so it stops at 2.77%.</p><p><b class="is-one">With mechanism:</b> CO must fall as oxygen rises, so it goes to 3.96%.</p></div>
   </div>
   <p class="tomo-note">Points are from our <a href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer">Energy 2024 paper</a>; lines interpolated, furnace schematic. Compare trends, not levels.</p>
+  </div>
+  <div id="staging" hidden>
+  <p class="tomo-lead">Where should the air enter? Watch two optimizers search, one of them without prior knowledge.</p>
+  <div class="tomo-stage boiler-stage">
+    <figure><canvas role="img" aria-label="Schematic furnace with air entering at the burners and, above them, as overfire air"></canvas><figcaption>Air found with mechanism</figcaption></figure>
+    <figure><canvas role="img" aria-label="Boiler efficiency against NOx for the solutions of both optimizers"></canvas><figcaption>Solutions: boiler efficiency, %</figcaption></figure>
+    <table><caption>Middle 90% of solutions</caption><thead><tr><td>Opening, %</td><th scope="col" class="is-one">Fused</th><th scope="col" class="is-two">Data</th></tr></thead><tbody><tr><th scope="row">SOFA</th><td data-range="sofa-fused"></td><td data-range="sofa-data"></td></tr><tr><th scope="row">CCOFA</th><td data-range="ccofa-fused"></td><td data-range="ccofa-data"></td></tr><tr><th scope="row">Secondary air</th><td data-range="secondary-fused"></td><td data-range="secondary-data"></td></tr></tbody></table>
+  </div>
+  <ul class="boiler-key"><li class="k-one">Data + mechanism (FM-SVR)</li><li class="k-two">Data only (LS-SVR)</li></ul>
+  <p class="boiler-verdict" aria-live="polite"></p>
+  <div class="boiler-why">
+    <figure><canvas role="img" aria-label="Distribution of the SOFA damper opening"></canvas><figcaption>SOFA damper, %</figcaption><p>Separated overfire air</p></figure>
+    <figure><canvas role="img" aria-label="Distribution of the CCOFA damper opening"></canvas><figcaption>CCOFA damper, %</figcaption><p>Close-coupled overfire air</p></figure>
+    <figure><canvas role="img" aria-label="Distribution of the secondary air damper opening"></canvas><figcaption>Secondary damper, %</figcaption><p>Air at the burners</p></figure>
+    <div class="boiler-end"><h3>That is staged combustion</h3><p><b class="is-one">With mechanism:</b> overfire air opens wide, about 60–100%; burner air stays near 30–35%.</p><p><b class="is-two">Data only:</b> no clear setting.</p></div>
+  </div>
+  <p class="tomo-note">Redrawn from our <a href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer">Energy 2024 paper</a> (Figs. 13 and 16); motion between generations and the furnace are schematic.</p>
   </div>
 </section>
 <section class="reading-section" id="research-heading">
@@ -1080,6 +1098,6 @@
   <script src="assets/academic-glass.js?v=a2d8ea8a"></script>
   <script src="assets/interact.js?v=e0459e0f"></script>
   <script defer src="assets/tomography.js?v=2bab3a4e"></script>
-  <script defer src="assets/boiler.js?v=687a5c3d"></script>
+  <script defer src="assets/boiler.js?v=6f57e33e"></script>
 </body>
 </html>

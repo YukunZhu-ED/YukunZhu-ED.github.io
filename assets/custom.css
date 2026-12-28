@@ -317,7 +317,7 @@ body .reading-progress {transform:translateX(-100%);background:linear-gradient(t
 #academic-content #demos {scroll-margin-top:72px}
 [data-theme=dark] #demos {--one:#8fc3ea;--two:#f0a35a;--pick:#ffe27a}
 /* A direct link to one demo keeps the chooser in view. */
-#tomography,#boiler {scroll-margin-top:172px}
+#tomography,#boiler,#staging {scroll-margin-top:172px}
 #demos p {margin:0;font:400 14px/1.5 var(--site-font);color:var(--secondary)}
 #demos .tomo-lead {margin-top:10px;font-size:15px}
 #demos .tomo-note {margin-top:10px;font-size:12.5px;color:var(--muted)}
@@ -434,6 +434,20 @@ body .reading-progress {transform:translateX(-100%);background:linear-gradient(t
   #tagFilter .tag-btn {flex:none}
   .tag-status {flex:none;padding-left:8px}
 }
+
+/* Boiler demo in motion: play button, and bars behind the numbers. */
+.demo-box [data-auto] i {display:inline-block;width:0;height:0;margin-right:6px;border:solid transparent;border-width:4.5px 0 4.5px 8px;border-left-color:currentColor;vertical-align:0}
+.demo-box [data-auto][aria-pressed=true] i {width:3px;height:9px;border:solid currentColor;border-width:0 3px;vertical-align:-1px}
+.boiler-stage td[data-cell] {--tint:var(--ink);padding-left:8px;background:linear-gradient(color-mix(in srgb,var(--tint) 75%,transparent) 0 0) right bottom/calc(var(--w,0)*100%) 2px no-repeat content-box}
+#staging .boiler-stage tbody tr:last-child td {font-weight:500}
+#staging .boiler-stage tbody tr:last-child th {font-weight:400;color:var(--secondary)}
+.boiler-stage td[data-cell$=fused] {--tint:var(--one)}
+.boiler-stage td[data-cell$=data] {--tint:var(--two)}
+
+.demo-box {column-gap:18px;padding-inline:14px}
+.demo-box>div {gap:8px}
+.demo-box>div>div {gap:5px}
+#demos .demo-box button {padding-inline:9px}
 
 /* Competitions fold by year; the closed line keeps the count and the medals in view. */
 .award-year {border-bottom:1px solid var(--line)}
