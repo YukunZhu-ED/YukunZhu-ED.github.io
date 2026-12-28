@@ -1,6 +1,7 @@
 // Steps 2 and 3 of the laser demo, after 10.1109/TIM.2026.3764622.
 // Step 2, "spectrum": one pixel of gas, simulated. The same noisy absorption spectra (two H2O lines, 51 samples each) are read
 // in two ways: as two areas whose ratio gives the temperature, and by one fit to all 102 samples, as the paper does.
+// The picture is scaled to the left peak, so that only the right one seems to change with the temperature.
 // Step 3, "apu": the start of a Honeywell 131-9A auxiliary power unit. Curves traced from Fig. 8h-i every half second, with the
 // two values given in the text (614 K at 12.04 s, 912 K at 14.04 s); temperature maps read back from the colours of Figs. 8a-g
 // and 9b, d on a grid of 24 x 24. Between the published maps the picture is interpolated.
@@ -8,16 +9,55 @@
   'use strict';
   const box = document.getElementById('demos'), still = matchMedia('(prefers-reduced-motion: reduce)');
   if (!box) return;
-  function fit(canvas) {
-    const area = canvas.getBoundingClientRect(), scale = Math.min(2, devicePixelRatio || 1);
-    const width = Math.round(area.width * scale), height = Math.round(area.height * scale);
-    if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
-    const c = canvas.getContext('2d');
-    c.setTransform(scale, 0, 0, scale, 0, 0);
-    c.clearRect(0, 0, area.width, area.height);
-    return [c, area.width, area.height];
+  // Sizes, colours and still layers are kept until the panel is resized or the theme changes; looking them up in every
+  // frame would make the browser lay out the page each time.
+  let sizes = new Map(), inks = new Map(), layers = new Map();
+  const forget = () => { sizes = new Map(); inks = new Map(); layers = new Map(); };
+  const SCALE = Math.min(2, devicePixelRatio || 1);
+  function size(canvas) {
+    if (!sizes.has(canvas)) {
+      const w = canvas.clientWidth, h = canvas.clientHeight;
+      canvas.width = Math.round(w * SCALE);
+      canvas.height = Math.round(h * SCALE);
+      sizes.set(canvas, [canvas.getContext('2d'), w, h]);
+    }
+    return sizes.get(canvas);
   }
-  const inker = panel => { const style = getComputedStyle(panel), ink = name => style.getPropertyValue(name).trim(); ink.font = style.fontFamily; return ink; };
+  function fit(canvas) {
+    const [c, w, h] = size(canvas);
+    c.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+    c.clearRect(0, 0, w, h);
+    return [c, w, h];
+  }
+  // A drawing that does not move: made once, then copied
+  function layer(canvas, name, make) {
+    const key = canvas, kept = layers.get(key) ?? layers.set(key, {}).get(key), [, w, h] = size(canvas);
+    if (!kept[name]) {
+      const own = document.createElement('canvas');
+      own.width = Math.max(1, Math.round(w * SCALE));
+      own.height = Math.max(1, Math.round(h * SCALE));
+      const c = own.getContext('2d');
+      c.setTransform(SCALE, 0, 0, SCALE, 0, 0);
+      make(c, w, h);
+      kept[name] = own;
+    }
+    return kept[name];
+  }
+  const inker = panel => {
+    if (!inks.has(panel)) {
+      const style = getComputedStyle(panel), known = {}, ink = name => known[name] ??= style.getPropertyValue(name).trim();
+      ink.font = style.fontFamily;
+      inks.set(panel, ink);
+    }
+    return inks.get(panel);
+  };
+  // Words change a few times a second at most
+  const spoken = new Map();
+  function speak(now, items, hurry) {
+    if (!hurry && now - (spoken.get(items[0][0]) ?? -1e9) < 220) return;
+    spoken.set(items[0][0], now);
+    items.forEach(([element, text]) => { if (element.textContent !== text) element.textContent = text; });
+  }
   const write = (c, ink, text, x, y, colour, align = 'left', weight = 400, size = 11) => { c.font = `${weight} ${size}px ${ink.font}`; c.textAlign = align; c.fillStyle = ink(colour); c.fillText(text, x, y); };
   const path = (c, points, colour, thick, dash = []) => { c.beginPath(); points.forEach(([x, y], n) => n ? c.lineTo(x, y) : c.moveTo(x, y)); c.setLineDash(dash); c.strokeStyle = colour; c.lineWidth = thick; c.lineJoin = 'round'; c.stroke(); c.setLineDash([]); };
   const disc = (c, x, y, r, fill) => { c.beginPath(); c.arc(x, y, r, 0, 2 * Math.PI); c.fillStyle = fill; c.fill(); };
@@ -27,13 +67,15 @@
     const tick = now => {
       queued = false;
       if (!seen || still.matches || !panel.offsetWidth) return;
-      if (now - before > 30) { const step = Math.min(.25, (now - before) / 1000); before = now; frame(now, step); }
+      const step = Math.min(.1, (now - before) / 1000);
+      before = now;
+      frame(now, step);
       run();
     };
     const run = () => { if (!queued && seen && !still.matches && panel.offsetWidth) { queued = true; requestAnimationFrame(tick); } };
     const redraw = () => { if (panel.offsetWidth) frame(performance.now(), 0); run(); };
-    new ResizeObserver(redraw).observe(panel);
-    new MutationObserver(redraw).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
+    new ResizeObserver(() => { forget(); redraw(); }).observe(panel);
+    new MutationObserver(() => { forget(); redraw(); }).observe(document.documentElement, {attributes: true, attributeFilter: ['data-theme']});
     new IntersectionObserver(entries => { seen = entries[entries.length - 1].isIntersecting; run(); }).observe(panel);
     return redraw;
   }
@@ -41,7 +83,7 @@
   // ------------------------------------------------ two areas or the whole spectrum
   const spectrum = document.getElementById('spectrum');
   if (spectrum) {
-    const [ratioChart, fitChart, trail, bars] = spectrum.querySelectorAll('canvas'), verdict = spectrum.querySelector('.boiler-verdict'), big = spectrum.querySelector('.big-number');
+    const [light, tubes, trail, bars] = spectrum.querySelectorAll('canvas'), verdict = spectrum.querySelector('.boiler-verdict'), big = spectrum.querySelector('.big-number');
     const LINES = [{nu: 7185.6, strength: .0197, energy: 1045, wide: .045}, {nu: 7444.37, strength: .0011, energy: 1790, wide: .035}]; // rounded
     const P = 51, OFF = Array.from({length: P}, (_, i) => -.3 + .6 * i / (P - 1)), WATER = .035 * 25, WHITE = .01, FLOW = [0, .01, .02];
     const strength = (line, t) => line.strength * (296 / t) ** 2.5 * Math.exp(-1.4388 * line.energy * (1 / t - 1 / 296));
@@ -76,55 +118,94 @@
       seed = kept;
       return sums.map(v => Math.sqrt(v / 300));
     })();
-    const KEEP = 90, history = [];
-    let flow = 1, clock = 0, wait = 0, shot = null;
-    const next = () => { shot = shoot(760 + 130 * Math.sin(clock * .45), flow); history.push(shot); if (history.length > KEEP) history.shift(); };
-    const buttons = [...box.querySelectorAll('[data-flow]')];
+    const KEEP = 90, BEAT = .24, LOW = 400, HIGH = 1100, history = [];
+    let flow = 1, clock = 0, wait = 0, shot = null, last = null, gas = 780, playing = !still.matches;
+    const next = () => { last = shot; shot = shoot(gas, flow); history.push(shot); if (history.length > KEEP) history.shift(); };
+    const wander = () => { gas = 760 + 270 * Math.sin(clock * .5); };
+    const player = box.querySelector('[data-for=spectrum] [data-auto]'), buttons = [...box.querySelectorAll('[data-flow]')];
+    const show = {two: 780, whole: 780};
     function drawSpectrum(now, step) {
-      if (!shot) for (let n = 0; n < KEEP; n++) { clock += .22; next(); }
-      clock += step;
+      while (history.length < KEEP) { if (playing) { clock += BEAT; wander(); } next(); }
+      if (playing) { clock += step; wander(); }
       wait += step;
-      if (wait > .22) { wait = 0; next(); }
-      const ink = inker(spectrum), [e2, e1] = errors(flow);
-      [ratioChart, fitChart].forEach((canvas, kind) => {
-        const [c, w, h] = fit(canvas), base = h - 24, half = (w - 22) / 2, colour = ink(kind ? '--one' : '--two');
+      if (wait > BEAT) { wait = 0; next(); }
+      const ink = inker(spectrum), [e2, e1] = errors(flow), mix = still.matches || !last ? 1 : Math.min(1, wait / BEAT * 1.6), ease = step ? Math.min(1, step * 9) : 1;
+      show.two += (shot.two - show.two) * ease;
+      show.whole += (shot.whole - show.whole) * ease;
+      const between = (a, b) => a + (b - a) * mix, from = last ?? shot;
+      {
+        // The two peaks: dots are the light, orange the areas, blue the fitted curve
+        const [c, w, h] = fit(light), base = h - 22, half = (w - 26) / 2, unit = s => Math.max(...s.line.slice(0, P)), one = unit(shot), other = unit(from);
         [0, 1].forEach(i => {
-          const left = i * (half + 22), top = Math.max(...BOOK[96].slice(i * P, i * P + P)) * WATER * 1.22, y = v => base - Math.max(-.12, Math.min(1.05, v / top)) * (base - 30), x = n => left + n / (P - 1) * half;
-          const points = shot.seen.slice(i * P, i * P + P).map((v, n) => [x(n), y(v)]);
+          const left = i * (half + 26), x = n => left + n / (P - 1) * half, y = v => base - Math.max(-.09, Math.min(1.16, v)) * (base - 26) / 1.16;
+          const at = (list, n) => y(between(from[list][i * P + n] / other, shot[list][i * P + n] / one)), dots = OFF.map((_, n) => [x(n), at('seen', n)]);
+          c.beginPath();
+          c.moveTo(left, base);
+          dots.forEach(([a, b]) => c.lineTo(a, b));
+          c.lineTo(left + half, base);
+          c.closePath();
+          c.globalAlpha = .38;
+          c.fillStyle = ink('--two');
+          c.fill();
+          c.globalAlpha = 1;
           c.fillStyle = ink('--line');
           c.fillRect(left, base, half, 1);
-          if (kind) path(c, shot.line.slice(i * P, i * P + P).map((v, n) => [x(n), y(v)]), colour, 3);
-          else {
-            c.beginPath();
-            c.moveTo(left, base);
-            points.forEach(([a, b]) => c.lineTo(a, b));
-            c.lineTo(left + half, base);
-            c.closePath();
-            c.globalAlpha = .55;
-            c.fillStyle = colour;
-            c.fill();
-            c.globalAlpha = 1;
-            write(c, ink, `area ${(shot.area[i] * 1000).toFixed(1)}`, left + half * .74, base - (base - 30) * .55, '--ink', 'center', 700, 12);
+          path(c, OFF.map((_, n) => [x(n), at('line', n)]), ink('--one'), 3);
+          c.beginPath();
+          dots.forEach(([a, b]) => { c.moveTo(a + 1.9, b); c.arc(a, b, 1.9, 0, 2 * Math.PI); });
+          c.fillStyle = ink('--ink');
+          c.fill();
+          if (i) {
+            // An arrow for what the heat does to the right peak
+            const top = at('line', (P - 1) / 2), px = left + half * .7;
+            path(c, [[left + half / 2 + 10, top], [px + 34, top]], ink('--pick'), 1.6, [4, 3]);
+            path(c, [[px + 14, base], [px + 14, top + 2]], ink('--pick'), 2);
+            path(c, [[px + 9, top + 9], [px + 14, top + 2], [px + 19, top + 9]], ink('--pick'), 2);
+            write(c, ink, 'hotter ↑', px + 14, top - 8, '--pick', 'center', 700, 12);
           }
-          points.forEach(([a, b]) => disc(c, a, b, kind ? 1.9 : 1.2, ink('--ink')));
-          write(c, ink, `${LINES[i].nu} cm⁻¹`, left + half / 2, h - 7, '--muted', 'center');
+          write(c, ink, i ? 'right peak' : 'left peak', left + half / 2, h - 5, '--muted', 'center', 600);
         });
-        write(c, ink, kind ? '102 points' : '2 numbers', 0, 14, kind ? '--one' : '--two', 'left', 700, 13);
-        write(c, ink, `${Math.round((kind ? shot.whole : shot.two) / 5) * 5} K`, w, 16, kind ? '--one' : '--two', 'right', 700, 17);
-      });
+      }
       {
-        const [c, w, h] = fit(trail), left = 34, x = n => left + n / (KEEP - 1) * (w - left - 6), y = t => 5 + (1100 - Math.max(400, Math.min(1100, t))) / 700 * (h - 11);
-        [500, 750, 1000].forEach(t => { c.fillStyle = ink('--line'); c.fillRect(left, y(t), w - left, 1); write(c, ink, String(t), left - 6, y(t) + 4, '--muted', 'right'); });
+        // Three thermometers with one scale: the gas, and what each method makes of it
+        const [c, w, h] = fit(tubes), top = 40, floor = h - 24, y = t => floor - (Math.max(LOW, Math.min(HIGH, t)) - LOW) / (HIGH - LOW) * (floor - top), wide = Math.min(26, w * .1);
+        [[gas, '--pick', 'Gas'], [show.two, '--two', 'Two-colour'], [show.whole, '--one', 'Multi-line']].forEach(([t, colour, name], n) => {
+          const x = w * (n + .5) / 3;
+          c.beginPath();
+          c.roundRect(x - wide / 2, top - 6, wide, floor - top + 12, wide / 2);
+          c.fillStyle = ink('--line');
+          c.fill();
+          c.save();
+          c.clip();
+          c.fillStyle = ink(colour);
+          c.fillRect(x - wide / 2, y(t), wide, h);
+          c.restore();
+          write(c, ink, `${Math.round(t / 5) * 5} K`, x, 14, colour, 'center', 700, 15);
+          const off = Math.round(Math.abs(t - gas) / 5) * 5;
+          write(c, ink, n ? `${off} K off` : 'drag me', x, 28, '--muted', 'center', n ? 600 : 400);
+          write(c, ink, name, x, h - 5, '--ink', 'center', 600, 12);
+        });
+        path(c, [[w / 6 - wide / 2 - 6, y(gas)], [w - 6, y(gas)]], ink('--pick'), 1.6, [5, 4]);
+        disc(c, w / 6, y(gas), wide * .62, ink('--pick'));
+        c.strokeStyle = ink('--ink');
+        c.lineWidth = 2;
+        c.stroke();
+      }
+      {
+        const [c, w, h] = fit(trail), left = 34, slide = mix < 1 ? 1 - mix : 0, x = n => left + (n + slide) / (KEEP - 1) * (w - left - 6), y = t => 5 + (1200 - Math.max(400, Math.min(1200, t))) / 800 * (h - 11);
+        c.drawImage(layer(trail, 'grid', c => [500, 800, 1100].forEach(t => { c.fillStyle = ink('--line'); c.fillRect(left, y(t), w - left, 1); write(c, ink, String(t), left - 6, y(t) + 4, '--muted', 'right'); })), 0, 0, w, h);
+        c.save();
+        c.beginPath();
+        c.rect(left, 0, w - left, h);
+        c.clip();
         path(c, history.map((s, n) => [x(n), y(s.two)]), ink('--two'), 1.5);
         path(c, history.map((s, n) => [x(n), y(s.whole)]), ink('--one'), 2.4);
-        path(c, history.map((s, n) => [x(n), y(s.t)]), ink('--ink'), 1.5, [5, 4]);
-        const n = history.length - 1;
-        disc(c, x(n), y(shot.two), 4, ink('--two'));
-        disc(c, x(n), y(shot.whole), 4, ink('--one'));
+        path(c, history.map((s, n) => [x(n), y(s.t)]), ink('--pick'), 1.6, [5, 4]);
+        c.restore();
       }
       {
         const [c, w, h] = fit(bars), wide = Math.min(54, w * .26), floor = h - 16, tall = floor - 20, most = Math.max(...FLOW.map((_, n) => errors(n)[0]));
-        [[e2, '--two', 'Two areas'], [e1, '--one', 'Spectrum']].forEach(([e, colour, name], n) => {
+        [[e2, '--two', 'Two-colour'], [e1, '--one', 'Multi-line']].forEach(([e, colour, name], n) => {
           const x = w * (n ? .72 : .28), high = Math.max(2, e / most * tall);
           c.fillStyle = ink(colour);
           c.beginPath();
@@ -134,13 +215,24 @@
           write(c, ink, name, x, h - 2, colour, 'center', 600);
         });
       }
-      big.textContent = `${(e2 / e1).toFixed(1)}×`;
-      const off = v => `${Math.round(Math.abs(v - shot.t))} K off`;
-      verdict.textContent = `Gas at ${Math.round(shot.t)} K: two areas are ${off(shot.two)}, the whole spectrum is ${off(shot.whole)}.`;
-      buttons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.flow) === flow)));
+      const round = v => Math.round(v / 5) * 5;
+      speak(now, [[verdict, `The gas is at ${round(gas)} K. Two-colour says ${round(show.two)} K, multi-line says ${round(show.whole)} K.`], [big, `${(e2 / e1).toFixed(1)}×`]], !step);
+      if (!step) {
+        player.setAttribute('aria-pressed', String(playing));
+        buttons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.flow) === flow)));
+        tubes.setAttribute('aria-valuenow', String(round(gas)));
+      }
     }
     const redraw = live(spectrum, drawSpectrum);
-    buttons.forEach(button => button.addEventListener('click', () => { flow = Number(button.dataset.flow); history.length = 0; shot = null; redraw(); }));
+    const heat = t => { playing = false; gas = Math.max(LOW, Math.min(HIGH, t)); if (still.matches) next(); redraw(); };
+    buttons.forEach(button => button.addEventListener('click', () => { flow = Number(button.dataset.flow); next(); redraw(); }));
+    player.addEventListener('click', () => { playing = !playing; redraw(); });
+    let pulling = false;
+    const point = event => { const area = tubes.getBoundingClientRect(); return HIGH - (event.clientY - area.top - 40) / (area.height - 64) * (HIGH - LOW); };
+    tubes.addEventListener('pointerdown', event => { if (event.button) return; pulling = true; try { tubes.setPointerCapture(event.pointerId); } catch (_) {} heat(point(event)); });
+    tubes.addEventListener('pointermove', event => { if (pulling) heat(point(event)); });
+    ['pointerup', 'pointercancel'].forEach(kind => tubes.addEventListener(kind, () => { pulling = false; }));
+    tubes.addEventListener('keydown', event => { const by = {ArrowLeft: -20, ArrowDown: -20, ArrowRight: 20, ArrowUp: 20}[event.key]; if (by) { event.preventDefault(); heat(gas + by); } });
   }
 
   // ------------------------------------------------ the engine
@@ -162,15 +254,16 @@
   const KEYS = [[0, 0], [10, 0], [12.04, 1], [14.04, 2], [22.3, 3], [33, 4], [33.42, 5], [36.92, 6], [52.5, 7], [131.9, 7], [144, 8], [168.5, 8]]; // time, map
   const [map, chart, engine, ready, full, late] = apu.querySelectorAll('canvas'), line = apu.querySelector('.boiler-verdict'), END = 168;
   const STOPS = [[9, 13, 20], [52, 20, 82], [142, 36, 92], [222, 82, 48], [250, 168, 52], [255, 244, 194]];
-  const colour = t => { const at = Math.max(0, Math.min(.9999, (t - 300) / 600)) * (STOPS.length - 1), k = Math.floor(at); return STOPS[k].map((v, n) => Math.round(v + (STOPS[k + 1][n] - v) * (at - k))); };
+  const SHADES = Array.from({length: 256}, (_, i) => { const at = i / 255.01 * (STOPS.length - 1), k = Math.floor(at); return STOPS[k].map((v, n) => Math.round(v + (STOPS[k + 1][n] - v) * (at - k))); });
+  const WORDS = Uint32Array.from(SHADES, ([r, g, b]) => (255 << 24 | b << 16 | g << 8 | r) >>> 0), shade = t => Math.max(0, Math.min(255, Math.round((t - 300) / 600 * 255))), colour = t => SHADES[shade(t)];
   const small = document.createElement('canvas'), pen = small.getContext('2d');
   small.width = small.height = GRID;
-  const pixels = pen.createImageData(GRID, GRID);
+  const pixels = pen.createImageData(GRID, GRID), cells = new Uint32Array(pixels.data.buffer);
   const read = (list, t) => { const at = Math.max(0, Math.min(list.length - 1.001, t * 2)), k = Math.floor(at); return list[k] + (list[k + 1] - list[k]) * (at - k); };
   const stage = t => t < 14.1 ? 'Ignition' : t < 52.5 ? 'Acceleration' : t < 132 ? 'Ready to load' : 'Full load';
   function picture(canvas, ink, field, probe) {
     const [c, w, h] = fit(canvas), side = Math.min(w, h), left = (w - side) / 2, top = (h - side) / 2;
-    field.forEach((t, p) => pixels.data.set([...colour(t), 255], p * 4));
+    for (let p = 0; p < cells.length; p++) cells[p] = WORDS[shade(field[p])];
     pen.putImageData(pixels, 0, 0);
     c.save();
     c.beginPath();
@@ -180,15 +273,16 @@
     c.drawImage(small, left, top, side, side);
     if (probe !== undefined) {
       // The laser beams, and the thermocouple in the colour of what it reads
-      c.strokeStyle = 'rgba(150,208,255,.16)';
-      c.lineWidth = 1;
-      for (let view = 0; view < 4; view++) for (let n = -7; n <= 7; n++) {
-        const a = view * Math.PI / 4, s = n / 7 * side * .47, x = left + side / 2 - s * Math.sin(a), y = top + side / 2 + s * Math.cos(a);
+      c.drawImage(layer(canvas, 'beams', c => {
+        c.strokeStyle = 'rgba(150,208,255,.16)';
         c.beginPath();
-        c.moveTo(x - side * Math.cos(a), y - side * Math.sin(a));
-        c.lineTo(x + side * Math.cos(a), y + side * Math.sin(a));
+        for (let view = 0; view < 4; view++) for (let n = -7; n <= 7; n++) {
+          const a = view * Math.PI / 4, s = n / 7 * side * .47, x = left + side / 2 - s * Math.sin(a), y = top + side / 2 + s * Math.cos(a);
+          c.moveTo(x - side * Math.cos(a), y - side * Math.sin(a));
+          c.lineTo(x + side * Math.cos(a), y + side * Math.sin(a));
+        }
         c.stroke();
-      }
+      }), 0, 0, w, h);
       const x = left + side * .46, y = top + side * .51;
       disc(c, x, y, Math.max(9, side * .07), `rgb(${colour(probe).join()})`);
       c.strokeStyle = '#fff';
@@ -197,9 +291,11 @@
     }
     c.restore();
   }
-  let at = 14, playing = !still.matches, clock = 0, spin = 0;
-  // The start is played slowly, with a stop where the thermocouple is furthest behind; the steady hours pass quickly.
-  const TOUR = [[0, 7], [2.4, 14], [5.4, 14], [10, 33], [12.2, 53], [14, 131], [17, 150], [18, END], [20, END]];
+  let at = 14, playing = !still.matches, clock = 0, spin = 0, calm = null;
+  // The start is played slowly, slowest where the thermocouple is furthest behind, but it never stands still.
+  const TOUR = [[0, 6], [1.2, 10], [3.6, 14], [6.4, 17], [10, 33], [13, 54], [15, 132], [18, 150], [19.5, END]];
+  // The first minute takes most of the time axis, since everything happens there.
+  const MINUTE = .66, share = t => t < 60 ? t / 60 * MINUTE : MINUTE + (t - 60) / (END - 60) * (1 - MINUTE), moment = u => u < MINUTE ? u / MINUTE * 60 : 60 + (u - MINUTE) / (1 - MINUTE) * (END - 60);
   const tour = s => { const k = Math.max(1, TOUR.findIndex(([when]) => when >= s)), [a, from] = TOUR[k - 1], [b, to] = TOUR[k]; return from + (to - from) * (s - a) / (b - a); };
   const player = box.querySelector('[data-for=apu] [data-auto]'), jumps = [...box.querySelectorAll('[data-second]')];
   const blend = new Float32Array(GRID * GRID), LEFT = 34;
@@ -211,32 +307,41 @@
     for (let p = 0; p < blend.length; p++) blend[p] = MAPS[m][p] + (MAPS[n][p] - MAPS[m][p]) * f;
     picture(map, ink, blend, tc);
     {
-      const [c, w, h] = fit(chart), floor = h - 18, top = 18, x = t => LEFT + t / END * (w - LEFT - 6), y = v => floor - (v - 270) / 670 * (floor - top);
-      [300, 500, 700, 900].forEach(v => { c.fillStyle = ink('--line'); c.fillRect(LEFT, y(v), w - LEFT - 6, 1); write(c, ink, String(v), LEFT - 6, y(v) + 4, '--muted', 'right'); });
-      [[14.1, 52.5, 'Acceleration'], [52.5, 132, 'Ready to load'], [132, END, 'Full load']].forEach(([from, to, name]) => {
-        path(c, [[x(from), top - 4], [x(from), floor]], ink('--line'), 1, [3, 4]);
-        write(c, ink, name, x((from + to) / 2), 10, at >= from && at < to ? '--ink' : '--muted', 'center', 600);
+      // Both curves are drawn once; the moving part only uncovers them.
+      const [c, w, h] = fit(chart), floor = h - 18, top = 18, x = t => LEFT + share(t) * (w - LEFT - 6), y = v => floor - (v - 270) / 670 * (floor - top), all = list => list.map((v, i) => [x(i / 2), y(v)]);
+      const under = layer(chart, 'under', c => {
+        [300, 500, 700, 900].forEach(v => { c.fillStyle = ink('--line'); c.fillRect(LEFT, y(v), w - LEFT - 6, 1); write(c, ink, String(v), LEFT - 6, y(v) + 4, '--muted', 'right'); });
+        [[0, 14.1, 'Ignition'], [14.1, 52.5, 'Acceleration'], [52.5, 132, 'Ready to load'], [132, END, 'Full load']].forEach(([from, to, name]) => {
+          if (from) path(c, [[x(from), top - 4], [x(from), floor]], ink('--line'), 1, [3, 4]);
+          write(c, ink, name, x(from) + (x(to) - x(from)) / 2, 10, '--muted', 'center', 600);
+        });
+        [0, 20, 40, 60, 100, 150].forEach(t => write(c, ink, t ? String(t) : '0 s', Math.max(LEFT + 6, x(t)), h - 4, '--muted', 'center'));
+        c.globalAlpha = .35;
+        path(c, all(LASER), ink('--muted'), 1);
       });
-      // What the thermocouple missed
+      const over = layer(chart, 'over', c => {
+        c.beginPath();
+        LASER.forEach((v, i) => i ? c.lineTo(x(i / 2), y(v)) : c.moveTo(x(0), y(v)));
+        for (let i = LASER.length - 1; i >= 0; i--) c.lineTo(x(i / 2), y(Math.min(LASER[i], TC[i])));
+        c.closePath();
+        c.globalAlpha = .3;
+        c.fillStyle = ink('--pick');
+        c.fill();
+        c.globalAlpha = 1;
+        path(c, all(LASER), ink('--one'), 2.2);
+        path(c, all(TC), ink('--two'), 2.2, [6, 4]);
+      });
+      c.drawImage(under, 0, 0, w, h);
+      c.save();
       c.beginPath();
-      const upTo = Math.floor(at * 2);
-      for (let i = 0; i <= upTo; i++) i ? c.lineTo(x(i / 2), y(LASER[i])) : c.moveTo(x(0), y(LASER[0]));
-      for (let i = upTo; i >= 0; i--) c.lineTo(x(i / 2), y(Math.min(LASER[i], TC[i])));
-      c.closePath();
-      c.globalAlpha = .3;
-      c.fillStyle = ink('--pick');
-      c.fill();
-      c.globalAlpha = .35;
-      const all = list => list.map((v, i) => [x(i / 2), y(v)]);
-      path(c, all(LASER), ink('--muted'), 1);
-      c.globalAlpha = 1;
-      path(c, all(LASER).slice(0, upTo + 1), ink('--one'), 2.2);
-      path(c, all(TC).slice(0, upTo + 1), ink('--two'), 2.2, [6, 4]);
+      c.rect(0, 0, x(at), h);
+      c.clip();
+      c.drawImage(over, 0, 0, w, h);
+      c.restore();
       c.fillStyle = ink('--pick');
       c.fillRect(x(at) - 1, top - 4, 2, floor - top + 4);
-      disc(c, x(at), y(laser), 4.8, ink('--one'));
-      disc(c, x(at), y(tc), 4.8, ink('--two'));
-      [0, 50, 100, 150].forEach(t => write(c, ink, `${t} s`, Math.max(LEFT + 6, x(t)), h - 4, '--muted', 'center'));
+      disc(c, x(at), y(laser), 5, ink('--one'));
+      disc(c, x(at), y(tc), 5, ink('--two'));
     }
     {
       // Side view of the engine: air in, two flames, turbine, guide tube, and the laser frame around the plume
@@ -278,29 +383,33 @@
       write(c, ink, 'lasers', x(.87), y(.16) - 6, '--one', 'center', 600);
       write(c, ink, `${Math.round(speed)},000 rpm`, x(.3), y(.78) + 15, '--ink', 'center', 600);
     }
-    picture(ready, ink, MAPS[7]);
-    picture(full, ink, MAPS[8]);
+    if (calm !== layers) { calm = layers; picture(ready, ink, MAPS[7]); picture(full, ink, MAPS[8]); } // these two stand still
     {
       // How far the thermocouple is behind
-      const [c, w, h] = fit(late), left = 30, floor = h - 16, x = t => left + t / 60 * (w - left - 4), y = v => floor - v / 600 * (floor - 6), gap = LASER.slice(0, 121).map((v, i) => Math.max(0, v - TC[i]));
-      [0, 250, 500].forEach(v => { c.fillStyle = ink('--line'); c.fillRect(left, y(v), w - left, 1); write(c, ink, String(v), left - 5, y(v) + 4, '--muted', 'right'); });
-      c.beginPath();
-      c.moveTo(x(0), floor);
-      gap.forEach((v, i) => c.lineTo(x(i / 2), y(v)));
-      c.lineTo(x(60), floor);
-      c.globalAlpha = .4;
-      c.fillStyle = ink('--pick');
-      c.fill();
-      c.globalAlpha = 1;
-      path(c, gap.map((v, i) => [x(i / 2), y(v)]), ink('--pick'), 1.8);
+      const [c, w, h] = fit(late), left = 30, floor = h - 16, x = t => left + t / 60 * (w - left - 4), y = v => floor - v / 600 * (floor - 6);
+      c.drawImage(layer(late, 'gap', c => {
+        const gap = LASER.slice(0, 121).map((v, i) => Math.max(0, v - TC[i]));
+        [0, 250, 500].forEach(v => { c.fillStyle = ink('--line'); c.fillRect(left, y(v), w - left, 1); write(c, ink, String(v), left - 5, y(v) + 4, '--muted', 'right'); });
+        c.beginPath();
+        c.moveTo(x(0), floor);
+        gap.forEach((v, i) => c.lineTo(x(i / 2), y(v)));
+        c.lineTo(x(60), floor);
+        c.globalAlpha = .4;
+        c.fillStyle = ink('--pick');
+        c.fill();
+        c.globalAlpha = 1;
+        path(c, gap.map((v, i) => [x(i / 2), y(v)]), ink('--pick'), 1.8);
+        [0, 30, 60].forEach(t => write(c, ink, `${t} s`, Math.min(w - 12, Math.max(left + 6, x(t))), h - 3, '--muted', 'center'));
+      }), 0, 0, w, h);
       if (at <= 60) disc(c, x(at), y(Math.max(0, laser - tc)), 4.6, ink('--ink'));
-      [0, 30, 60].forEach(t => write(c, ink, `${t} s`, Math.min(w - 12, Math.max(left + 6, x(t))), h - 3, '--muted', 'center'));
     }
     const behind = Math.round((laser - tc) / 10) * 10, near = Math.abs(behind) < 40;
-    line.textContent = `${stage(at)}, ${at.toFixed(0)} s: laser ${Math.round(laser)} K, thermocouple ${Math.round(tc)} K. ${at < 10 ? 'The fuel is not lit yet.' : near ? 'Now they agree.' : behind > 0 ? `The probe is ${behind} K behind.` : `The probe is still ${-behind} K too hot.`}`;
+    const words = `${stage(at)}, ${at.toFixed(0)} s: laser ${Math.round(laser)} K, thermocouple ${Math.round(tc)} K. ${at < 10 ? 'The fuel is not lit yet.' : near ? 'Now they agree.' : behind > 0 ? `The probe is ${behind} K behind.` : `The probe is still ${-behind} K too hot.`}`;
+    speak(now, [[line, words]], !step);
+    if (step) return;
     line.setAttribute('aria-live', playing ? 'off' : 'polite');
     chart.setAttribute('aria-valuenow', at.toFixed(0));
-    chart.setAttribute('aria-valuetext', line.textContent);
+    chart.setAttribute('aria-valuetext', words);
     player.setAttribute('aria-pressed', String(playing));
     jumps.forEach(button => button.setAttribute('aria-pressed', String(!playing && Math.abs(Number(button.dataset.second) - at) < .3)));
   }
@@ -309,7 +418,7 @@
   player.addEventListener('click', () => { playing = !playing; if (playing) clock = 0; redraw(); });
   jumps.forEach(button => button.addEventListener('click', () => go(Number(button.dataset.second))));
   let pulling = false;
-  const place = event => { const area = chart.getBoundingClientRect(); return (event.clientX - area.left - LEFT) / (area.width - LEFT - 6) * END; };
+  const place = event => { const area = chart.getBoundingClientRect(); return moment(Math.max(0, Math.min(1, (event.clientX - area.left - LEFT) / (area.width - LEFT - 6)))); };
   chart.addEventListener('pointerdown', event => { if (event.button) return; pulling = true; try { chart.setPointerCapture(event.pointerId); } catch (_) {} go(place(event)); });
   chart.addEventListener('pointermove', event => { if (pulling) go(place(event)); });
   ['pointerup', 'pointercancel'].forEach(kind => chart.addEventListener(kind, () => { pulling = false; }));

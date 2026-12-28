@@ -18,7 +18,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="images/icon/mobius.svg">
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/academic-glass.css?v=9f3fea64">
-  <link rel="stylesheet" href="assets/custom.css?v=9b8aed62">
+  <link rel="stylesheet" href="assets/custom.css?v=fc316d79">
   <script defer src="assets/scholar.js?v=9dab6cbc"></script>
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('yz-theme') || 'dark'; } catch (_) {}
@@ -190,8 +190,8 @@
   <div class="demo-cards" role="group" aria-label="Demo"><button type="button" data-parts="tomography spectrum apu" aria-pressed="true">CT Scan a Flame</button><button type="button" data-parts="boiler staging cost" aria-pressed="false">When Data Misleads</button><button type="button" data-parts="filter graph experts unseen" aria-pressed="false">Beyond Known Loads</button></div></div>
   <div class="demo-box">
     <div role="group" aria-label="Part of the boiler demo" data-for="boiler staging cost" hidden><div><button type="button" data-view="boiler" aria-pressed="true">1 Oxygen</button><button type="button" data-view="staging" aria-pressed="false">2 Air staging</button><button type="button" data-view="cost" aria-pressed="false">3 Cost</button></div></div>
-    <div role="group" aria-label="Part of the laser demo" data-for="tomography spectrum apu"><div><button type="button" data-view="tomography" aria-pressed="true">1 See inside</button><button type="button" data-view="spectrum" aria-pressed="false">2 Read the light</button><button type="button" data-view="apu" aria-pressed="false">3 Aircraft engine</button></div></div>
-    <div role="group" aria-label="Flow in the test cell" data-for="spectrum" hidden><span>Flow</span><div><button type="button" data-flow="0" aria-pressed="false">Calm</button><button type="button" data-flow="1" aria-pressed="true">Shaky</button><button type="button" data-flow="2" aria-pressed="false">Rough</button></div></div>
+    <div role="group" aria-label="Part of the laser demo" data-for="tomography spectrum apu"><div><button type="button" data-view="tomography" aria-pressed="true">1 See inside</button><button type="button" data-view="spectrum" aria-pressed="false">2 Thermometer</button><button type="button" data-view="apu" aria-pressed="false">3 Aircraft engine</button></div></div>
+    <div role="group" aria-label="Flow in the test cell" data-for="spectrum" hidden><span>Flow</span><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-flow="0" aria-pressed="false">Calm</button><button type="button" data-flow="1" aria-pressed="true">Shaky</button><button type="button" data-flow="2" aria-pressed="false">Rough</button></div></div>
     <div role="group" aria-label="Moment of the engine test" data-for="apu" hidden><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-second="14" aria-pressed="false">Ignition</button><button type="button" data-second="90" aria-pressed="false">Ready to load</button><button type="button" data-second="160" aria-pressed="false">Full load</button></div></div>
     <div role="group" aria-label="Number of laser beams" data-for="tomography"><span>Beams</span><div><button type="button" data-beams="32" aria-pressed="false">32</button><button type="button" data-beams="64" aria-pressed="false">64</button><button type="button" data-beams="128" aria-pressed="true">128</button></div></div>
     <div role="group" aria-label="Number of flames" data-for="tomography"><span>Flames</span><div><button type="button" data-flames="1" aria-pressed="false">1</button><button type="button" data-flames="2" aria-pressed="true">2</button><button type="button" data-flames="3" aria-pressed="false">3</button></div></div>
@@ -221,25 +221,25 @@
   <p class="tomo-note">Simplified simulation, not measured data; wobble slowed, absorption enlarged. Setup follows our <a href="https://doi.org/10.1109/TIM.2026.3764622" target="_blank" rel="noopener noreferrer">aircraft turbine study</a>.</p>
   </div>
   <div id="spectrum" hidden>
-  <p class="tomo-lead is-hook"><b>Two numbers, or the whole spectrum?</b> Same light, two ways to read a temperature.</p>
+  <p class="tomo-lead is-hook"><b>The hotter the gas, the taller the right peak.</b> Drag the gas thermometer, then shake the flow.</p>
   <div class="tomo-stage two-stage">
-    <figure><canvas role="img" aria-label="Two absorption lines reduced to their areas"></canvas><figcaption class="is-two">Two-colour: ratio of two areas</figcaption></figure>
-    <figure><canvas role="img" aria-label="Two absorption lines with one fit through all 102 samples"></canvas><figcaption class="is-one">Multi-line spectrum: one fit to every point</figcaption></figure>
+    <figure><canvas role="img" aria-label="Two absorption peaks of water vapour; the right one grows with the temperature"></canvas><figcaption>Laser light swallowed by water vapour</figcaption></figure>
+    <figure><canvas tabindex="0" role="slider" aria-label="Temperature of the gas, K" aria-valuemin="400" aria-valuemax="1100"></canvas><figcaption>Who reads the gas right?</figcaption></figure>
   </div>
-  <ul class="boiler-key"><li class="k-real">True temperature</li><li class="k-two">Two-colour</li><li class="k-one">Multi-line spectrum</li></ul>
+  <ul class="boiler-key"><li class="k-pick">Real gas</li><li class="k-two">Two-colour: compares the two orange areas</li><li class="k-one">Multi-line: fits the whole curve</li></ul>
   <p class="boiler-verdict"></p>
   <div class="boiler-why">
     <figure class="is-wide"><canvas role="img" aria-label="Temperature read by both methods, shot after shot"></canvas><figcaption>Temperature read, K, shot after shot</figcaption></figure>
     <figure><canvas role="img" aria-label="Typical error of both methods"></canvas><figcaption>Typical error</figcaption></figure>
-    <div class="boiler-end big-end"><b class="big-number">4×</b><p>smaller error here. A shaky flow can fake an area, but not the shape of a line.</p></div>
+    <div class="boiler-end big-end"><b class="big-number">4×</b><p>smaller error for multi-line. A shaky flow can fake an area, but not the shape of a peak.</p></div>
   </div>
-  <p class="tomo-note">Simulated: one gas pixel, two H₂O lines, 51 points each, as in our <a href="https://doi.org/10.1109/TIM.2026.3764622" target="_blank" rel="noopener noreferrer">aircraft turbine study</a>. Areas are plain sums; fitted ones do better.</p>
+  <p class="tomo-note">Simulated with the two H₂O lines and 51 points a line of our <a href="https://doi.org/10.1109/TIM.2026.3764622" target="_blank" rel="noopener noreferrer">aircraft turbine study</a>. Areas are plain sums; fitted ones do better.</p>
   </div>
   <div id="apu" hidden>
   <p class="tomo-lead is-hook"><b>The laser saw 912 K. The thermocouple said 360 K.</b> A real aircraft engine, 14 s after start.</p>
   <div class="tomo-stage apu-stage">
     <figure><canvas role="img" aria-label="Temperature across the exhaust, with the thermocouple in the middle in the colour of its own reading"></canvas><figcaption>Exhaust; the dot is the probe</figcaption></figure>
-    <figure class="boiler-cost"><canvas tabindex="0" role="slider" aria-label="Moment of the engine test" aria-valuemin="0" aria-valuemax="168"></canvas><figcaption>Temperature at the centre, K</figcaption></figure>
+    <figure class="boiler-cost"><canvas tabindex="0" role="slider" aria-label="Moment of the engine test" aria-valuemin="0" aria-valuemax="168"></canvas><figcaption>Temperature at the centre, K (first minute stretched)</figcaption></figure>
     <figure><canvas role="img" aria-label="Schematic engine: compressor, two flames, turbine, guide tube and the laser frame around the exhaust"></canvas><figcaption>The engine, schematic</figcaption></figure>
   </div>
   <ul class="boiler-key"><li class="k-one">Laser tomography</li><li class="k-two">Thermocouple</li><li class="k-pick">What the probe missed</li></ul>
@@ -1224,7 +1224,7 @@
   <script defer src="assets/tomography.js?v=2bab3a4e"></script>
   <script defer src="assets/demos.js?v=e6125ad5"></script>
   <script defer src="assets/boiler.js?v=38cde65e"></script>
-  <script defer src="assets/engine.js?v=b134f82a"></script>
+  <script defer src="assets/engine.js?v=a6765c3f"></script>
   <script defer src="assets/filter.js?v=d15ea811"></script>
   <script defer src="assets/nox.js?v=409ad037"></script>
   <script defer src="assets/unseen.js?v=7167c2ed"></script>
