@@ -197,7 +197,7 @@
         });
       });
       place.boiler.forEach(([a, b], k) => { disc(c, a, b, k === own ? 10 : 8, ink(INKS[k])); if (k === own) { c.strokeStyle = ink('--pick'); c.lineWidth = 2.6; c.stroke(); } });
-      const label = (k, a, b, align) => { write(c, ink, NAMES[k], a, b, INKS[k], align, 600, 11); write(c, ink, READ[k](now3[k]), a, b + 13, '--ink', align, 600, 11); };
+      const label = (k, a, b, align) => { write(c, ink, NAMES[k], a, b, INKS[k], align, 600, 11); write(c, ink, w < 190 ? READ[k](now3[k]).split(' ')[0] : READ[k](now3[k]), a, b + 13, '--ink', align, 600, 11); };
       // On the dark furnace in both themes
       c.font = `600 11px ${ink.font}`;
       c.textAlign = 'center';

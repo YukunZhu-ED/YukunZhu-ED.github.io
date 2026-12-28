@@ -18,7 +18,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="images/icon/mobius.svg">
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/academic-glass.css?v=9f3fea64">
-  <link rel="stylesheet" href="assets/custom.css?v=fc316d79">
+  <link rel="stylesheet" href="assets/custom.css?v=5b2dce7f">
   <script defer src="assets/scholar.js?v=9dab6cbc"></script>
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('yz-theme') || 'dark'; } catch (_) {}
@@ -221,12 +221,13 @@
   <p class="tomo-note">Simplified simulation, not measured data; wobble slowed, absorption enlarged. Setup follows our <a href="https://doi.org/10.1109/TIM.2026.3764622" target="_blank" rel="noopener noreferrer">aircraft turbine study</a>.</p>
   </div>
   <div id="spectrum" hidden>
-  <p class="tomo-lead is-hook"><b>The hotter the gas, the taller the right peak.</b> Drag the gas thermometer, then shake the flow.</p>
+  <p class="tomo-lead is-hook"><b>The hotter the gas, the taller the right peak.</b> Drag the heat, then shake the flow.</p>
   <div class="tomo-stage two-stage">
-    <figure><canvas role="img" aria-label="Two absorption peaks of water vapour; the right one grows with the temperature"></canvas><figcaption>Laser light swallowed by water vapour</figcaption></figure>
-    <figure><canvas tabindex="0" role="slider" aria-label="Temperature of the gas, K" aria-valuemin="400" aria-valuemax="1100"></canvas><figcaption>Who reads the gas right?</figcaption></figure>
+    <figure><canvas tabindex="0" role="slider" aria-label="Temperature of the gas, K" aria-valuemin="400" aria-valuemax="1100"></canvas><figcaption>1 Heat the gas: drag</figcaption></figure>
+    <figure><canvas role="img" aria-label="Two absorption peaks of water vapour; the right one grows with the temperature"></canvas><figcaption>2 The light shows two peaks</figcaption></figure>
+    <figure><canvas role="img" aria-label="Temperature of the gas, and the readings of both methods"></canvas><figcaption>3 Who reads it right? ± usual error</figcaption></figure>
   </div>
-  <ul class="boiler-key"><li class="k-pick">Real gas</li><li class="k-two">Two-colour: compares the two orange areas</li><li class="k-one">Multi-line: fits the whole curve</li></ul>
+  <ul class="boiler-key"><li class="k-pick">Real gas</li><li class="k-two">Two-colour: compares two areas</li><li class="k-one">Multi-line: fits the whole curve</li></ul>
   <p class="boiler-verdict"></p>
   <div class="boiler-why">
     <figure class="is-wide"><canvas role="img" aria-label="Temperature read by both methods, shot after shot"></canvas><figcaption>Temperature read, K, shot after shot</figcaption></figure>
@@ -1225,9 +1226,9 @@
   <script defer src="assets/tomography.js?v=5bf95306"></script>
   <script defer src="assets/demos.js?v=e6125ad5"></script>
   <script defer src="assets/boiler.js?v=b6e73913"></script>
-  <script defer src="assets/engine.js?v=7c04fdb6"></script>
+  <script defer src="assets/engine.js?v=b59cbcdb"></script>
   <script defer src="assets/filter.js?v=d15ea811"></script>
-  <script defer src="assets/nox.js?v=c27f65d7"></script>
+  <script defer src="assets/nox.js?v=ad46e399"></script>
   <script defer src="assets/unseen.js?v=7167c2ed"></script>
 </body>
 </html>

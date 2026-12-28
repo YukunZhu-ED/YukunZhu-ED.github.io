@@ -477,18 +477,16 @@ body .reading-progress {transform:translateX(-100%);background:linear-gradient(t
 #experts .is-off figcaption {color:var(--muted);text-decoration:line-through}
 #graph .boiler-why,#experts .boiler-why {align-items:start}
 #graph .boiler-end,#experts .boiler-end {align-self:center}
-@media(max-width:700px) {#demos .nox-stage,#demos .nox-experts {grid-template-columns:minmax(0,1fr)}#demos .nox-stage canvas {height:190px;aspect-ratio:auto}}
 
 .resource-link.try-it svg {fill:currentColor;stroke:none}
 /* Reading the light, and the aircraft engine */
-#demos .two-stage {grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:34px}
-#demos .two-stage canvas[tabindex] {cursor:ns-resize;touch-action:none}
+#demos .two-stage {grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:26px}
+#demos .two-stage canvas[tabindex] {cursor:ew-resize}
 #demos .apu-stage {grid-template-columns:var(--stage) minmax(0,1.5fr) minmax(0,1fr);gap:22px}
 #demos :is(.two-stage,.apu-stage) canvas {border-radius:0}
 .apu-stage .boiler-cost canvas {cursor:ew-resize}
 #spectrum .is-wide canvas {cursor:default}
 .boiler-key .k-pick::before {border-color:var(--pick)}
-@media(max-width:700px) {#demos :is(.two-stage,.apu-stage) {grid-template-columns:minmax(0,1fr)}#demos :is(.two-stage,.apu-stage) canvas {height:200px;aspect-ratio:auto}}
 
 /* Why filter, and links on the boiler */
 #demos .filter-stage {grid-template-columns:var(--stage) minmax(0,1fr);gap:26px}
@@ -501,7 +499,6 @@ body .reading-progress {transform:translateX(-100%);background:linear-gradient(t
 #demos .unseen-stage .score-table :is(th,td) {font-size:14px;line-height:1.25}
 .tie-table tbody td {font-weight:500}
 #demos .filter-stage figcaption {white-space:nowrap}
-@media(max-width:700px) {#demos .filter-stage,#demos .nox-links {grid-template-columns:minmax(0,1fr)}.boiler-why .is-wide {grid-column:auto}}
 
 /* One line to remember for every step, a question to open with, a number to end with */
 #demos .is-hook b {margin-right:6px;font-size:18px;font-weight:700;color:var(--ink)}
@@ -533,7 +530,6 @@ body .reading-progress {transform:translateX(-100%);background:linear-gradient(t
 #demos .is-cross {color:var(--s)}
 .score-table .is-cross :is(th,td) {color:var(--ink)}
 .score-table tr.is-cross th {color:var(--secondary)}
-@media(max-width:700px) {#demos .unseen-stage {grid-template-columns:minmax(0,1fr)}#demos .unseen-stage canvas {height:180px;aspect-ratio:auto}}
 
 /* Competitions fold by year; the closed line keeps the count and the medals in view. */
 .award-year {border-bottom:1px solid var(--line)}
@@ -578,3 +574,50 @@ body .reading-progress {transform:translateX(-100%);background:linear-gradient(t
 }
 @media(min-width:701px) and (max-width:1179px) {.chapters {right:27px;bottom:84px}}
 @media print {.chapters,#demos {display:none}}
+
+/* Demos on a phone: every step fits in little more than one screen, nothing important hides off to the side. */
+@media(max-width:700px) {
+  #demos {--stage:158px;--chart:112px}
+  /* The three demos side by side, their steps as one row of equal tabs, settings below */
+  #demos .demo-cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0;overflow:visible}
+  #demos .demo-cards button {padding:8px 6px;border-radius:14px;font-size:13px;line-height:1.25;text-wrap:balance}
+  #demos .demo-box {display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:8px}
+  #demos .demo-box>div:not([hidden]) {display:flex;align-items:center;gap:8px;width:auto}
+  #demos .demo-box>div>span {flex:0 0 46px;padding-left:4px}
+  #demos .demo-box>div>div {display:flex;flex:1;gap:5px;min-width:0}
+  #demos .demo-box button {flex:1 1 auto;padding:8px 4px;font-size:12.5px;line-height:1.2;letter-spacing:-.01em;white-space:nowrap}
+  #demos .demo-box [aria-label^="Part of"] {padding-bottom:8px;border-bottom:1px solid var(--line)}
+  #demos .is-hook {margin-top:12px;font-size:14px;line-height:1.4}
+  #demos .is-hook b {display:block;margin:0 0 2px;font-size:18px;line-height:1.3;text-wrap:balance}
+  #demos figcaption {margin-top:4px;font-size:12px;line-height:1.3;white-space:normal}
+  #demos .tomo-stage {gap:12px;margin-top:10px;align-items:start}
+  #demos .tomo-stage:not(:has(.tomo-signal)) canvas {height:var(--stage);aspect-ratio:auto}
+  /* The main chart takes the full width, the two smaller parts share a row. */
+  #demos :is(.apu-stage,.nox-links,.nox-experts,.unseen-stage,.boiler-stage) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #demos :is(.apu-stage,.unseen-stage,.boiler-stage)>:nth-child(2) {grid-row:2;grid-column:1/-1}
+  #demos .nox-links>:nth-child(1),#demos .nox-experts>:nth-child(3) {grid-column:1/-1}
+  #demos :is(.two-stage,.filter-stage) {grid-template-columns:minmax(0,1fr)}
+  #demos .tomo-stage.two-stage>:nth-child(2) canvas {height:128px}
+  #demos .tomo-stage.two-stage>:nth-child(3) canvas {height:126px}
+  #demos .tomo-stage table {align-self:center}
+  #demos .tomo-stage table :is(th,td,caption) {font-size:12px;line-height:1.25;letter-spacing:-.01em}
+  #demos .tomo-stage table :is(th,td) {padding-block:4px;padding-left:3px}
+  #demos .tomo-stage.unseen-stage .score-table :is(th,td) {padding-left:2px;font-size:11.5px}
+  #demos .tie-table tbody th::before {width:7px;height:7px;margin-right:4px}
+  #demos .boiler-key {gap:2px 14px;margin-top:10px;font-size:12.5px}
+  #demos .boiler-key li::before {width:14px}
+  #demos .boiler-verdict {font-size:14px;line-height:1.4}
+  #demos .boiler-why {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;margin-inline:0;padding-inline:0;overflow:visible}
+  #demos .boiler-why .is-wide {grid-column:1/-1}
+  #demos .boiler-why p {font-size:12.5px;line-height:1.35}
+  #demos .boiler-end h3 {font-size:14px;line-height:1.3}
+  #demos .big-number {font-size:46px}
+  #demos .tomo-note {font-size:12px;line-height:1.45}
+  #demos .tomo-note a {font-size:inherit}
+}
+/* On a phone the contents button stays small and see-through until it is used. */
+@media(max-width:700px) {
+  .chapters {right:8px!important;bottom:12px!important}
+  .chapters button {width:38px!important;height:38px!important;min-width:0!important;opacity:.72;transition:opacity .2s}
+  .chapters button:is(:focus-visible,:active,[aria-expanded=true]) {opacity:1}
+}

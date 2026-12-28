@@ -80,10 +80,12 @@
     return redraw;
   }
 
+  const SCALE_STOPS = [[52, 20, 82], [142, 36, 92], [222, 82, 48], [250, 168, 52], [255, 244, 194]];
+
   // ------------------------------------------------ two areas or the whole spectrum
   const spectrum = document.getElementById('spectrum');
   if (spectrum) {
-    const [light, tubes, trail, bars] = spectrum.querySelectorAll('canvas'), verdict = spectrum.querySelector('.boiler-verdict'), big = spectrum.querySelector('.big-number');
+    const [scene, light, gauge, trail, bars] = spectrum.querySelectorAll('canvas'), verdict = spectrum.querySelector('.boiler-verdict'), big = spectrum.querySelector('.big-number');
     const LINES = [{nu: 7185.6, strength: .0197, energy: 1045, wide: .045}, {nu: 7444.37, strength: .0011, energy: 1790, wide: .035}]; // rounded
     const P = 51, OFF = Array.from({length: P}, (_, i) => -.3 + .6 * i / (P - 1)), WATER = .035 * 25, WHITE = .01, FLOW = [0, .01, .02];
     const strength = (line, t) => line.strength * (296 / t) ** 2.5 * Math.exp(-1.4388 * line.energy * (1 / t - 1 / 296));
@@ -123,17 +125,17 @@
     const next = () => { last = shot; shot = shoot(gas, flow); history.push(shot); if (history.length > KEEP) history.shift(); };
     const wander = () => { gas = 760 + 270 * Math.sin(clock * .5); };
     const player = box.querySelector('[data-for=spectrum] [data-auto]'), buttons = [...box.querySelectorAll('[data-flow]')];
-    const show = {two: 780, whole: 780}, told = {since: 9, list: []}; // the figures over the thermometers change twice a second
+    const show = {two: 780, whole: 780}, told = {since: 9, list: []}; // one reading for bars, figures and sentence, renewed about once a second
     function drawSpectrum(now, step) {
       while (history.length < KEEP) { if (playing) { clock += BEAT; wander(); } next(); }
       if (playing) { clock += step; wander(); }
       wait += step;
       if (wait > BEAT) { wait = 0; next(); }
       const ink = inker(spectrum), [e2, e1] = errors(flow), soft = v => v * v * (3 - 2 * v), mix = still.matches || !last ? 1 : soft(Math.min(1, wait / BEAT)), ease = step ? 1 - Math.exp(-step * 3.5) : 1;
-      show.two += (shot.two - show.two) * ease;
-      show.whole += (shot.whole - show.whole) * ease;
       told.since += step;
-      if (!step || told.since > .5) { told.since = 0; told.list = [gas, show.two, show.whole]; }
+      if (!step || told.since > .9) { told.since = 0; told.list = [gas, shot.two, shot.whole]; }
+      show.two += (told.list[1] - show.two) * ease;
+      show.whole += (told.list[2] - show.whole) * ease;
       const between = (a, b) => a + (b - a) * mix, from = last ?? shot;
       {
         // The two peaks: dots are the light, orange the areas, blue the fitted curve
@@ -169,29 +171,73 @@
         });
       }
       {
-        // Three thermometers with one scale: the gas, and what each method makes of it
-        const [c, w, h] = fit(tubes), top = 40, floor = h - 24, y = t => floor - (Math.max(LOW, Math.min(HIGH, t)) - LOW) / (HIGH - LOW) * (floor - top), wide = Math.min(26, w * .1);
-        [[gas, '--pick', 'Gas'], [show.two, '--two', 'Two-colour'], [show.whole, '--one', 'Multi-line']].forEach(([t, colour, name], n) => {
-          const x = w * (n + .5) / 3;
+        // A burner with a laser shining through its flame; the bar below sets the heat.
+        const [c, w, h] = fit(scene), box = h - 34, warm = (gas - LOW) / (HIGH - LOW), time = still.matches ? 900 : now, wind = FLOW[flow] * 50, mid = box * .56, foot = box - 12;
+        c.save();
+        c.beginPath();
+        c.roundRect(0, 0, w, box, 12);
+        c.fillStyle = '#0b0e15';
+        c.fill();
+        c.clip();
+        const sway = wind * (Flame.noise(time / 240, 21) - .5) * 1.5, tall = box * (1.05 + .25 * warm);
+        [-1, 0, 1].forEach(n => Flame.draw(c, w / 2 + n * w * .045, foot, {length: tall * (n ? .72 : 1), width: w * (.1 + .05 * warm) * (1 + wind * .5), angle: -Math.PI / 2 + sway + n * .05, heat: .5 + .5 * warm, seed: n + 41, now: time, count: 26}));
+        // Light that meets the flame is partly swallowed.
+        const beam = (from, to, alpha) => { path(c, [[from, mid], [to, mid]], `rgba(120,195,255,${alpha * .3})`, 7); path(c, [[from, mid], [to, mid]], `rgba(190,228,255,${alpha})`, 2.2); };
+        beam(24, w * .42, .95);
+        beam(w * .42, w * .58, .7);
+        beam(w * .58, w - 22, .45);
+        for (let n = 0; n < 9; n++) { const t = (time / 1500 + n / 9) % 1, px = 24 + t * (w - 46); if (t < .5 || n % 3) disc(c, px, mid, 2.1, '#fff'); }
+        c.fillStyle = '#7fb8ea';
+        c.beginPath();
+        c.roundRect(6, mid - 9, 20, 18, 4);
+        c.roundRect(w - 24, mid - 12, 18, 24, 4);
+        c.fill();
+        c.fillStyle = '#8d959e';
+        c.fillRect(w / 2 - w * .1, foot, w * .2, 14);
+        c.font = `600 11px ${ink.font}`;
+        c.fillStyle = '#cfd6dd';
+        c.textAlign = 'left';
+        c.fillText('laser', 7, mid - 16);
+        c.textAlign = 'right';
+        c.fillText('detector', w - 6, mid - 18);
+        c.restore();
+        const y = h - 13, x = 11 + warm * (w - 22), scale = c.createLinearGradient(11, 0, w - 11, 0);
+        SCALE_STOPS.forEach(([r, g, b], n) => scale.addColorStop(n / (SCALE_STOPS.length - 1), `rgb(${r},${g},${b})`));
+        c.fillStyle = scale;
+        c.beginPath();
+        c.roundRect(4, y - 5, w - 8, 10, 5);
+        c.fill();
+        disc(c, x, y, 10, ink('--pick'));
+        c.strokeStyle = ink('--ink');
+        c.lineWidth = 2;
+        c.stroke();
+      }
+      {
+        // One scale for the gas and for what each method makes of it
+        const [c, w, h] = fit(gauge), row = h / 3, x = t => 2 + (Math.max(LOW - 60, Math.min(HIGH + 60, t)) - LOW + 60) / (HIGH - LOW + 120) * (w - 4), thick = Math.min(16, row * .28);
+        [[gas, '--pick', 'Real gas'], [show.two, '--two', 'Two-colour'], [show.whole, '--one', 'Multi-line']].forEach(([t, colour, name], n) => {
+          const base = row * n + row * .44, typical = [0, e2, e1][n];
+          write(c, ink, name, 0, base - 6, '--ink', 'left', 600, 13);
+          write(c, ink, `${Math.round((n ? told.list[n] : gas) / 5) * 5} K`, w, base - 6, colour, 'right', 700, 16);
           c.beginPath();
-          c.roundRect(x - wide / 2, top - 6, wide, floor - top + 12, wide / 2);
+          c.roundRect(0, base + 1, w, thick, thick / 2);
           c.fillStyle = ink('--line');
           c.fill();
           c.save();
           c.clip();
           c.fillStyle = ink(colour);
-          c.fillRect(x - wide / 2, y(t), wide, h);
+          c.fillRect(0, base + 1, x(t), thick);
           c.restore();
-          write(c, ink, `${Math.round(told.list[n] / 5) * 5} K`, x, 14, colour, 'center', 700, 15);
-          const off = Math.abs(Math.round(told.list[n] / 5) - Math.round(told.list[0] / 5)) * 5;
-          write(c, ink, n ? `${off} K off` : 'drag me', x, 28, '--muted', 'center', n ? 600 : 400);
-          write(c, ink, name, x, h - 5, '--ink', 'center', 600, 12);
+          if (!n) return;
+          // How far this method usually strays, around the true temperature
+          write(c, ink, `± ${Math.round(typical)} K`, w * .52, base - 6, '--muted', 'center', 600, 12);
+          c.globalAlpha = .55;
+          c.fillStyle = ink(colour);
+          c.fillRect(x(gas - typical), base + thick + 5, x(gas + typical) - x(gas - typical), 3);
+          c.globalAlpha = 1;
         });
-        path(c, [[w / 6 - wide / 2 - 6, y(gas)], [w - 6, y(gas)]], ink('--pick'), 1.6, [5, 4]);
-        disc(c, w / 6, y(gas), wide * .62, ink('--pick'));
-        c.strokeStyle = ink('--ink');
-        c.lineWidth = 2;
-        c.stroke();
+        // The true temperature, marked on both readings
+        [1, 2].forEach(n => { c.fillStyle = ink('--pick'); c.fillRect(x(gas) - 1.5, row * n + row * .44 - 2, 3, thick + 13); });
       }
       {
         const [c, w, h] = fit(trail), left = 34, slide = still.matches ? 0 : Math.max(0, 1 - wait / BEAT), x = n => left + (n + slide) / (KEEP - 1) * (w - left - 6), y = t => 5 + (1200 - Math.max(400, Math.min(1200, t))) / 800 * (h - 11);
@@ -218,11 +264,11 @@
         });
       }
       const round = v => Math.round(v / 5) * 5;
-      speak(now, [[verdict, `The gas is at ${round(gas)} K. Two-colour says ${round(show.two)} K, multi-line says ${round(show.whole)} K.`], [big, `${(e2 / e1).toFixed(1)}×`]], !step);
+      speak(now, [[verdict, `The gas is at ${round(gas)} K. Two-colour says ${round(told.list[1])} K, multi-line says ${round(told.list[2])} K.`], [big, `${(e2 / e1).toFixed(1)}×`]], !step);
       if (!step) {
         player.setAttribute('aria-pressed', String(playing));
         buttons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.flow) === flow)));
-        tubes.setAttribute('aria-valuenow', String(round(gas)));
+        scene.setAttribute('aria-valuenow', String(round(gas)));
       }
     }
     const redraw = live(spectrum, drawSpectrum);
@@ -230,11 +276,11 @@
     buttons.forEach(button => button.addEventListener('click', () => { flow = Number(button.dataset.flow); next(); redraw(); }));
     player.addEventListener('click', () => { playing = !playing; redraw(); });
     let pulling = false;
-    const point = event => { const area = tubes.getBoundingClientRect(); return HIGH - (event.clientY - area.top - 40) / (area.height - 64) * (HIGH - LOW); };
-    tubes.addEventListener('pointerdown', event => { if (event.button) return; pulling = true; try { tubes.setPointerCapture(event.pointerId); } catch (_) {} heat(point(event)); });
-    tubes.addEventListener('pointermove', event => { if (pulling) heat(point(event)); });
-    ['pointerup', 'pointercancel'].forEach(kind => tubes.addEventListener(kind, () => { pulling = false; }));
-    tubes.addEventListener('keydown', event => { const by = {ArrowLeft: -20, ArrowDown: -20, ArrowRight: 20, ArrowUp: 20}[event.key]; if (by) { event.preventDefault(); heat(gas + by); } });
+    const point = event => { const area = scene.getBoundingClientRect(); return LOW + (event.clientX - area.left - 11) / (area.width - 22) * (HIGH - LOW); };
+    scene.addEventListener('pointerdown', event => { if (event.button) return; pulling = true; try { scene.setPointerCapture(event.pointerId); } catch (_) {} heat(point(event)); });
+    scene.addEventListener('pointermove', event => { if (pulling) heat(point(event)); });
+    ['pointerup', 'pointercancel'].forEach(kind => scene.addEventListener(kind, () => { pulling = false; }));
+    scene.addEventListener('keydown', event => { const by = {ArrowLeft: -20, ArrowDown: -20, ArrowRight: 20, ArrowUp: 20}[event.key]; if (by) { event.preventDefault(); heat(gas + by); } });
   }
 
   // ------------------------------------------------ the engine
