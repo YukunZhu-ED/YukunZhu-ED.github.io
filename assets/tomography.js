@@ -14,7 +14,8 @@
   // Strength at 296 K (cm-2/atm) and lower-state energy (cm-1) of the two H2O lines, rounded
   const LINES = [{strength: .0197, energy: 1045}, {strength: .0011, energy: 1790}];
   const WIDTH = .05, DEPTH = .11, SWEEP = .3, RIPPLE = .3; // cm-1, cm-1, cm-1, relative
-  const flames = [{x: -.28, y: .12, size: .19, heat: 1}, {x: .36, y: -.26, size: .13, heat: .8}];
+  const ALL = [{x: -.28, y: .12, size: .19, heat: 1}, {x: .36, y: -.26, size: .13, heat: .8}, {x: -.3, y: -.42, size: .14, heat: .9}];
+  let flames = ALL.slice(0, 2);
   let beams = [], paths = null, reach = null, cover = null, factor = null, readings = null, areas = null, truth = null, rebuilt = null, chosen = null;
   let ready = false, visible = false, drifting = !still.matches, held = null, clock = 0, last = 0, queued = false;
 
@@ -100,7 +101,7 @@
         const t = -one.half + (s + .5) * width;
         sum += along(beams[b], one.shift * one.nx + t * one.dx, one.shift * one.ny + t * one.dy, SMOOTH);
       }
-      k[a][b] = sum * width + (a === b ? 4e-3 : 0);
+      k[a][b] = sum * width + (a === b ? 2e-2 : 0);
     }
     for (let a = 0; a < n; a++) for (let b = 0; b <= a; b++) {
       let sum = k[a][b];
@@ -371,10 +372,13 @@
     if (now - last > 40) {
       clock += Math.min(60, now - last) / 1000;
       last = now;
-      flames[0].x = -.2 + .2 * Math.cos(clock * .7);
-      flames[0].y = .14 + .24 * Math.sin(clock * .9);
-      flames[1].x = .3 + .16 * Math.sin(clock * .6);
-      flames[1].y = -.22 + .2 * Math.cos(clock * .8);
+      const [first, second, third] = ALL;
+      first.x = -.2 + .2 * Math.cos(clock * .7);
+      first.y = .14 + .24 * Math.sin(clock * .9);
+      second.x = .3 + .16 * Math.sin(clock * .6);
+      second.y = -.22 + .2 * Math.cos(clock * .8);
+      third.x = -.32 + .14 * Math.sin(clock * .5);
+      third.y = -.42 + .1 * Math.cos(clock * .7);
       draw();
     }
     run();
@@ -419,7 +423,7 @@
   let picked = 0;
   scene.addEventListener('keydown', event => {
     const step = {ArrowLeft: [-.05, 0], ArrowRight: [.05, 0], ArrowUp: [0, -.05], ArrowDown: [0, .05]}[event.key];
-    if (event.key === ' ') picked = 1 - picked;
+    if (event.key === ' ') picked = (picked + 1) % flames.length;
     else if (!step) return;
     event.preventDefault();
     drifting = false;
@@ -446,6 +450,14 @@
     choices.forEach(item => item.setAttribute('aria-pressed', String(item === choice)));
     if (!ready) return;
     setUp(Number(choice.dataset.beams));
+    draw();
+  }));
+
+  const counts = [...document.querySelectorAll('[data-flames]')];
+  counts.forEach(choice => choice.addEventListener('click', () => {
+    counts.forEach(item => item.setAttribute('aria-pressed', String(item === choice)));
+    flames = ALL.slice(0, Number(choice.dataset.flames));
+    picked = 0;
     draw();
   }));
 

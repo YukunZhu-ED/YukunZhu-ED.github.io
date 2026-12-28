@@ -190,12 +190,13 @@
   <div class="demo-box">
     <div role="group" aria-label="Demo"><span>Demo</span><div><button type="button" data-demo="tomography" aria-pressed="true">Laser tomography</button><button type="button" data-demo="boiler" aria-pressed="false">Boiler optimization</button></div></div>
     <div role="group" aria-label="Number of laser beams" data-for="tomography"><span>Beams</span><div><button type="button" data-beams="32" aria-pressed="false">32</button><button type="button" data-beams="64" aria-pressed="false">64</button><button type="button" data-beams="128" aria-pressed="true">128</button></div></div>
+    <div role="group" aria-label="Number of flames" data-for="tomography"><span>Flames</span><div><button type="button" data-flames="1" aria-pressed="false">1</button><button type="button" data-flames="2" aria-pressed="true">2</button><button type="button" data-flames="3" aria-pressed="false">3</button></div></div>
     <div role="group" aria-label="Oxygen in the flue gas" data-for="boiler" hidden><span>Oxygen</span><div><button type="button" data-oxygen="2.1" aria-pressed="true">2.1%</button><button type="button" data-oxygen="2.6" aria-pressed="false">2.6%</button><button type="button" data-oxygen="3.2" aria-pressed="false">3.2%</button><button type="button" data-oxygen="3.7" aria-pressed="false">3.7%</button></div></div>
   </div>
   <div id="tomography">
-  <p class="tomo-lead">Drag the hot gas, or pick a beam to follow its signal from the laser to the temperature image.</p>
+  <p class="tomo-lead">Drag a flame, or pick a beam to follow its signal from the laser to the temperature image.</p>
   <div class="tomo-stage">
-    <figure><canvas tabindex="0" role="application" aria-label="Hot gas crossed by laser beams. The arrow keys move a hot spot, the space bar switches to the other one."></canvas><figcaption>Hot gas and beams</figcaption></figure>
+    <figure><canvas tabindex="0" role="application" aria-label="Flames crossed by laser beams. The arrow keys move a flame, the space bar switches to the next one."></canvas><figcaption>Flames and beams</figcaption></figure>
     <figure class="tomo-signal"><canvas role="img" aria-label="Absorbance measured by every beam at two water vapour lines, one row for each viewing direction"></canvas><figcaption>Absorbance of every beam</figcaption></figure>
     <figure><canvas role="img" aria-label="Temperature image computed from the beam measurements"></canvas><figcaption>Computed temperature, <span class="tomo-error">error <b>–</b></span></figcaption></figure>
   </div>
@@ -1064,7 +1065,7 @@
   
   <script src="assets/academic-glass.js?v=a2d8ea8a"></script>
   <script src="assets/interact.js?v=e0459e0f"></script>
-  <script defer src="assets/tomography.js?v=a04d1783"></script>
+  <script defer src="assets/tomography.js?v=2bab3a4e"></script>
   <script defer src="assets/boiler.js?v=687a5c3d"></script>
 </body>
 </html>
