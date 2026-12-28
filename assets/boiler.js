@@ -1,27 +1,11 @@
-// The demo box: chooses between the demos, and runs the three parts of the boiler one.
+// The three parts of the boiler demo.
 // Boiler: the values are those reported in Figs. 14 and 15 and Table 4 of 10.1016/j.energy.2024.130432
 // (660 MW boiler; q3 and q4 of the tests are read off Fig. 14b). Only the lines between them are interpolated.
 (() => {
   const box = document.getElementById('demos');
   if (!box) return;
-  const tabs = [...box.querySelectorAll('[data-demo]')];
-  // The boiler demo has three parts, each a screen of its own.
-  const views = [...box.querySelectorAll('[data-view]')], names = ['tomography', 'boiler', 'staging', 'cost'];
-  let part = 'boiler';
   const starters = {};
-  function show(name) {
-    if (name !== 'tomography') part = name;
-    tabs.forEach(tab => tab.setAttribute('aria-pressed', String((tab.dataset.demo === 'tomography') === (name === 'tomography'))));
-    views.forEach(view => view.setAttribute('aria-pressed', String(view.dataset.view === name)));
-    names.forEach(item => { document.getElementById(item).hidden = item !== name; });
-    box.querySelectorAll('[data-for]').forEach(row => { row.hidden = !row.dataset.for.split(' ').includes(name); });
-  }
-  const go = name => { show(name); starters[name]?.(); };
-  tabs.forEach(tab => tab.addEventListener('click', () => go(tab.dataset.demo === 'tomography' ? 'tomography' : part)));
-  views.forEach(view => view.addEventListener('click', () => go(view.dataset.view)));
-  const follow = () => { const name = location.hash.slice(1); if (names.includes(name)) { show(name); box.scrollIntoView(); } };
-  addEventListener('hashchange', follow);
-  follow();
+  box.addEventListener('demo', event => starters[event.detail]?.());
 
   const panel = document.getElementById('boiler');
   const [oven, chart, coChart, ...maps] = panel.querySelectorAll('canvas');

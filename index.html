@@ -18,7 +18,7 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="images/icon/mobius.svg">
   <link rel="preload" href="assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/academic-glass.css?v=9f3fea64">
-  <link rel="stylesheet" href="assets/custom.css?v=52121c59">
+  <link rel="stylesheet" href="assets/custom.css?v=3f252bac">
   <script defer src="assets/scholar.js?v=9dab6cbc"></script>
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('yz-theme') || 'dark'; } catch (_) {}
@@ -186,22 +186,25 @@
   </script>
 </section>
 <section id="demos" class="reading-section" aria-labelledby="demos-title">
-  <h2 id="demos-title">Interactive Demos</h2>
+  <div class="demo-head"><h2 id="demos-title">Try My Research</h2>
+  <div class="demo-cards" role="group" aria-label="Demo"><button type="button" data-parts="tomography" aria-pressed="true">CT Scan a Flame</button><button type="button" data-parts="boiler staging cost" aria-pressed="false">When Data Misleads</button><button type="button" data-parts="graph experts" aria-pressed="false">A Boiler as a Graph</button></div></div>
   <div class="demo-box">
-    <div role="group" aria-label="Demo"><div><button type="button" data-demo="tomography" aria-pressed="true">Laser tomography</button><button type="button" data-demo="boiler" aria-pressed="false">Boiler optimization</button></div></div>
-    <div role="group" aria-label="Part of the boiler demo" data-for="boiler staging cost" hidden><div><button type="button" data-view="boiler" aria-pressed="true">1 Oxygen</button><button type="button" data-view="staging" aria-pressed="false">2 Air</button><button type="button" data-view="cost" aria-pressed="false">3 Cost</button></div></div>
+    <div role="group" aria-label="Part of the boiler demo" data-for="boiler staging cost" hidden><div><button type="button" data-view="boiler" aria-pressed="true">1 Oxygen</button><button type="button" data-view="staging" aria-pressed="false">2 Air staging</button><button type="button" data-view="cost" aria-pressed="false">3 Cost</button></div></div>
     <div role="group" aria-label="Number of laser beams" data-for="tomography"><span>Beams</span><div><button type="button" data-beams="32" aria-pressed="false">32</button><button type="button" data-beams="64" aria-pressed="false">64</button><button type="button" data-beams="128" aria-pressed="true">128</button></div></div>
     <div role="group" aria-label="Number of flames" data-for="tomography"><span>Flames</span><div><button type="button" data-flames="1" aria-pressed="false">1</button><button type="button" data-flames="2" aria-pressed="true">2</button><button type="button" data-flames="3" aria-pressed="false">3</button></div></div>
     <div role="group" aria-label="Oxygen in the flue gas" data-for="boiler" hidden><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-oxygen="2.1" aria-pressed="true">2.1%</button><button type="button" data-oxygen="2.6" aria-pressed="false">2.6%</button><button type="button" data-oxygen="3.2" aria-pressed="false">3.2%</button><button type="button" data-oxygen="3.7" aria-pressed="false">3.7%</button></div></div>
-    <div role="group" aria-label="Generation of the optimizer" data-for="staging" hidden><span>Gen.</span><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-generation="0" aria-pressed="false">0</button><button type="button" data-generation="1" aria-pressed="false">10</button><button type="button" data-generation="2" aria-pressed="false">50</button><button type="button" data-generation="3" aria-pressed="true">200</button></div></div>
+    <div role="group" aria-label="Generation of the optimizer" data-for="staging" hidden><span>Generation</span><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-generation="0" aria-pressed="false">0</button><button type="button" data-generation="1" aria-pressed="false">10</button><button type="button" data-generation="2" aria-pressed="false">50</button><button type="button" data-generation="3" aria-pressed="true">200</button></div></div>
     <div role="group" aria-label="Boiler efficiency" data-for="cost" hidden><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-efficiency="93.5" aria-pressed="false">93.5%</button><button type="button" data-efficiency="94.2" aria-pressed="false">94.2%</button><button type="button" data-efficiency="94.81" aria-pressed="true">P1</button></div></div>
+    <div role="group" aria-label="Part of the NOx model demo" data-for="graph experts" hidden><div><button type="button" data-view="graph" aria-pressed="true">1 Graph</button><button type="button" data-view="experts" aria-pressed="false">2 Experts</button></div></div>
+    <div role="group" aria-label="Links of each slice" data-for="graph" hidden><span>Links</span><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-links="3" aria-pressed="false">3</button><button type="button" data-links="5" aria-pressed="true">5</button><button type="button" data-links="8" aria-pressed="false">8</button></div></div>
+    <div role="group" aria-label="Threshold of the experts" data-for="experts" hidden><span>θ</span><div><button type="button" data-auto aria-pressed="true"><i aria-hidden="true"></i>Auto</button><button type="button" data-theta="0.4" aria-pressed="false">0.4</button><button type="button" data-theta="0.6" aria-pressed="true">0.6</button><button type="button" data-theta="0.8" aria-pressed="false">0.8</button></div></div>
   </div>
   <div id="tomography">
   <p class="tomo-lead">Drag a flame, or pick a beam to follow its signal from the laser to the temperature image.</p>
   <div class="tomo-stage">
     <figure><canvas tabindex="0" role="application" aria-label="Flames crossed by laser beams. The arrow keys move a flame, the space bar switches to the next one."></canvas><figcaption>Flames and beams</figcaption></figure>
     <figure class="tomo-signal"><canvas role="img" aria-label="Absorbance measured by every beam at two water vapour lines, one row for each viewing direction"></canvas><figcaption>Absorbance of every beam</figcaption></figure>
-    <figure><canvas role="img" aria-label="Temperature image computed from the beam measurements"></canvas><figcaption>Computed temperature, <span class="tomo-error">error <b>–</b></span></figcaption></figure>
+    <figure><canvas role="img" aria-label="Temperature image computed from the beam measurements"></canvas><figcaption>Rebuilt, <span class="tomo-error">error <b>–</b></span></figcaption></figure>
   </div>
   <div class="tomo-controls"><h3 class="tomo-inside">Inside the <mark>highlighted beam</mark></h3><span class="tomo-scale">400 K <i></i> 940 K</span></div>
   <ol class="tomo-chain">
@@ -261,6 +264,40 @@
     <div class="boiler-end"><h3>The best buy is P1</h3><p><b class="is-one">Up to P1:</b> saved coal outweighs urea.</p><p><b class="is-two">To P2:</b> cost rises again, and NOx is hard to keep under the limit.</p></div>
   </div>
   <p class="tomo-note">Read off Fig. 18 of our <a href="https://doi.org/10.1016/j.energy.2024.130432" target="_blank" rel="noopener noreferrer">Energy 2024 paper</a>; lines interpolated, reactor schematic.</p>
+  </div>
+  <div id="graph" hidden>
+  <p class="tomo-lead">How does the model read a boiler? It cuts the signals into slices and links the ones that behave alike.</p>
+  <div class="tomo-stage nox-stage">
+    <figure><canvas tabindex="0" role="application" aria-label="Load, oxygen and NOx signals cut into six slices each. The arrow keys choose a slice."></canvas><figcaption>Signals in slices, click one</figcaption></figure>
+    <figure><canvas role="img" aria-label="Graph of all slices with the links of the chosen one"></canvas><figcaption>Graph of all slices</figcaption></figure>
+    <figure><canvas role="img" aria-label="Similarity of every pair of slices"></canvas><figcaption>Who resembles whom</figcaption></figure>
+  </div>
+  <ul class="boiler-key"><li class="k-t">Temporal: same signal</li><li class="k-s">Spatial: same moment</li><li class="k-st">Spatio-temporal: both differ</li></ul>
+  <p class="boiler-verdict" aria-live="polite"></p>
+  <div class="boiler-why">
+    <figure><canvas role="img" aria-label="The chosen slice with its links in three groups"></canvas><figcaption>Its own small graph</figcaption></figure>
+    <figure><canvas role="img" aria-label="The chosen slice over its closest relative"></canvas><figcaption>Closest relative</figcaption></figure>
+    <figure><canvas role="img" aria-label="Number of links of each kind"></canvas><figcaption>Links of each kind</figcaption></figure>
+    <div class="boiler-end"><h3>Why a graph?</h3><p>NOx answers to load and oxygen with a delay. Links across signals and moments let the model see that.</p></div>
+  </div>
+  <p class="tomo-note">Follows the method figure of our <a href="https://doi.org/10.1016/j.engappai.2026.116095" target="_blank" rel="noopener noreferrer">EAAI 2026 paper</a>. Signals are simulated; similarity stands in for the trained layers.</p>
+  </div>
+  <div id="experts" hidden>
+  <p class="tomo-lead">Which links are worth keeping? Three experts score them, and only the best stay. Drag the yellow bar.</p>
+  <div class="tomo-stage nox-stage nox-experts">
+    <figure><canvas tabindex="0" role="slider" aria-label="Threshold of the experts" aria-valuemin="0.34" aria-valuemax="0.95"></canvas><figcaption>Expert scores</figcaption></figure>
+    <figure><canvas role="img" aria-label="The chosen slice after filtering, dropped links dashed"></canvas><figcaption>Its graph after filtering</figcaption></figure>
+    <figure><canvas tabindex="0" role="application" aria-label="Experts kept by every slice. The arrow keys choose a slice."></canvas><figcaption>Experts of every slice, click one</figcaption></figure>
+  </div>
+  <ul class="boiler-key"><li class="k-t">Temporal expert</li><li class="k-s">Spatial expert</li><li class="k-st">Spatio-temporal expert (both)</li></ul>
+  <p class="boiler-verdict" aria-live="polite"></p>
+  <div class="boiler-why">
+    <figure><canvas role="img" aria-label="Slices the temporal expert reads"></canvas><figcaption>Temporal filter reads</figcaption></figure>
+    <figure><canvas role="img" aria-label="Slices the spatial expert reads"></canvas><figcaption>Spatial filter reads</figcaption></figure>
+    <figure><canvas role="img" aria-label="Slices the spatio-temporal expert reads"></canvas><figcaption>Spatio-temporal filter reads</figcaption></figure>
+    <div class="boiler-end"><h3>Why filter?</h3><p>Experts are added from the highest score down until they reach θ. Weak links are cut as noise, slice by slice.</p></div>
+  </div>
+  <p class="tomo-note">Follows the method figure of our <a href="https://doi.org/10.1016/j.engappai.2026.116095" target="_blank" rel="noopener noreferrer">EAAI 2026 paper</a>. Signals are simulated; similarity stands in for the trained layers.</p>
   </div>
 </section>
 <section class="reading-section" id="research-heading">
@@ -1116,6 +1153,8 @@
   <script src="assets/academic-glass.js?v=a2d8ea8a"></script>
   <script src="assets/interact.js?v=e0459e0f"></script>
   <script defer src="assets/tomography.js?v=2bab3a4e"></script>
-  <script defer src="assets/boiler.js?v=8d2e66c3"></script>
+  <script defer src="assets/demos.js?v=3887eb64"></script>
+  <script defer src="assets/boiler.js?v=38cde65e"></script>
+  <script defer src="assets/nox.js?v=5c75037a"></script>
 </body>
 </html>
