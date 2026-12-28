@@ -61,7 +61,7 @@
     reset.className = 'shelf-reset';
     reset.textContent = 'Reset order';
     reset.onclick = () => { arrange(tabs); choose(tabs[0], true); try { localStorage.removeItem('yz-shelf'); } catch {} };
-    note.prepend('Drag the thumbnails to reorder. ');
+    note.prepend('Drag thumbnails to reorder. ');
     note.append(' ', reset);
     shelf.classList.add('ready');
     shelf.after(strip);

@@ -136,7 +136,7 @@
 #publications .year-row h3 {margin:0;font:500 24px/1.2 var(--site-font);letter-spacing:-.02em;color:var(--ink)}
 
 /* Project type filter */
-.project-filter {display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 4px -11px}
+.project-filter {display:flex;flex-wrap:wrap;gap:4px;margin:10px 0 4px}
 .project-filter button {padding:5px 11px;border:0;border-radius:99px;background:none;font:500 13px/1.4 var(--site-font);color:var(--secondary)}
 .project-filter button small {margin-left:3px;font:400 12px/1 var(--site-font);opacity:.6}
 .project-filter button:hover {color:var(--ink);background:#7395ad12}
@@ -144,7 +144,6 @@
 [data-theme="dark"] .project-filter button[aria-pressed="true"] {background:#ffffff24;box-shadow:inset 0 1px 1px #ffffff47}
 @media(max-width:740px) {
   .project-filter button {padding:7px 9px}
-  .project-filter {margin-left:-9px}
 }
 
 /* The ministry appraisal stands out in the awards and in its project row. */
@@ -235,3 +234,34 @@ body .profile-meta .co-authors a:hover {color:var(--ink)}
 
 /* News dates stand out from the text beside them. */
 #academic-content .news-date-badge {font:600 13px/1.5 var(--site-font);color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* One typeface for every date and number. */
+#academic-content :is(.venue-tile small,.plain-list time,#experience .experience-date,#experience .experience-current,#project-list small,#project-list .stars,#awards time),
+.figure-count,#intro-play time {font-family:var(--site-font)!important;font-variant-numeric:tabular-nums}
+
+/* Long lists fold; the summary looks like the other buttons. */
+.more-items {margin-top:10px}
+.more-items summary {display:block;width:fit-content;margin:0 auto;padding:9px 16px;border:1px solid var(--line);border-radius:99px;background:var(--glass);font:500 13px/1.5 var(--site-font);color:var(--ink);cursor:pointer;transition:transform .2s,box-shadow .2s}
+.more-items summary::-webkit-details-marker {display:none}
+.more-items summary::before {content:"Show "}
+.more-items[open] summary::before {content:"Hide "}
+.more-items summary:hover {transform:translateY(-2px);box-shadow:0 4px 15px #0001}
+
+/* The filter spans the column: type and role share a line. */
+#tagFilter.tag-filter {width:100%;margin-top:14px;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+#tagFilter .tag-row:nth-child(n+3) {grid-column:1/-1}
+@media(max-width:700px) {
+  #tagFilter.tag-filter {grid-template-columns:minmax(0,1fr);gap:0}
+  #tagFilter .tag-row {grid-column:1}
+  .tag-row > div {flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-right:26px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 26px),#0000);mask-image:linear-gradient(to right,#000 calc(100% - 26px),#0000)}
+  .tag-row > div::-webkit-scrollbar {display:none}
+  #tagFilter .tag-btn {flex:none;padding:8px 9px}
+
+  /* Name, portrait and biography first; the numbers follow. */
+  .profile :is(aside,.profile-meta) {display:contents}
+  .profile-names {order:-3}
+  .portrait-frame {order:-2;margin:0 auto}
+  .profile-meta > a {order:-1;margin:8px auto 4px;font-size:13px}
+  .scholar-stats {order:1;max-width:none;margin-top:24px}
+  .profile .intro-launch {order:2;margin:14px auto 0}
+}
